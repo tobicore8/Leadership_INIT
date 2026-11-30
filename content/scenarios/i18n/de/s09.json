@@ -1,0 +1,54 @@
+{
+  "title": "Die Entscheidung an der Kaffeemaschine",
+  "competency": "Über formale Kanäle kommunizieren, gleicher Zugang zu Informationen.",
+  "you": "Teamleitung.",
+  "situation": "Am Donnerstag zieht das Programm ein Gate um drei Wochen vor. Aufgaben müssen neu verteilt werden, und jemand muss an einem Samstag arbeiten. An der Kaffeemaschine skizzierst du in fünf Minuten mit Sam, Maya und Leo eine neue Aufteilung. Alle dort sind einverstanden. Karin und Tomasz waren nicht dabei.",
+  "debrief": "Informelle Kanäle schaffen still eine In-Group mit besseren Informationen und besseren Aufgaben (Graen & Uhl-Bien, 1995). Informationale und prozedurale Gerechtigkeit (Colquitt, 2001) hängen davon ab, dass alle dieselbe Information über denselben Kanal bekommen. Formale Kommunikation ist langsamer. Das ist ihr Preis.",
+  "cast": {
+    "coffee": {
+      "name": "Sam, Maya, Leo",
+      "position": "Sitzen in deiner Nähe",
+      "details": "Immer an der Kaffeemaschine.",
+      "aliases": [
+        "Sam",
+        "Maya",
+        "Leo"
+      ]
+    },
+    "karin": {
+      "name": "Karin",
+      "position": "Arbeitet in Teilzeit",
+      "details": "Donnerstags frei.",
+      "aliases": [
+        "Karin"
+      ]
+    },
+    "tomasz": {
+      "name": "Tomasz",
+      "position": "Sitzt im Werk",
+      "details": "Ist remote zugeschaltet.",
+      "aliases": [
+        "Tomasz"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Festzurren und den Rest über die alte Chatgruppe informieren",
+      "outcome": "Karin und Tomasz bekommen die unattraktivsten Aufgaben und den Samstag – und erfahren es aus zweiter Hand."
+    },
+    "B": {
+      "label": "Kurzes formales Meeting mit allen, dann eine schriftliche Zusammenfassung",
+      "outcome": "Die Aufteilung ist fairer und wird akzeptiert. Du verlierst einen Tag, und die Programmleitung merkt es."
+    },
+    "C": {
+      "label": "Allein entscheiden und eine formale E-Mail schicken",
+      "outcome": "Klar und schnell, und alle bekommen dieselbe Information. Mitreden konnte niemand."
+    }
+  },
+  "callbacks": {
+    "DISTANT": {
+      "note": "Weil du endgültig an den Tisch der Führungskräfte gewechselt bist, erzählt dir dein Team nichts mehr."
+    }
+  }
+}

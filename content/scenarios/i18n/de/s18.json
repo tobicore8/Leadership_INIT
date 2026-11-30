@@ -1,0 +1,47 @@
+{
+  "title": "Die gebrochene Rotation",
+  "competency": "Fairness unter Kolleg/innen, Gruppennormen moderieren.",
+  "you": "Teamsprecher/in.",
+  "situation": "Deine Gruppe hat eine offizielle Zwei-Stunden-Rotation zwischen den Stationen, um einseitige Belastung zu vermeiden. Seit einem Monat nimmt sich Zdeněk zu Schichtbeginn die leichte Prüfstation und bleibt dort den ganzen Tag. Zwei jüngere Werker nehmen dich in der Pause zur Seite: „Warum stehen wir vier Stunden am Überkopf-Schrauber, während Zdeněk an der Prüfung sitzt?“",
+  "debrief": "Wo Zuteilungen für alle sichtbar sind, untergraben informelle Ausnahmen das Gerechtigkeitsempfinden der Gruppe (Colquitt, 2001). Eine transparente Regel, die für alle gilt, nimmt den persönlichen Konflikt aus der Durchsetzung. Rotation schützt außerdem die Gesundheit – sie ist mehr als eine Frage der Bequemlichkeit.",
+  "cast": {
+    "zdenek": {
+      "name": "Zdeněk",
+      "position": "Werker",
+      "details": "20 Jahre im Werk, informeller Anführer der Gruppe.",
+      "aliases": [
+        "Zdeněk"
+      ]
+    },
+    "group9": {
+      "name": "Die Gruppe",
+      "position": "9 Werker/innen",
+      "details": "Zunehmend frustriert, besonders die Jüngeren.",
+      "aliases": [
+        "Gruppe"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Lassen, Seniorität zählt",
+      "outcome": "Die Rotation bricht still zusammen. Zwei erfahrene Werker bitten um Versetzung an eine andere Linie.",
+      "when": "Nächster Monat"
+    },
+    "B": {
+      "label": "Beim nächsten Teamgespräch ansprechen",
+      "description": "Sag vor der Gruppe, dass Zdeněk rotieren muss wie alle anderen.",
+      "outcome": "Der Meister bemerkt, dass du Regeln durchsetzt. Zdeněk fühlt sich gedemütigt, und die Hälfte der Alteingesessenen stellt sich auf seine Seite."
+    },
+    "C": {
+      "label": "Erst unter vier Augen, dann eine sichtbare Rotationstafel für alle",
+      "description": "Frag Zdeněk unter vier Augen, ob es einen körperlichen Grund gibt. Falls ja, geh offiziell über den Werksarzt. Häng dann eine Rotationstafel auf, die für alle gilt, dich eingeschlossen.",
+      "outcome": "Zdeněk behält seine Würde: Er rotiert oder bekommt eine offizielle Ausnahme. Er erzählt dem Meister, der neue Teamsprecher „macht Ärger“, und die Alteingesessenen murren wochenlang."
+    },
+    "D": {
+      "label": "An den Meister abgeben",
+      "outcome": "Der Meister stellt die Rotation per Anweisung wieder her. Er sagt dir auch, das wäre dein Job gewesen."
+    }
+  },
+  "callbacks": {}
+}

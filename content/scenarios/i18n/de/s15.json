@@ -1,0 +1,42 @@
+{
+  "title": "Das Plakat und der Raum",
+  "competency": "Zivilcourage, psychologische Sicherheit.",
+  "you": "Du bist in deiner aktuellen Rolle im Raum.",
+  "situation": "An den Wänden hängen Plakate mit „Wir führen, indem wir dienen“ und „Fehler machen uns besser“. In einem Gate-Review mit 15 Personen berichtet Mia, dass ein Wassertest an der Türdichtung durchgefallen ist. Das wird das Programm verzögern. Brandt unterbricht: „Ich will keine Probleme, ich will Lösungen. Wer hat diesen Testplan freigegeben?“ Der Raum wird still. Mia schaut auf den Boden.",
+  "debrief": "Menschen lernen die echten Regeln einer Organisation an dem, was Führungskräfte tun und dulden, nicht an dem, was an der Wand hängt (Argyris & Schön, 1974; Schein, 2010). Im Raum das Wort zu ergreifen, wirkt am stärksten auf die psychologische Sicherheit (Edmondson, 2018), und es kostet echtes Standing. Genau dieser Preis macht es zu Mut.",
+  "cast": {
+    "brandt": {
+      "name": "VP Brandt",
+      "position": "Top-Führungskraft",
+      "details": "Stolz auf seine „hohen Ansprüche“.",
+      "aliases": [
+        "Brandt"
+      ]
+    },
+    "mia": {
+      "name": "Mia",
+      "position": "Junior-Testingenieurin",
+      "aliases": [
+        "Mia",
+        "Mias"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Schweigen",
+      "outcome": "Brandt hält dich für verlässlich. Alle im Raum haben die echte Regel gelernt: Bring keine schlechten Nachrichten. Schlechte Nachrichten kommen jetzt später."
+    },
+    "B": {
+      "label": "Ruhig umdeuten, im Raum",
+      "description": "„Mias Test hat das Problem gefunden, bevor es die Produktion getan hat. Das ist etwas wert. Schauen wir uns die Optionen an.“",
+      "outcome": "Der Raum atmet auf. Brandt fühlte sich öffentlich korrigiert und wird sich daran erinnern."
+    },
+    "C": {
+      "label": "Danach unter vier Augen unterstützen",
+      "description": "Lass den Moment vorbeigehen. Stärk danach Mia den Rücken und sprich es unter vier Augen bei Brandt an.",
+      "outcome": "Mia fühlt sich unterstützt. Die anderen 13 Personen haben den Raum trotzdem eingeschüchtert verlassen."
+    }
+  },
+  "callbacks": {}
+}

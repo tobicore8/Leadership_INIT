@@ -1,0 +1,52 @@
+{
+  "title": "Das Sandwich",
+  "competency": "Eine Entscheidung mittragen, gegen die du warst.",
+  "you": "Senior Manager, drei Teamleitungen, 25 Ingenieur/innen.",
+  "situation": "Der Vorstand hat die Plug-in-Hybrid-Variante von Kestrel gestrichen, an der deine Abteilung 14 Monate gearbeitet hat. Hinter verschlossenen Türen hast du gegen die Streichung argumentiert und verloren. Der Vorstand erwartet, dass du sie morgen im Abteilungsmeeting verkündest. Bis dahin ist die Entscheidung vertraulich.",
+  "debrief": "Mittlere Führungskräfte reichen Entscheidungen nicht einfach nach unten weiter. Sie deuten sie, und wie sie eine Entscheidung rahmen, prägt, wie sie aufgenommen wird (Balogun & Johnson, 2004). Dich zu distanzieren (A) schützt die Beziehung und schadet der Organisation. Spin (B) schützt dein Standing und zerstört Vertrauen. Jede ehrliche Option kostet etwas.",
+  "cast": {
+    "hannah": {
+      "name": "Hannah",
+      "position": "Eine deiner Teamleitungen",
+      "aliases": [
+        "Hannah",
+        "Hannahs"
+      ]
+    },
+    "board": {
+      "name": "Der Vorstand",
+      "position": "Geschäftsleitung",
+      "details": "Hat die Plug-in-Hybrid-Variante von Kestrel gestrichen. Deine Abteilung hat 14 Monate daran gearbeitet.",
+      "aliases": [
+        "Vorstand"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "„Ich habe dagegen gekämpft, sie haben es durchgedrückt“",
+      "outcome": "Zehn Minuten lang bist du der Gute. Das Team schließt daraus, dass du oben keinen Einfluss hast und man der Firma nicht trauen kann."
+    },
+    "B": {
+      "label": "Konzern-Spin",
+      "description": "Präsentiere die Streichung als „große Chance zur Fokussierung“."
+    },
+    "C": {
+      "label": "Offen dazu stehen",
+      "description": "Gib deine eigene Enttäuschung zu, ohne dem Vorstand die Schuld zu geben, erkläre die geschäftlichen Gründe und bitte die Teamleitungen zu planen, wohin die Leute als Nächstes gehen.",
+      "outcome": "Die Leute sind trotzdem enttäuscht, respektieren aber die Ehrlichkeit. Zwei Ingenieure kündigen trotzdem; es dauert einen Monat, bis der Schwung zurück ist."
+    },
+    "D": {
+      "label": "Die Teamleitungen am Vorabend einweihen",
+      "outcome": "Die Teamleitungen fühlen sich ins Vertrauen gezogen und bereiten ihre Leute vor. Jemand verrät die Nachricht vor der offiziellen Verkündung, und der Vorstand merkt es."
+    }
+  },
+  "callbacks": {
+    "HANNAH_ALLY": {
+      "note": "Weil du Hannahs Enttäuschung damals direkt angesprochen hast, stärkt sie dir im Meeting den Rücken."
+    },
+    "HANNAH_CYNIC": {
+      "note": "Weil Hannahs Zynismus nie angesprochen wurde, bestätigt sie die schlimmsten Vermutungen des Teams."
+    }
+  }
+}

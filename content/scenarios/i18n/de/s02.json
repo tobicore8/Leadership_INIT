@@ -1,0 +1,48 @@
+{
+  "title": "Das Tauziehen um Ressourcen",
+  "competency": "Verhandeln in der Matrix, Teammitglieder vor Rollenkonflikten schützen.",
+  "you": "Projektleitung, Kestrel.",
+  "situation": "Zwei Wochen vor dem Package-Freeze von Kestrel schreibt dir Priya: „David braucht mich diese Woche zu 50 % für ein Gewährleistungsproblem am aktuellen Modell. Autos von Kunden sind betroffen. Ich schaffe nicht beides.“ David hat einen Punkt. Du auch.",
+  "debrief": "Priya steckt in einem klassischen Rollenkonflikt: zwei Absender, unvereinbare Erwartungen (Kahn et al., 1964). Egal, wofür du dich entscheidest: Der Konflikt sollte zwischen den Führungskräften gelöst werden, nicht in ihr. Jeder Weg dahin hat einen Preis: Zeit (B), eine Beziehung (C) oder das Ergebnis (D).",
+  "cast": {
+    "priya": {
+      "name": "Priya",
+      "position": "Lead Package Engineer",
+      "details": "Zu 80 % Kestrel zugeordnet.",
+      "aliases": [
+        "Priya"
+      ]
+    },
+    "david": {
+      "name": "David",
+      "position": "Leiter Validierung",
+      "details": "Priyas Linienvorgesetzter.",
+      "aliases": [
+        "David"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Priya bitten, beides abzudecken",
+      "description": "Appelliere an den Meilenstein und bitte sie, abends länger zu arbeiten.",
+      "outcome": "Der Freeze wird gehalten. Eine Woche später macht Priya einen teuren Fehler in den Package-Daten und bittet darum, das Projekt zu verlassen."
+    },
+    "B": {
+      "label": "Selbst mit David verhandeln",
+      "description": "Sag Priya, sie soll aufhören zu jonglieren, und ruf David an, um eine Aufteilung zu vereinbaren.",
+      "outcome": "Ihr einigt euch auf 60/40. Der Freeze rutscht um drei Tage, und die Programmleitung fragt dich, warum."
+    },
+    "C": {
+      "label": "Die Prioritätsentscheidung eskalieren",
+      "description": "Bitte den Lenkungskreis, formal zwischen Gewährleistung und Meilenstein zu entscheiden.",
+      "outcome": "Der Meilenstein gewinnt. David sieht es so, dass du über seinen Kopf hinweg gegangen bist, und wird sich daran erinnern."
+    },
+    "D": {
+      "label": "Akzeptieren und Umfang kürzen",
+      "description": "Überlass David die Kollegin und streiche nachrangige Inhalte aus dem Freeze.",
+      "outcome": "Priya ist erleichtert. Dein Sponsor fragt, warum du nicht um die dir zugeteilten Ressourcen gekämpft hast."
+    }
+  },
+  "callbacks": {}
+}

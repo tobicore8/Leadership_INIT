@@ -1,0 +1,35 @@
+{
+  "title": "Meine Ansprüche, ihre Arbeit",
+  "competency": "Delegieren, Gewohnheiten als Fachkraft loslassen.",
+  "you": "Teamleitung.",
+  "situation": "Leo gibt seinen Teil des Pakets für das Gate-Review morgen um 10 Uhr beim Chefingenieur ab. Er ist korrekt, aber roh – eine solide Zwei minus. Vor deiner Beförderung hast du so etwas auf Eins-plus-Niveau geliefert. Du könntest es heute Abend in zwei Stunden neu schreiben.",
+  "debrief": "Das Schwierigste am ersten Übergang sind nicht neue Fähigkeiten, sondern neue Arbeitswerte: Befriedigung aus dem Wachstum anderer zu ziehen statt aus dem eigenen perfekten Ergebnis (Charan, Drotter & Noel, 2011). Situatives Führen würde nahelegen, deine Beteiligung an Leos Niveau anzupassen; eine nützliche Faustregel, auch wenn ihre empirische Stütze schwach ist (Thompson & Vecchio, 2009). Option A gewinnt heute und kostet dich über Jahre. Leo begegnet dir wieder in den Szenarien 11 und 13.",
+  "cast": {
+    "leo": {
+      "name": "Leo",
+      "position": "Ingenieur",
+      "details": "Seit acht Monaten im Team, engagiert.",
+      "aliases": [
+        "Leo",
+        "Leos"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Über Nacht neu schreiben",
+      "outcome": "Der Chefingenieur ist beeindruckt. Leo sieht die Endfassung und hört auf, Initiative zu zeigen."
+    },
+    "B": {
+      "label": "Zwei, drei Schlüsselstellen coachen",
+      "description": "Nimm dir 20 Minuten für die zwei wichtigsten Verbesserungen und lass Leo sie umsetzen.",
+      "outcome": "Das Paket geht auf Eins-minus-Niveau raus. Im Review fragt der Chefingenieur dich nach einem schwachen Diagramm, nicht Leo."
+    },
+    "C": {
+      "label": "So abschicken, wie es ist",
+      "description": "Lass Leo das Ergebnis verantworten und besprecht es nächste Woche.",
+      "outcome": "Leo fühlt sich vertraut. Im Gate-Review kommen unangenehme Fragen, und du bist die Person im Raum."
+    }
+  },
+  "callbacks": {}
+}

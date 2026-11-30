@@ -1,0 +1,45 @@
+{
+  "title": "Der Schutz oder das Ziel",
+  "competency": "Abwägungen auf Unternehmensebene zwischen Sicherheit und Ausbringung.",
+  "you": "Produktionsleitung Endmontage, vier Meister berichten an dich.",
+  "situation": "Du hast dieses Jahr noch ein Investitionsbudget. Josef bittet nach mehreren Beinahe-Unfällen um eine automatische Schutzeinrichtung an der Clinchpresse; damit ließe sich die Sicherung nicht mehr überbrücken. Der Werkleiter will ein Vorrichtungs-Upgrade an der Engpassstation, das zwei Fahrzeuge pro Stunde mehr bringt – genau das, was das Hochlaufziel braucht. Das Budget reicht nur für eins davon.",
+  "debrief": "Die Prioritäten, die obere Führungskräfte setzen, prägen das Sicherheitsklima in jeder Gruppe darunter (Zohar & Luria, 2005). Ein Schutz, der die Abkürzung unmöglich macht, löst auf Systemebene, was ein Teamsprecher einmal mit Mut lösen musste. Die andere Seite der Abwägung ist genauso real: das Hochlaufziel und dein Standing beim Werkleiter.",
+  "cast": {
+    "josef": {
+      "name": "Josef",
+      "position": "Meister im Pressenbereich",
+      "aliases": [
+        "Josef"
+      ]
+    },
+    "plant_director": {
+      "name": "Der Werkleiter",
+      "position": "Dein Chef",
+      "details": "Misst dich an der Hochlaufkurve von Kestrel.",
+      "aliases": [
+        "Werkleiter"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Die Vorrichtung finanzieren",
+      "outcome": "Die Hochlaufkurve sieht gut aus. Josef und die Pressenmannschaft schließen daraus, dass Ausbringung mehr zählt als ihre Hände."
+    },
+    "B": {
+      "label": "Den Schutz finanzieren",
+      "outcome": "Der Pressenbereich fühlt sich ernst genommen. Der Werkleiter macht im nächsten Review klar, dass das Hochlaufziel trotzdem deins ist."
+    },
+    "C": {
+      "label": "Die Vorrichtung finanzieren, den Schutz aus dem Sicherheitsbudget bezahlen lassen",
+      "description": "Bau mit der Fachkraft für Arbeitssicherheit und dem Betriebsrat einen Fall auf, damit der Schutz aus dem Sicherheitsbudget des Werks bezahlt wird.",
+      "outcome": "Nach sechs Wochen ist beides genehmigt. Der Werkleiter ärgert sich, dass du den Betriebsrat eingebunden hast, und die Presse läuft in der Zwischenzeit ohne Schutz."
+    }
+  },
+  "callbacks": {
+    "SHORTCUT_NORM": {
+      "note": "Die Gewohnheit, die Sicherung zu überbrücken, lebt am Pressenband noch: Es kommt zu einer Handverletzung, und die Linie steht während der Untersuchung still.",
+      "when": "Nächster Monat"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Das erste harte Feedback",
+  "competency": "Klares Feedback an eine ehemalige Kollegin.",
+  "you": "Teamleitung.",
+  "situation": "Seit drei Wochen korrigierst du still kleine Fehler in Sofias Zeichnungen selbst. Heute ist einer durchgerutscht und hat beim Lieferanten eine Nacharbeitsschleife ausgelöst. Der Einkauf hat es bemerkt.",
+  "debrief": "Feedback hilft im Schnitt, aber in mehr als einem Drittel der Studien in der Metaanalyse von Kluger und DeNisi hat es die Leistung verschlechtert, besonders wenn es auf die Person statt auf die Aufgabe zielte. Bleib konkret und bei der Arbeit. Scotts Praxisbegriff für eine Botschaft, die so lange abgeschwächt wird, bis sie verschwindet, ist „ruinous empathy“. Die Freundlichkeit in Option A ist heute echt und später schädlich.",
+  "cast": {
+    "sofia": {
+      "name": "Sofia",
+      "position": "Ehemalige Kollegin, jetzt in deinem Team",
+      "details": "Herzlich, beliebt, meist zuverlässig, in letzter Zeit nachlässig bei Details.",
+      "aliases": [
+        "Sofia",
+        "Sofias"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Sanfter Hinweis",
+      "description": "„Du machst das insgesamt super, vielleicht prüfst du die Maße noch mal.“",
+      "outcome": "Die Stimmung bleibt angenehm. Die Fehler gehen weiter, und im Jahresgespräch fühlt sich Sofia überrumpelt."
+    },
+    "B": {
+      "label": "Klares, wohlwollendes Vier-Augen-Gespräch",
+      "description": "Benenne die konkreten Fehler und ihre Folgen, dann frag, was los ist.",
+      "outcome": "Sofia ist im Moment verletzt und erzählt Sam beim Mittagessen davon. Dann erklärt sie, dass eine Nebenaufgabe sie überlastet, und ihr behebt die Ursache gemeinsam."
+    },
+    "C": {
+      "label": "Formale schriftliche Abmahnung",
+      "outcome": "Die Personalabteilung fragt, warum es vorher kein Gespräch gab. Die Stimmung im Team sinkt."
+    }
+  },
+  "callbacks": {
+    "BLURRED_BOUNDARY": {
+      "note": "Weil du am Mittagstisch Teil der alten Gruppe geblieben bist, nimmt Sofia dein Feedback nicht ganz ernst."
+    }
+  }
+}

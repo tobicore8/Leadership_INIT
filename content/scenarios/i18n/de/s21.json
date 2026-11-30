@@ -1,0 +1,48 @@
+{
+  "title": "Die Unfallfrei-Tafel",
+  "competency": "Frühindikatoren vs. Schaukennzahlen, Sicherheitsklima.",
+  "you": "Meister/in.",
+  "situation": "In der Pause hörst du, wie Ondřej einem Kollegen erzählt, dass er in Gasse 3 auf Hydrauliköl fast in ein Teileregal gerutscht wäre. Als du fragst, warum er keine Beinahe-Unfall-Meldung gemacht hat, zuckt er mit den Schultern: „Macht doch keiner mehr. Wenn Gasse 3 auffällt, gibt’s ein Audit, und irgendwer ruiniert unsere 187 Tage.“",
+  "debrief": "Wo das Sicherheitsklima schlecht ist, wird deutlich mehr verschwiegen (Probst, Brubaker & Barsotti, 2008), und Vorgesetzte prägen dieses Klima durch das, was sie belohnen (Zohar, 2000). Eine Tafel, die das Ausbleiben von Meldungen feiert, drückt genau in diese Richtung. Option C ändert den Anreiz, lässt deine Zahlen kurzfristig aber schlechter aussehen.",
+  "cast": {
+    "shift": {
+      "name": "Deine Schicht",
+      "position": "Werker/innen",
+      "details": "Stolz auf die Tafel am Halleneingang: „187 Tage ohne meldepflichtigen Unfall.“",
+      "aliases": [
+        "Schicht"
+      ]
+    },
+    "ondrej": {
+      "name": "Ondřej",
+      "position": "Staplerfahrer",
+      "details": "Hatte gerade einen Beinahe-Unfall.",
+      "aliases": [
+        "Ondřej"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Die Serie schützen, still beheben",
+      "description": "Streu selbst Bindemittel auf das Öl und lass die Meldung weg.",
+      "outcome": "Die Tafel bleibt grün, bis zwei Wochen später die undichte Hydraulikleitung platzt und jemand verletzt wird. Die Untersuchung ergibt, dass der Beinahe-Unfall bekannt war.",
+      "when": "Zwei Wochen später"
+    },
+    "B": {
+      "label": "Vortrag über Meldepflicht",
+      "description": "Kündige disziplinarische Folgen für alle an, die einen Beinahe-Unfall nicht melden.",
+      "outcome": "Das Management sieht, dass du handelst. In der Schicht steigt die Angst, und es wird weniger gemeldet."
+    },
+    "C": {
+      "label": "Mit Ondřej melden und ihm öffentlich danken",
+      "description": "Erstellt die Meldung gemeinsam, lass die Instandhaltung das Leck beheben, und dank Ondřej im nächsten Schichtgespräch fürs Ansprechen. Erkläre, dass Beinahe-Unfall-Meldungen die Serie schützen statt sie zu gefährden.",
+      "outcome": "Die Beinahe-Unfall-Meldungen verdreifachen sich in einem Monat, und du beseitigst drei echte Gefahren. In der Zwischenzeit sieht dein Bereich in der Werksstatistik plötzlich schlechter aus, die Fachkraft für Arbeitssicherheit fragt nach, und die Reparatur kostet Stillstand."
+    }
+  },
+  "callbacks": {
+    "SHORTCUT_NORM": {
+      "note": "Weil eine Sicherheitsabkürzung einmal durchgegangen ist, hat die Schicht gelernt, dass Abkürzungen geduldet werden."
+    }
+  }
+}

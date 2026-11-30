@@ -1,0 +1,45 @@
+{
+  "title": "Silo oder Unternehmen",
+  "competency": "Unternehmensperspektive, bereichsübergreifend führen.",
+  "you": "Senior Manager.",
+  "situation": "Sarah: „Wenn du mir Alex für drei Monate ausleihst, retten wir den Launch.“ Wenn du Ja sagst, verfehlt deine Abteilung sehr wahrscheinlich ihr Quartalsziel.",
+  "debrief": "Höhere Übergänge verlangen eine Unternehmensperspektive statt der Optimierung des eigenen Bereichs (Charan, Drotter & Noel, 2011). Option C ist der reife Kompromiss, aber er hängt vom Wohlwollen ab, das du dir vorher aufgebaut hast.",
+  "cast": {
+    "sarah": {
+      "name": "Sarah",
+      "position": "Senior Managerin, Batterieintegration",
+      "details": "Ihr Launch ist gefährdet.",
+      "aliases": [
+        "Sarah"
+      ]
+    },
+    "alex": {
+      "name": "Alex",
+      "position": "Dein Top-Performer",
+      "details": "Unverzichtbar für deine Quartalsziele.",
+      "aliases": [
+        "Alex"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Deine Zahlen schützen und ablehnen",
+      "outcome": "Deine Abteilung erreicht ihr Ziel. Der Launch rutscht, und die Geschäftsleitung merkt sich, dass du in Silos denkst."
+    },
+    "B": {
+      "label": "Alex sofort ausleihen, ohne Bedingungen",
+      "outcome": "Sarah ist dankbar. Dein Team muss Alex' Arbeit ohne Entlastung auffangen."
+    },
+    "C": {
+      "label": "Alex ausleihen, mit angepassten Zielen",
+      "description": "Stimme zu, unter der Bedingung, dass du und Sarah gemeinsam euren VP bitten, dein Quartalsziel anzupassen, und dass Alex sichtbar Anerkennung bekommt.",
+      "outcome": "Der Launch ist gerettet. Dein Team muss trotzdem einen Teil von Alex' Arbeit übernehmen."
+    }
+  },
+  "callbacks": {
+    "CONTROLLING_BURNED": {
+      "note": "Der VP erinnert sich noch an die Controlling-Eskalation nach deinem überstürzten Dashboard und lehnt eine Anpassung des Ziels ab."
+    }
+  }
+}

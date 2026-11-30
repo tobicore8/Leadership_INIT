@@ -3,7 +3,7 @@
 > 水能载舟，亦能覆舟 — Water can carry the boat, but it can also capsize it.
 > The team is the water. The leader is the boat.
 
-A dilemma simulator for people moving into a leadership role. Players face realistic decisions from their first weeks as a leader and see how their team responds, including consequences that only show up weeks later. Built for the Škoda Auto × 42 Prague Hackathon (3–4 December 2026). The game design is based on [`docs/KONZEPT.md`](docs/KONZEPT.md) (German).
+A dilemma simulator for people moving into a leadership role. Players face realistic decisions from their first weeks as a leader and see how their team responds, including consequences that only show up weeks later. Built for the Škoda Auto × 42 Prague Hackathon (3–4 December 2026). The game system and all 25 scenarios come from [`docs/leadership_init_v2.md`](docs/leadership_init_v2.md) and [`docs/leadership_init_v2_shopfloor.md`](docs/leadership_init_v2_shopfloor.md), set at the fictional car maker Nordwerk Automotive. The original concept is in [`docs/KONZEPT.md`](docs/KONZEPT.md) (German).
 
 ## Why we built it
 
@@ -18,23 +18,25 @@ Existing tools mostly train a single conversation (AI role-play), give advice in
 
 ## What it does
 
-1. **Pick where you are.** The start page asks "Where are you right now?" with three roles, each with its core conflict:
-   - *Project lead without formal authority*: get things done without being able to tell anyone what to do.
-   - *New team lead*: yesterday one of the team, today its leader, and old friendships get in the way.
-   - *Leader of leaders*: your impact runs through other leaders, and it is tempting to compete with your own team.
-2. **Decide.** Each scenario has three decisions (week 1, 3 and 6) with three or four options. None of them is clearly right.
-3. **See the effects.** Four values change: **Trust**, **Respect**, **Result** and a role-specific value (**Influence**, **Fairness** or **Pipeline**). Some effects are immediate; others stay hidden and surface weeks later as "What you didn't see".
-4. **Watch the boat.** The water level shows trust, the waves show falling respect, and the tilt shows the gap between result and trust. If trust or respect falls to 2 or below, the boat capsizes. A high result does not save it: that is the core message.
-5. **Reflect.** A debrief shows the full causal chain of your choices (including the hidden effects), what research says, a counter-perspective, a question for your own job and the Volkswagen Group Essential that was at stake.
-6. **Try again.** There is no grade and no single right answer. Practice with permitted mistakes works better than theory (error management training, Keith & Frese, 2008), so players can replay, try another path and reopen past debriefs.
+1. **Pick where you are.** The start page asks "Where are you right now?". A switch chooses the work environment (office & hybrid, or production & shopfloor), and three cards choose the level, each with its core conflict:
+   - *No formal authority*: project manager in the office, Teamsprecher on the line.
+   - *First disciplinary role*: new team lead in the office, Meister on the line.
+   - *Leading leaders*: senior manager, or production manager leading Meister.
+2. **Play a chapter.** Each chapter has 5 to 9 scenarios with three or four options each. Every option costs something: no free lunch.
+3. **Balance three metrics** that pull against each other, each 0–10 from 5: **Team** (trust, psychological safety, fairness in your team), **Standing** (credibility upward and sideways) and **Result** (delivery). What protects your people often costs you upstairs, and vice versa.
+4. **Spend Energy.** Coaching, one-on-ones and careful diagnosis take time. Each option costs 0–3 Energy; a chapter has 2 per scenario. At 0 you are on autopilot and only the options that cost nothing remain.
+5. **Meet your earlier decisions.** Some choices set a flag that changes a later scenario (Leo, Hannah, Radka, Eva and others come back), and some consequences arrive only at the start of the next scenario.
+6. **Watch the boat.** The water level shows Team, the waves show falling Standing, the tilt shows Result against Team. If any metric reaches 0, the boat capsizes: leadership failure.
+7. **Learn after each choice.** A short debrief explains the trade-off with research and sources. It does not declare one correct answer. At the end, a chapter debrief shows the full causal path.
+8. **Try again.** No grade, no ranking. Players can replay a chapter, try another role and reopen past debriefs.
 
 ## What we built
 
-- **Three scenarios**, one per role: *The VR Review* (project lead), *Lunch with Marek* (new team lead), *The Shadow Draft* (leader of leaders). Each has delayed consequences and situation texts that change based on earlier choices.
-- **A deterministic game engine** (`lib/engine.ts`): same choices, same outcome; covered by unit tests.
-- **Boat-and-water visual** in SVG/CSS that reacts to the four values, including a capsize animation (respects reduced-motion settings).
+- **25 scenarios in six chapters**: 16 office scenarios (project manager, team lead, senior manager) and 9 shopfloor scenarios (Teamsprecher, Meister, production manager). Scenarios 15 and 16 (the poster and the room; the brilliant problem) close every chapter.
+- **A deterministic game engine** (`lib/engine.ts`): three metrics, Energy, flags with callbacks, delayed effects, capsizing; covered by unit tests, including the rule that every option costs something.
+- **Boat-and-water visual** in SVG/CSS that reacts to the metrics, including a capsize animation (respects reduced-motion settings).
 - **"Who's who" panel** with the people in each scenario; the ones involved in the current decision are highlighted.
-- **Three languages**: English, Czech and German, switchable at any time.
+- **Three languages**: English, Czech and German, switchable at any time, also mid-game.
 - **Intro video** with subtitles in all three languages.
 - **Progress saved on the device**: continue where you left off, see past runs, delete everything with one click.
 
@@ -48,7 +50,8 @@ Existing tools mostly train a single conversation (AI role-play), give advice in
 
 ## What could come next
 
-- A scenario library per role covering 10–12 weeks, plus topics such as performance conversations, leading upwards or a mentor joker.
+- A full career mode that plays chapters 1 → 2 → 3 in a row, with flags carried across chapters (already designed in v2).
+- More scenarios per role, plus topics such as performance conversations, leading upwards or a mentor joker.
 - A small-group mode where three people decide together.
 - Impact measurement, e.g. a situational judgement test before and after, and self-efficacy.
 - Integration into Škoda Academy onboarding for new leaders, with company sign-in where results remain visible only to the player.
@@ -99,41 +102,46 @@ npm test
 npm run typecheck
 ```
 
-Engine tests cover immediate effects, delayed effects arriving in the right week, flag variants, the capsize rule and clamping. Further tests check translation completeness, the cast highlighting and the on-device storage format.
+Engine tests cover the v2 content rules (every option costs something, deltas −3..+2, Energy budgets), Energy and autopilot, callbacks, delayed effects, capsizing and a full playthrough of every chapter. Further tests check translation completeness, the cast highlighting and the on-device storage format.
 
 ## Project layout
 
 ```
-content/scenarios/*.json   three scenarios (KONZEPT.md §5), numbers unchanged
-content/scenarios/i18n/    Czech and German scenario texts (texts only)
-lib/engine.ts              pure, deterministic game engine
-lib/profile.ts             on-device progress (localStorage, validated with zod)
-lib/scenarios.ts           loads and validates scenario JSON
-lib/fill.ts                {domain} placeholder filling
-lib/i18n/                  UI strings per language (en, de, cs)
-public/video/              intro video, subtitles, still image
-components/                start page, play and debrief screens, boat visual, panels
+docs/leadership_init_v2*.md   game system and scenario catalogue (source of truth)
+content/scenarios/sNN.json    the 25 scenarios: numbers + English text
+content/scenarios/i18n/       Czech and German texts (texts only, keyed by id)
+content/chapters.json         the six chapters and their scenario order
+content/references.json       full citations for the research anchors
+lib/engine.ts                 pure, deterministic game engine
+lib/scenarios.ts              loads and validates content, applies translations
+lib/scenarioData.ts           generated imports (run `node tools/gen-scenario-index.mjs` after adding files)
+lib/profile.ts                on-device progress (localStorage, validated with zod)
+lib/i18n/                     UI strings per language (en, de, cs)
+public/video/                 intro video, subtitles, still image
+components/                   start page, play screen, chapter debrief, boat, panels
 ```
 
-## 90-second demo script (project lead path)
+## 90-second demo script (project manager path)
 
 | Time | Do | Say |
 | --- | --- | --- |
 | 0:00 | Start page: the proverb. (Play the intro video before the demo, or skip it.) | "Every new leader sits in this boat. The team is the water." |
-| 0:15 | Under "Where are you right now?" click **Project lead without formal authority**. | "Three roles, three core conflicts. Here: get things done without being able to tell anyone what to do." |
-| 0:25 | Week 1: *Hana blocks the first VR review.* Choose **A — Escalate to the sponsor**. | "The obvious move. Result +2, respect +1. Looks great." |
-| 0:40 | **Continue** → week 3 echo appears. | "Two weeks later: what you didn't see. Influence −3, trust −1. Hana's team now has 'headset problems'." |
-| 0:55 | Week 3: choose **C — Ask the sponsor to mandate VR for all reviews**. | "Double down. Result goes to 9 out of 10." |
-| 1:05 | **Continue** → week 6 echo: trust falls to 2, the boat capsizes. | "A high result does not save the boat. That is the core message." |
-| 1:15 | **See debrief.** Scroll the causal path, research, counter-perspective, question. | "No grade. Your path, including the hidden effects, what research says, and one question for your own job." |
-| 1:30 | **Replay** or **Try another role** (back to the role cards). | "Try it again — practice with permitted mistakes." |
+| 0:10 | Point at the office/production switch, then click **Project manager without formal authority**. | "Office or shopfloor, three levels. Here: get things done without being able to tell anyone what to do." |
+| 0:20 | Scenario 1, the change board nobody uses. Choose **A — Escalate to Dr. Kraus** (no Energy). | "The quick move. Result +1, but Team −2 and Standing −1." Show the research debrief. |
+| 0:40 | Scenario 2, the resource tug-of-war. Choose **A — Ask Priya to cover both** (no Energy). | "Again the cheap option. Team is down to 1." |
+| 0:55 | Scenario 3, the supplier who always says yes. Choose **D — Absorb it quietly**. | "Looks smooth upward, Result is up. But Team hits 0: the boat capsizes." |
+| 1:10 | **Chapter debrief.** Scroll the path. | "Leadership failure. No grade, but you see what each choice cost and when. Good results did not save the boat." |
+| 1:25 | **Play this chapter again** or **Try another role**. | "Try it again, or switch to the shopfloor." |
 
-A non-capsizing path for comparison: week 1 **B** (ask Hana what she loses), week 3 **A** (budget question to Lukas together), week 6 **B** (present together).
+To show a hidden consequence, play the shopfloor Teamsprecher chapter: in scenario 17 choose **A — Let it go this once**; at the start of scenario 18 the consequence card shows Standing −2 and Result −1 ("Next week").
 
 ## Content status
 
-- Scenario numbers are copied exactly from KONZEPT.md §5.
-- **Drafts awaiting review:** the echo lines ("What you didn't see: …") and the counter-perspective texts were written for the MVP because the concept does not specify them. They are marked `echoesDraft` / `counterPerspectiveDraft` in the scenario JSON, and the debrief shows "Draft text — under review".
+- All numbers, Energy costs, delayed effects and flags were checked automatically against the v2 documents (84 options, no differences).
+- Small text changes for players: internal flag names and notes such as "the player meets Leo again" were turned into plain sentences, and the callback notes ("Because you once …") were written for the game. Scenarios 12 and 22 got one sentence of context from the v2 character lists (the cancelled hybrid variant; the extra Saturday shift).
+- Not verified: shopfloor job titles at Škoda (Teamsprecher, Meister, *mistr*), and the references marked "verify" in the v2 documents.
+- The Czech and German texts are translations without a native-speaker review.
+- Changing content: edit `content/scenarios/sNN.json` (numbers and English) and the matching files in `content/scenarios/i18n/`. `npm test` checks the v2 rules and that every translation is complete.
 
 ## Ethics constraints
 

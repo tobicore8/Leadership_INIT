@@ -1,0 +1,40 @@
+{
+  "title": "Das brillante Problem",
+  "competency": "Leistung vs. Teamkultur, Verhaltensstandards setzen.",
+  "you": "Du führst das Team, in dem Viktor arbeitet.",
+  "situation": "Viktor fällt Kolleg/innen ins Wort, behält kritisches Modellwissen für sich, und Junior-Ingenieure trauen sich nicht, ihn etwas zu fragen. Zwei gute Ingenieure haben angedeutet, dass sie seinetwegen über einen Wechsel nachdenken. Der Produktionsstart ist in fünf Monaten, und niemand sonst kann seine Simulationen fahren.",
+  "debrief": "Eine Person, die zwischenmenschliche Normen verletzt, kann das Verhalten des ganzen Teams herunterziehen (Felps, Mitchell & Byington, 2006). In den Daten von Housman und Minor brachte es mehr, eine toxische Person zu vermeiden, als einen Top-Performer einzustellen. Option B ist das, was die Forschung nahelegt – und kurzfristig kostet sie genau das, was du befürchtest: Leistung und das Vertrauen deines Chefs.",
+  "cast": {
+    "viktor": {
+      "name": "Viktor",
+      "position": "Spezialist für Crashsimulation",
+      "details": "Liefert 140 % des Ziels. Brillant, schnell und schroff.",
+      "aliases": [
+        "Viktor",
+        "Viktors"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Für die Zahlen dulden",
+      "outcome": "Zwei Ingenieure kündigen. Rekrutierung und Einarbeitung der Nachfolge kosten mehr, als Viktors Mehrleistung eingebracht hat.",
+      "when": "Drei Monate später"
+    },
+    "B": {
+      "label": "Belohnung an Verhalten knüpfen",
+      "description": "Gib Viktor konkrete Beispiele und mach klar, dass Bonus und Beförderung davon abhängen, wie er mit Menschen umgeht.",
+      "outcome": "Dein Chef ist nervös, Viktor vor dem Produktionsstart zu verlieren. Viktor schmollt und wird wochenlang langsamer. Dann ändert er sich – oder er geht."
+    },
+    "C": {
+      "label": "In eine Sonderrolle isolieren",
+      "description": "Versetze Viktor in eine Solo-Rolle für „Sonderprojekte“ mit wenig Teamkontakt.",
+      "outcome": "Jetzt weniger Reibung. Die Botschaft an alle anderen: Brillante Leute bekommen Sonderbehandlung."
+    }
+  },
+  "callbacks": {
+    "FAVOURITISM": {
+      "note": "Weil du einmal deinen Freund Ben statt deiner stärksten Ingenieurin nominiert hast, geht das Team davon aus, dass du Leute schützt, die du magst."
+    }
+  }
+}

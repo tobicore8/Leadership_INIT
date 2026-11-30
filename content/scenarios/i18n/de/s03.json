@@ -1,0 +1,48 @@
+{
+  "title": "Der Lieferant, der immer Ja sagt",
+  "competency": "Verbindlichkeit ohne Hierarchie, externe Partner steuern.",
+  "you": "Projektleitung, Kestrel.",
+  "situation": "Zum dritten Mal in Folge sagt Thomas im gemeinsamen Wochentermin: „Kein Problem, ihr habt die Daten bis Mittwoch.“ Der Mittwoch vergeht ohne Daten. Zwei deiner Ingenieure sitzen untätig herum. Der Vertrag läuft über den Einkauf, nicht über dich.",
+  "debrief": "Edmondsons Unterscheidung gilt auch für externe Partner: Druck ohne Sicherheit erzeugt defensive „Ja“-Antworten, Sicherheit ohne Verbindlichkeit erzeugt verpasste Termine. Das private Telefonat (B) bringt die echte Ursache ans Licht, aber dein eigenes Team muss sehen, dass es Verbindlichkeit gibt.",
+  "cast": {
+    "thomas": {
+      "name": "Thomas",
+      "position": "Account Lead bei Contech",
+      "details": "Contech ist der externe Engineering-Dienstleister für Türen und Klappen.",
+      "aliases": [
+        "Thomas"
+      ]
+    },
+    "engineers": {
+      "name": "Deine Ingenieure",
+      "position": "Dein eigenes Team",
+      "details": "Sie warten auf die Daten von Contech, bevor sie weitermachen können.",
+      "aliases": [
+        "Ingenieure"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Es im Wochentermin ansprechen",
+      "description": "Liste vor beiden Teams die drei verpassten Termine auf und fordere eine verbindliche Zusage.",
+      "outcome": "Deine Ingenieure sind erleichtert. Thomas beschwert sich beim Einkauf, du hättest ihn vor seinen Leuten bloßgestellt."
+    },
+    "B": {
+      "label": "Privates Telefonat, um die Ursache zu finden",
+      "description": "Ruf Thomas unter vier Augen an und frag, was wirklich los ist.",
+      "outcome": "Thomas gibt zu, dass Contech seine zwei besten Modellierer zu einem anderen Autohersteller abgezogen hat. Ihr vereinbart einen realistischen Plan. Deine Ingenieure sehen keine sichtbare Konsequenz und murren."
+    },
+    "C": {
+      "label": "Formale Eskalation über den Einkauf",
+      "description": "Fordere vertragliche Nachbesserung oder einen anderen Dienstleister.",
+      "outcome": "Contech wird abgemahnt. Ein Wechsel des Dienstleisters würde sechs Wochen Einarbeitung kosten."
+    },
+    "D": {
+      "label": "Es still auffangen",
+      "description": "Lass dein eigenes Team die fehlenden Daten mit Überstunden nachbauen.",
+      "outcome": "Nach oben sieht alles glatt aus. Dein Team zahlt für das Versagen eines anderen."
+    }
+  },
+  "callbacks": {}
+}

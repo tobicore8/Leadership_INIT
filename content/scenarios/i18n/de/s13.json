@@ -1,0 +1,47 @@
+{
+  "title": "Die Beschwerde über die Ebene hinweg",
+  "competency": "Führungsebenen respektieren, Führungskräfte coachen.",
+  "you": "Senior Manager.",
+  "situation": "Ines bittet um 15 Minuten und schließt die Tür: „Ich will Leo keinen Ärger machen, aber er kontrolliert jede einzelne E-Mail, die ich schreibe. Kannst du ihm sagen, dass er sich zurücknehmen soll?“",
+  "debrief": "Wenn Senior Manager Probleme für ihre Teamleitungen lösen, zerbrechen sie die Pipeline, statt sie aufzubauen (Charan, Drotter & Noel, 2011). Beide zu coachen erhält die Ebene und löst das Problem, ist aber langsam.",
+  "cast": {
+    "leo": {
+      "name": "Leo",
+      "position": "Teamleitung, berichtet an dich",
+      "aliases": [
+        "Leo",
+        "Leos"
+      ]
+    },
+    "ines": {
+      "name": "Ines",
+      "position": "Ingenieurin in Leos Team",
+      "details": "Talentiert.",
+      "aliases": [
+        "Ines"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Selbst eingreifen",
+      "description": "Sag Leo direkt, er soll aufhören, Ines zu kontrollieren.",
+      "outcome": "Ines bekommt schnell Luft. Leo fühlt sich untergraben, und Ines lernt, dass sie ihre Führungskraft umgehen kann."
+    },
+    "B": {
+      "label": "Sie zu Leo zurückschicken",
+      "description": "„Bitte kläre das direkt mit Leo.“",
+      "outcome": "Leo schätzt, dass du seine Rolle stützt. Ines hört auf, Dinge anzusprechen, und drei Monate später bewirbt sie sich woanders."
+    },
+    "C": {
+      "label": "Beide coachen, getrennt",
+      "description": "Coache Ines, wie sie es bei Leo ansprechen kann. Erkunde getrennt davon mit Leo seine Delegationsgewohnheiten, ohne zu verraten, dass Ines bei dir war.",
+      "outcome": "Es dauert sechs Wochen. Ines' Projekt verlangsamt sich in der Zwischenzeit."
+    }
+  },
+  "callbacks": {
+    "LEO_DEPENDENT": {
+      "note": "Leo kontrolliert so eng, weil er von dir gelernt hat, dass der Chef alles prüft und korrigiert: Du hast seine Arbeit einmal über Nacht neu geschrieben."
+    }
+  }
+}

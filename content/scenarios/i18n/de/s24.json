@@ -1,0 +1,50 @@
+{
+  "title": "Die junge Meisterin und der Veteran",
+  "competency": "Glaubwürdigkeit jenseits von Titel und Alter, mit einem übergangenen Rivalen umgehen.",
+  "you": "Neu ernannte/r Meister/in, 29, starker technischer Hintergrund.",
+  "situation": "Seit du vor zwei Wochen übernommen hast, macht Josef genau das, was man ihm sagt, und keinen Handgriff mehr. Er gibt seine Tipps zur Störungssuche nicht mehr weiter, und in Hörweite jüngerer Werker murmelt er: „Mal sehen, wie das Lehrbuch funktioniert, wenn die Presse klemmt.“",
+  "debrief": "In der Produktion ist ein Titel im Vergleich zu verdienter Glaubwürdigkeit noch weniger wert als im Büro (Hill, 2003). Echter Respekt vor dem Handwerk des Veteranen, verbunden mit einer klaren, direkten Grenze (Scott, 2017), ist der Ansatz, den die Literatur empfiehlt. Er braucht Wochen, bis er sich auszahlt.",
+  "cast": {
+    "josef": {
+      "name": "Josef",
+      "position": "Erfahrener Werker",
+      "details": "30 Jahre im Werk. Hat sich auf deine Stelle beworben und sie nicht bekommen. Erkennt jede Maschine am Klang und hat große informelle Autorität.",
+      "aliases": [
+        "Josef"
+      ]
+    },
+    "radka": {
+      "name": "Radka",
+      "position": "Produktionsleiterin, deine Chefin",
+      "aliases": [
+        "Radka"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Den Rang ausspielen",
+      "description": "Erinnere Josef in der Halle daran, dass du jetzt Meister/in bist und volle Mitarbeit erwartest.",
+      "outcome": "Radka sieht, dass du dich durchsetzt. Josef geht in Dienst nach Vorschrift, und die Alteingesessenen schließen sich hinter ihm zusammen.",
+      "when": "In den folgenden Wochen"
+    },
+    "B": {
+      "label": "Josef machen lassen",
+      "description": "Lass Josef die Linie informell führen, während du Papierkram erledigst.",
+      "outcome": "Die Linie läuft gut, und die Alteingesessenen sind zufrieden. Alle, auch deine Chefin, sehen, wer wirklich das Sagen hat."
+    },
+    "C": {
+      "label": "Unter vier Augen: sein Handwerk respektieren, eine klare Linie ziehen",
+      "description": "Lade Josef abseits der Linie auf einen Kaffee ein. „Du wolltest diesen Job, und du kennst diese Maschinen besser als ich. Ich hätte gern deine Hilfe bei unseren Rüstzeiten. Und wenn du mich vor den Jungen untergräbst, schadet das der ganzen Schicht. Wie kriegen wir das hin?“",
+      "outcome": "Josef ist überrascht. Er wird nicht über Nacht dein Freund, aber die Bemerkungen hören auf. Ein paar Wochen lang bleiben die Rüstprobleme, bis er anfängt, sein Wissen zu teilen."
+    }
+  },
+  "callbacks": {
+    "EVA_EMPOWERED": {
+      "note": "Weil du Evas Rolle damals gestärkt hast, stellt sie sich vor ihrer Gruppe offen hinter dich."
+    },
+    "EVA_SIDELINED": {
+      "note": "Weil du Karels Anliegen damals an Eva vorbei erledigt hast, sieht die Linie dich schon als jemanden, der Leute übergeht."
+    }
+  }
+}

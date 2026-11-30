@@ -1,0 +1,44 @@
+{
+  "title": "Am Teamsprecher vorbei",
+  "competency": "Die Führungsebene unter dir respektieren.",
+  "you": "Meister/in.",
+  "situation": "Zum dritten Mal diese Woche geht Karel an Eva vorbei zu deinem Schreibtisch und bittet dich, einen Stationstausch zu genehmigen und eine fehlende Teilekiste liefern zu lassen. Zehn Meter entfernt schaut Eva zu.",
+  "debrief": "Ein Meister, der die Arbeit der Teamsprecherin macht, schwächt beide Ebenen (Charan, Drotter & Noel, 2011). Umleiten kostet in dem Moment Zeit. Es selbst zu machen, kostet in den folgenden Wochen viel mehr.",
+  "cast": {
+    "eva": {
+      "name": "Eva",
+      "position": "Neue Teamsprecherin, Linie B",
+      "details": "Vor vier Wochen befördert.",
+      "aliases": [
+        "Eva"
+      ]
+    },
+    "karel": {
+      "name": "Karel",
+      "position": "Werker, Linie B",
+      "details": "Gewohnt, alles direkt zu dir zu bringen.",
+      "aliases": [
+        "Karel"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Selbst erledigen",
+      "description": "Genehmige den Tausch und funk die Logistik selbst an.",
+      "outcome": "In 30 Sekunden erledigt. Die Linie hat gelernt, dass Eva nicht zählt, und zwei Wochen später ertrinkt dein Schreibtisch in Kleinkram.",
+      "when": "Zwei Wochen später"
+    },
+    "B": {
+      "label": "Karel kurz angebunden wegschicken",
+      "description": "„Bring mir das nicht. Geh zu Eva!“",
+      "outcome": "Karel fühlt sich abgewimmelt und nimmt es dir und Eva übel."
+    },
+    "C": {
+      "label": "Gemeinsam zu Eva gehen",
+      "description": "„Gut, dass dir die Kiste aufgefallen ist, Karel. Eva koordiniert Linie B, also gehen wir zusammen zu ihr.“",
+      "outcome": "Evas Rolle an der Linie wird sichtbar gestärkt. In der Zwischenzeit dauert die fehlende Kiste 20 Minuten länger, und der Linie fehlen Teile."
+    }
+  },
+  "callbacks": {}
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Die ehemalige Rivalin",
+  "competency": "Schwierige Gespräche, mit Enttäuschung umgehen.",
+  "you": "Teamleitung.",
+  "situation": "Drei Wochen nach deiner Beförderung macht Hannah nur noch das Nötigste. In Meetings verschränkt sie die Arme und kommentiert: „Klar, mal sehen, wie das in der Praxis funktioniert.“ Andere fangen an, ihren Ton zu übernehmen.",
+  "debrief": "Unausgesprochener Groll breitet sich aus. Option C rettet das Ergebnis, beschädigt aber die wahrgenommene Fairness für alle anderen (Colquitt, 2001). Option B ist der Ansatz, den die Literatur empfiehlt – und hier der teuerste. Hannah kommt in Szenario 12 als eine deiner Teamleiterinnen zurück.",
+  "cast": {
+    "hannah": {
+      "name": "Hannah",
+      "position": "Senior-Ingenieurin",
+      "details": "Hat sich auf dieselbe Stelle beworben wie du. Sehr kompetent, sichtbar enttäuscht.",
+      "aliases": [
+        "Hannah",
+        "Hannahs"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Aussitzen",
+      "description": "Geh davon aus, dass sie ein paar Monate braucht."
+    },
+    "B": {
+      "label": "Direkt ansprechen, unter vier Augen",
+      "description": "Erkenne an, dass sie die Stelle wollte, sag ihr, dass du ihre Expertise schätzt, und zieh eine klare Linie zum Verhalten in Meetings.",
+      "outcome": "Das Gespräch ist hart. Danach erwähnt Hannah bei deinem Chef, die „neue Leitung konfrontiert Leute“. In den folgenden Wochen ändert sich der Ton in den Meetings aber."
+    },
+    "C": {
+      "label": "Sie mit einem Prestigeprojekt gewinnen",
+      "description": "Sag nichts zu den Kommentaren und gib ihr die sichtbarste Aufgabe.",
+      "outcome": "Die Arbeit ist exzellent. Der Rest des Teams schließt daraus, dass Sarkasmus belohnt wird."
+    }
+  },
+  "callbacks": {}
+}

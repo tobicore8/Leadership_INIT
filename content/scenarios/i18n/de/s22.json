@@ -1,0 +1,46 @@
+{
+  "title": "Die Samstagsschicht",
+  "competency": "Prozedurale Fairness, Mitbestimmung.",
+  "you": "Meister/in.",
+  "situation": "Die Werkleitung hat eine zusätzliche Samstagsfrühschicht angeordnet, um Rückstand aufzuholen. Am Mittwochnachmittag erfährst du, dass du 15 Werker/innen für Samstag brauchst, und der Plan muss bis morgen aushängen. Deine 15 schnellsten Leute liefern immer, haben diesen Monat aber schon zwei Samstage gearbeitet. Der Betriebsrat kommt vorbei: „Mach das bitte nach Vorschrift. Es wird schon über ungleich verteilte Überstunden geredet.“",
+  "debrief": "Wo Überstunden Geld und Sichtbarkeit bedeuten, entscheidet der Prozess darüber, ob ein Plan akzeptiert wird (Colquitt, 2001). Menschen akzeptieren, nicht ausgewählt zu werden, wenn die Regeln transparent, konsistent und mit ihrer Vertretung abgestimmt sind. Der Preis ist Ausbringung – und Energie.",
+  "cast": {
+    "plant_mgmt": {
+      "name": "Werkleitung",
+      "position": "Hat eine Zusatzschicht angeordnet",
+      "details": "Will eine zusätzliche Samstagsfrühschicht, um Rückstand aufzuholen.",
+      "aliases": [
+        "Werkleitung"
+      ]
+    },
+    "union": {
+      "name": "Betriebsrat",
+      "position": "Arbeitnehmervertretung",
+      "details": "Achtet genau auf die Verteilung der Überstunden.",
+      "aliases": [
+        "Betriebsrat"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Wieder dieselben 15",
+      "outcome": "Die Ausbringung am Samstag ist hervorragend. Deine Besten sind müde, andere beschweren sich, dass ihnen Überstundenzuschläge entgehen, und der Betriebsrat legt Beschwerde ein."
+    },
+    "B": {
+      "label": "Wer zuerst kommt, mahlt zuerst",
+      "description": "Häng eine leere Liste aus und nimm die ersten 15 Namen.",
+      "outcome": "An zwei kritischen Stationen steht am Samstag niemand mit Qualifikation, und die Linie steht. Die Spätschicht beschwert sich, sie hätte die Liste nie gesehen."
+    },
+    "C": {
+      "label": "Transparente Kriterien, abgestimmt mit dem Betriebsrat",
+      "description": "Prüf das Überstundenkonto, öffne ein 24-Stunden-Fenster für Freiwillige mit Vorrang für alle mit weniger Samstagen, stell sicher, dass jede kritische Station besetzt ist, und teil die Kriterien vor dem Aushang mit dem Betriebsrat.",
+      "outcome": "Der Plan wird akzeptiert, und der Betriebsrat stützt dich, als sich ein Werker beschwert. Zwei weniger erfahrene Werker an kritischen Stationen bedeuten, dass die Samstagsausbringung niedriger ist als mit dem A-Team."
+    }
+  },
+  "callbacks": {
+    "RADKA_WARY": {
+      "note": "Weil du Radka damals das Ultimatum der Gruppe überbracht hast, hinterfragt sie die niedrigere Samstagsausbringung."
+    }
+  }
+}

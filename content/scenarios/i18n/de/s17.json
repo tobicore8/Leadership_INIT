@@ -1,0 +1,47 @@
+{
+  "title": "Die überbrückte Sicherung",
+  "competency": "Einfluss unter Kolleg/innen auf Sicherheit, ohne formale Macht.",
+  "you": "Teamsprecher/in in einer Gruppe von 10 Werker/innen. Keine disziplinarische Befugnis.",
+  "situation": "Eine Störung am Förderband hat deinen Abschnitt vier Minuten hinter den Takt gebracht. Du siehst, wie Petr die Zweihand-Sicherheitsschaltung an einer Clinchpresse verkeilt, damit er sie mit einer Hand bedienen kann. Das spart ihm drei Sekunden pro Takt. Niemand sagt etwas. Alle wollen das Schichtziel schaffen.",
+  "debrief": "Das Sicherheitsklima wird dadurch bestimmt, was unter Zeitdruck geduldet wird (Zohar, 2000). Als Teamsprecher/in bist du nicht die Führungskraft, aber die sichtbarste Person am Band. Option C fühlt sich wie die beste Antwort unter Kolleg/innen an, aber eine solche Gefahr muss in der Regel gemeldet werden. Option D ist das, was die Regeln verlangen – und sozial die teuerste.",
+  "cast": {
+    "petr": {
+      "name": "Petr",
+      "position": "Werker",
+      "details": "15 Jahre am Band, schnell, bei allen beliebt.",
+      "aliases": [
+        "Petr"
+      ]
+    },
+    "meister": {
+      "name": "Der Meister",
+      "position": "Deine Schichtführung",
+      "aliases": [
+        "Meister"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Dieses eine Mal durchgehen lassen",
+      "outcome": "Das Ziel wird erreicht. Zwei jüngere Werker kopieren den Trick. Eine Woche später quetscht sich einer von ihnen die Hand, und die Untersuchung ergibt, dass die Überbrückung allen bekannt war.",
+      "when": "Nächste Woche"
+    },
+    "B": {
+      "label": "Petr beim Meister melden, ohne vorher mit ihm zu reden",
+      "outcome": "Der Meister greift sofort ein. Am Band bist du jetzt „die Petze“, und niemand erzählt dir mehr von Problemen."
+    },
+    "C": {
+      "label": "Mit Petr reden, auf Augenhöhe, und es dabei belassen",
+      "description": "„Petr, nimm den Keil raus. Für vier Minuten riskieren wir keine Hand. Ich sag dem Meister, dass uns das Band zurückgeworfen hat.“",
+      "outcome": "Petr murrt und entfernt den Keil. Beim nächsten Sicherheitsaudit kommt heraus, dass es eine Überbrückung gab und du davon wusstest, ohne sie zu melden.",
+      "when": "Sicherheitsaudit"
+    },
+    "D": {
+      "label": "Mit Petr reden und die Gefahr melden",
+      "description": "Bring Petr dazu, den Keil zu entfernen. Sag dann dem Meister, dass sich die Pressensteuerung überbrücken lässt und der Zeitdruck durch die Bandstörung das antreibt – ohne es an Petr persönlich festzumachen.",
+      "outcome": "Die Instandhaltung baut eine Manipulationsprüfung an die Presse. Einige Kolleg/innen finden trotzdem, du bist nach oben gegangen."
+    }
+  },
+  "callbacks": {}
+}

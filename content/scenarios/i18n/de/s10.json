@@ -1,0 +1,37 @@
+{
+  "title": "Der große Umbau an Tag 15",
+  "competency": "Diagnostische Geduld, Veränderung führen.",
+  "you": "Variante: Du wurdest extern als Teamleitung eingestellt. Heute ist Tag 15.",
+  "situation": "Die Tabelle verschwendet etwa drei Stunden pro Woche. Bei deinem vorherigen Arbeitgeber hast du ein automatisiertes Dashboard gebaut, das zehnmal besser ist. Du könntest es nächsten Montag ausrollen.",
+  "debrief": "Watkins (2013) warnt vor dem Handlungsimperativ: Dinge zu ändern, bevor man verstanden hat, warum es sie gibt. Beachte, dass die Kosten von Option A erst später auftauchen. Genau deshalb funktioniert die Falle im echten Leben.",
+  "cast": {
+    "team6": {
+      "name": "Das Team",
+      "position": "6 Ingenieur/innen",
+      "details": "Steuern ihre Arbeit seit Jahren über eine selbstgebaute Tracking-Tabelle.",
+      "aliases": [
+        "Team"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Am Montag ausrollen",
+      "outcome": "Dein Chef mag den schnellen Erfolg. Zum Monatsende stellt sich heraus, dass die Tabelle den Kostenbericht fürs Controlling gespeist hat. Das Controlling eskaliert.",
+      "when": "Monatsende"
+    },
+    "B": {
+      "label": "Erst 30 Tage lang nach dem „Warum“ fragen",
+      "outcome": "Dein Chef fragt, was du eigentlich machst. Du findest die Abhängigkeit zum Controlling und startest das Upgrade an Tag 45 gemeinsam mit dem Team.",
+      "when": "Tag 45"
+    },
+    "C": {
+      "label": "Parallel zur alten Tabelle pilotieren",
+      "outcome": "Zwei Ingenieure pflegen einen Monat lang beide Systeme und beschweren sich. In Woche 3 zeigt sich die Abhängigkeit zum Controlling, bevor sie etwas kaputt macht."
+    },
+    "D": {
+      "label": "Sechs Monate in Ruhe lassen"
+    }
+  },
+  "callbacks": {}
+}

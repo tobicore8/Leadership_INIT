@@ -1,0 +1,49 @@
+{
+  "title": "Die Botenfalle",
+  "competency": "Brücke zwischen Team und Management, Rollenklarheit.",
+  "you": "Teamsprecher/in.",
+  "situation": "Die Logistik hat ein neues Teileregal zwei Meter zu weit von Station 4 aufgestellt. In der Pause stellt dich die Gruppe: „Du bist unser Teamsprecher. Sag Radka, dass das Layout Mist ist und wir den Takt nicht schaffen, bis die Logistik es zurückstellt!“",
+  "debrief": "Ein Teamsprecher ist weder Gewerkschaftssprecher noch Sprachrohr des Managements. Fakten und Daten sind eine Einflussquelle, die keine Autorität braucht (Raven, 1965), und kleine, gemessene Verbesserungsvorschläge sind der Weg, wie sich die Linie verbessern soll (Liker, 2004). Daten brauchen aber Zeit, und diese Zeit bezahlt zuerst die Gruppe.",
+  "cast": {
+    "group": {
+      "name": "Deine Gruppe",
+      "position": "Werker/innen",
+      "details": "Wütend über ein neues Teileregal.",
+      "aliases": [
+        "Gruppe"
+      ]
+    },
+    "radka": {
+      "name": "Radka",
+      "position": "Meisterin",
+      "details": "Steht unter Druck der Werkleitung, die Ausbringung stabil zu halten.",
+      "aliases": [
+        "Radka"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Das Ultimatum wörtlich überbringen",
+      "outcome": "Radka fühlt sich überrumpelt und lehnt ab. Die Gruppe hält dich für loyal, aber erreicht hast du nichts."
+    },
+    "B": {
+      "label": "Sich auf die Seite des Managements stellen",
+      "description": "Sag der Gruppe, dass die Logistik das Layout freigegeben hat und sie damit leben muss.",
+      "outcome": "Die Gruppe fühlt sich verraten und sieht dich nicht mehr als ihre Vertretung. Die Verlangsamung passiert trotzdem.",
+      "when": "Nächste Woche"
+    },
+    "C": {
+      "label": "Die Wut in Daten verwandeln",
+      "description": "Miss mit der Gruppe die zusätzlichen Wege (etwa vier Sekunden pro Takt) und bring Radka einen kurzen KVP-Vorschlag mit den Auswirkungen auf Takt und Ergonomie.",
+      "outcome": "Die Gruppe wollte heute Taten, keine Stoppuhr. Drei Tage später wird das Regal versetzt, und die Gruppe sieht, was die Daten bewirkt haben.",
+      "when": "Regal versetzt, Tag 3"
+    },
+    "D": {
+      "label": "Radka ans Band holen",
+      "description": "Bitte Radka, in der Pause zu Station 4 zu kommen und sich das Problem selbst anzusehen.",
+      "outcome": "Sie sieht das Problem sofort und ruft die Logistik an. Dass sie vor der Gruppe herbeizitiert wurde, gefällt ihr nicht."
+    }
+  },
+  "callbacks": {}
+}

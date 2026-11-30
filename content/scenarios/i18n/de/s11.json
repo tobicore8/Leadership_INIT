@@ -1,0 +1,50 @@
+{
+  "title": "Deine eigene Skizze",
+  "competency": "Führungskräfte entwickeln, aus dem Rampenlicht treten.",
+  "you": "Leitung Exterieur-Design, drei Teamleitungen berichten an dich.",
+  "situation": "Nebenbei hast du eigene Skizzen für das Facelift entwickelt. Ehrlich gesagt hältst du sie für stärker als den Vorschlag des Teams. Dem Chefdesigner würden sie wahrscheinlich gefallen.",
+  "debrief": "Im dritten Übergang ist es deine Aufgabe, deine Führungskräfte erfolgreich zu machen, nicht die beste Designerin oder der beste Designer im Raum zu sein (Charan, Drotter & Noel, 2011). Wer als Senior Manager mit dem eigenen Team konkurriert, zeigt, dass die Arbeitswerte der früheren Rolle nie losgelassen wurden. Die Versuchung ist echt, weil deine eigene Idee vielleicht wirklich besser ist.",
+  "cast": {
+    "leo": {
+      "name": "Leo",
+      "position": "Eine deiner Teamleitungen",
+      "details": "Sein Team hat acht Wochen lang das Facelift-Thema entwickelt.",
+      "aliases": [
+        "Leo",
+        "Leos"
+      ]
+    },
+    "chief_designer": {
+      "name": "Der Chefdesigner",
+      "position": "Wählt das Thema aus",
+      "details": "Kommt am Freitag, um das Thema auszuwählen.",
+      "aliases": [
+        "Chefdesigner"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Deine Skizzen „als Alternative“ zeigen",
+      "outcome": "Der Chefdesigner ist interessiert. Leos Team merkt, dass es gegen den eigenen Chef angetreten ist."
+    },
+    "B": {
+      "label": "Nur den Vorschlag des Teams präsentieren",
+      "description": "Lass deine Skizzen in der Schublade.",
+      "outcome": "Das Thema des Teams wird gewählt. Der Chefdesigner fragt, was dein eigener Beitrag war, und du glaubst, das Thema hätte besser sein können."
+    },
+    "C": {
+      "label": "Deine Idee über Leo einbringen",
+      "description": "Zeig Leo deine Skizzen vor Freitag und lass sein Team entscheiden, was es übernimmt.",
+      "outcome": "Das Team übernimmt Teile deiner Idee und arbeitet drei Nächte durch. Einige haben das Gefühl, keine echte Wahl gehabt zu haben."
+    }
+  },
+  "callbacks": {
+    "LEO_DEPENDENT": {
+      "note": "Weil du Leos Arbeit einmal über Nacht neu geschrieben hast, kopiert er einfach deine Skizze."
+    },
+    "LEO_GROWING": {
+      "note": "Weil du Leo hast wachsen lassen, ist der Vorschlag seines Teams stärker."
+    }
+  }
+}

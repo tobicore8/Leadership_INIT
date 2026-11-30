@@ -1,0 +1,46 @@
+{
+  "title": "Der Mittagstisch",
+  "competency": "Grenzen setzen, Identitätswechsel, ein Netzwerk unter Gleichrangigen aufbauen.",
+  "you": "Frisch beförderte Teamleitung Exterieur-Entwicklung (bis letzten Monat Kollegin bzw. Kollege in diesem Team).",
+  "situation": "Zweite Woche in der Rolle. Um 12 Uhr kommen Sam und Maya vorbei: „Kantine? Wir haben was über den neuen Abteilungsleiter gehört.“ Im selben Moment schreibt dir Claire: „Ein paar von uns Teamleitern gehen zusammen essen – kommst du mit?“",
+  "debrief": "Hill (2003) beschreibt, wie neue Führungskräfte aus emotionaler Sicherheit an ihrer alten Identität unter Gleichen festhalten und wie sehr sie die Bedeutung eines Netzwerks unter ihren neuen Peers unterschätzen. Keine Option ist kostenlos, weil der Rollenwechsel selbst etwas kostet. Die eigentliche Frage ist, welchen Preis du zahlst und wann.",
+  "cast": {
+    "sam_maya": {
+      "name": "Sam & Maya",
+      "position": "Deine engsten Kolleg/innen",
+      "details": "Deine engsten Kolleg/innen der letzten drei Jahre.",
+      "aliases": [
+        "Sam",
+        "Maya"
+      ]
+    },
+    "claire": {
+      "name": "Claire",
+      "position": "Teamleitung Interieur",
+      "details": "Erfahrene Teamleiterin des benachbarten Interieur-Teams.",
+      "aliases": [
+        "Claire"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Mit dem alten Team gehen",
+      "description": "Bleib Teil der Gruppe, damit niemand denkt, die Beförderung sei dir zu Kopf gestiegen."
+    },
+    "B": {
+      "label": "Endgültig zu den Führungskräften wechseln",
+      "description": "Sag höflich ab und iss ab jetzt mit den anderen Teamleitern."
+    },
+    "C": {
+      "label": "Aufteilen und neu sortieren",
+      "description": "Geh heute mit Claire und richte ein festes Team-Mittagessen am Freitag ein. Wenn dort getratscht wird, hör zu, aber mach nicht mit.",
+      "outcome": "Sam und Maya spüren dein erstes „Nein“. Es dauert Wochen, bis sich der neue Rhythmus normal anfühlt."
+    },
+    "D": {
+      "label": "Am Schreibtisch essen",
+      "description": "Sag, du hättest „zu viel zu tun“, und weich der Entscheidung aus."
+    }
+  },
+  "callbacks": {}
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Der Andon-Zug kurz vor Schichtende",
+  "competency": "Psychologische Sicherheit unter Zeitdruck, Qualität vs. Ausbringung.",
+  "you": "Meister/in, 45 Werker/innen in vier Gruppen.",
+  "situation": "Zwanzig Minuten vor Ende der Spätschicht. Wegen einer Lieferverzögerung liegst du schon 12 Fahrzeuge zurück. Die Andon-Leuchte an der Endmontage geht an: Filip hat gezogen. Die Linie hält an der nächsten festen Position, wenn das Problem nicht gelöst wird. Du siehst eine leichte Fehlausrichtung einer Verkleidung. Sie könnte durchgehen – oder weiter hinten teure Nacharbeit verursachen.",
+  "debrief": "In der Toyota-Logik ist Anhalten, um ein Problem zu beheben, erwartet und keine Störung (Liker, 2004). Wie ein Meister in diesen ersten 30 Sekunden reagiert, lehrt 45 Menschen, ob Ansprechen sicher ist (Edmondson, 2018). Option D ist der pragmatische Mittelweg, den viele erfahrene Meister tatsächlich wählen. Er schützt Filip, lässt die Ursache aber bis zum Morgen offen.",
+  "cast": {
+    "filip": {
+      "name": "Filip",
+      "position": "Werker in der Endmontage Trim",
+      "details": "Relativ neu, gewissenhaft.",
+      "aliases": [
+        "Filip"
+      ]
+    },
+    "radka": {
+      "name": "Radka",
+      "position": "Produktionsleiterin, deine Chefin",
+      "aliases": [
+        "Radka",
+        "Produktionsleiterin",
+        "Produktionsleitung"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Filip anfahren und neu starten",
+      "description": "„Wir sind 12 Autos hinten. Zieh nicht für so eine Kleinigkeit!“",
+      "outcome": "Du holst heute Abend vier Autos auf. Alle, die zugeschaut haben, haben gelernt, nicht am Andon zu ziehen. Drei Tage später erreicht eine Serie von Fehlern die Endkontrolle.",
+      "when": "Drei Tage später"
+    },
+    "B": {
+      "label": "Filip danken und das Problem eindämmen",
+      "description": "Dank ihm offen, prüf mit der Qualität, ob es ein Einzelfall oder eine wandernde Vorrichtung ist, protokolliere den Stopp und starte neu, sobald die Ursache eingedämmt ist.",
+      "outcome": "Die Schicht verfehlt ihr Ziel um zwei weitere Fahrzeuge, und die Produktionsleitung ruft an. Du hast einen wiederkehrenden Fehler gestoppt, und die ganze Schicht hat gesehen, dass „Qualität zuerst“ ernst gemeint ist."
+    },
+    "C": {
+      "label": "Selbst richten, ohne zu protokollieren",
+      "description": "Drück das Verkleidungsteil selbst in Position und starte neu, ohne die Qualität zu informieren.",
+      "outcome": "Die Linie läuft. Die Vorrichtung ist weiter verstellt, und die Nachtschicht hat dasselbe Problem.",
+      "when": "Nachtschicht"
+    },
+    "D": {
+      "label": "Mit Sperrzettel weiterlaufen lassen",
+      "description": "Dank Filip, markier das Fahrzeug für Nacharbeit, protokolliere den Stopp und lass die Qualität morgen früh die Vorrichtung prüfen.",
+      "outcome": "Die Linie läuft weiter, und der Fall ist dokumentiert. Die Nacharbeit kostet Geld, und die Vorrichtung driftet bis zum Morgen weiter."
+    }
+  },
+  "callbacks": {
+    "RADKA_TRUSTS": {
+      "note": "Weil du Radka damals Daten statt eines Ultimatums gebracht hast, stärkt sie deine Entscheidung."
+    }
+  }
+}

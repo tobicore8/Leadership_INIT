@@ -1,0 +1,47 @@
+{
+  "title": "Das Change Board, das keiner nutzt",
+  "competency": "Einfluss ohne Weisungsbefugnis, Change-Management.",
+  "you": "Projektleitung für die Karosseriestruktur von Kestrel.",
+  "situation": "Nach einer teuren Panne im letzten Monat, bei der ein Lieferant ein Werkzeug auf veralteter Geometrie gefräst hat, hast du eine Regel eingeführt: Jede Geometrieänderung an Lieferanten muss durch das wöchentliche Change Board (bis zu 48 Stunden). Marek ruft trotzdem weiter direkt bei Lieferanten an. Gestern sagte er dir auf dem Flur: „Wenn ich 48 Stunden auf dein Board warte, fräst der Werkzeugbau Stahl auf den alten Daten. Dein Prozess verursacht genau das Problem, das er verhindern soll.“",
+  "debrief": "Ohne legitime Macht über Marek erkauft eine Eskalation Gehorsam, keine Überzeugung (Yukl, 2013). Mareks Widerstand enthält aber auch Information: 48 Stunden können für dringende Änderungen wirklich zu langsam sein (Ford, Ford & D'Amelio, 2008). Option B nutzt diese Information, kostet aber Zeit und das Wohlwollen deiner Sponsorin. Option C nutzt informationelle Macht (Raven, 1965) und gewinnt nach oben – zu einem Preis im Team.",
+  "cast": {
+    "marek": {
+      "name": "Marek Novák",
+      "position": "Senior-Karosserieingenieur",
+      "details": "20 Jahre bei Nordwerk, hoch angesehen. Berichtet nicht an dich.",
+      "aliases": [
+        "Marek Novák",
+        "Marek",
+        "Mareks"
+      ]
+    },
+    "kraus": {
+      "name": "Dr. Elena Kraus",
+      "position": "Leiterin Karosserieentwicklung",
+      "details": "Mareks Linienvorgesetzte. Sponsorin des neuen Prozesses.",
+      "aliases": [
+        "Dr. Elena Kraus",
+        "Dr. Kraus",
+        "Kraus"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Bei Dr. Kraus eskalieren",
+      "description": "Bitte sie, Marek anzuweisen, den Prozess einzuhalten.",
+      "outcome": "Marek hält sich auf dem Papier daran und warnt dich nicht mehr früh vor Problemen. Kraus fragt sich, warum du das nicht selbst lösen konntest."
+    },
+    "B": {
+      "label": "Mit Marek eine Überholspur bauen",
+      "description": "Bitte Marek, einen 24-Stunden-Schnellweg für dringende Änderungen mitzuentwerfen.",
+      "outcome": "Marek wird zum stärksten Fürsprecher des Prozesses. Die Umgestaltung dauert zwei Wochen, und Kraus ärgert sich, dass du ihren Prozess aufgeweicht hast, ohne sie vorher zu fragen."
+    },
+    "C": {
+      "label": "Die Kosten sichtbar machen",
+      "description": "Zeige die Kosten der Werkzeugpanne vom letzten Monat im Programm-Meeting. Nenne niemanden und lass den Prozess unverändert.",
+      "outcome": "Das Management stellt sich klar hinter dich. Marek erkennt den Fall wieder und fühlt sich bloßgestellt, auch ohne dass sein Name fällt."
+    }
+  },
+  "callbacks": {}
+}

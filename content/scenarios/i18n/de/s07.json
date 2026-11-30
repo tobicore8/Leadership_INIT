@@ -1,0 +1,41 @@
+{
+  "title": "Der Freund und das Flaggschiff",
+  "competency": "Faire Entscheidungen, Freundschaften im Job.",
+  "you": "Teamleitung.",
+  "situation": "Du musst eine Person für einen sechsmonatigen Einsatz im neuen Flaggschiff-Programm nominieren. Alle wissen, dass das ein Karriereschritt ist. Ben hat schon zweimal angedeutet, dass er sehr gern gehen würde.",
+  "debrief": "Führungskräfte bilden unbemerkt In-Groups, und die In-Group bekommt die Chancen (Graen & Uhl-Bien, 1995). Ein transparenter Prozess macht selbst ein enttäuschendes Ergebnis leichter annehmbar (Colquitt, 2001). Option A tut sofort nicht weh; Bevorzugung kostet dich später, in Szenario 16.",
+  "cast": {
+    "ben": {
+      "name": "Ben",
+      "position": "Ingenieur, dein Freund",
+      "details": "Seit Jahren dein Freund. Solide, beliebt, lustig.",
+      "aliases": [
+        "Ben"
+      ]
+    },
+    "jana": {
+      "name": "Jana",
+      "position": "Ingenieurin",
+      "details": "Fachlich die Stärkste in deinem Team. Direkt, nicht beliebt, und du persönlich findest sie anstrengend.",
+      "aliases": [
+        "Jana"
+      ]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Ben nominieren",
+      "outcome": "Der soziale Kern des Teams freut sich für Ben. Der Chefingenieur des Flaggschiffs fragt später, warum du nicht deine beste Person geschickt hast."
+    },
+    "B": {
+      "label": "Jana nominieren",
+      "outcome": "Das Flaggschiff-Team ist begeistert. Ben ist gekränkt, und im Team wird gemurrt, „es geht immer nur ums Fachliche“."
+    },
+    "C": {
+      "label": "Erst die Kriterien veröffentlichen",
+      "description": "Kündige dem Team die Auswahlkriterien vor der Entscheidung an und entscheide offen danach.",
+      "outcome": "Jana bekommt den Platz, und das Team akzeptiert die Entscheidung. Dein Chef fragt, warum eine einfache Nominierung drei Wochen gedauert hat."
+    }
+  },
+  "callbacks": {}
+}
