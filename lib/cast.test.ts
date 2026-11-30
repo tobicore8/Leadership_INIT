@@ -25,7 +25,7 @@ describe("involvedCast", () => {
   });
 
   it("does not match a name inside another word", () => {
-    const ids = involvedCast([{ id: "x", name: "Jan", initials: "J", role: "" }], ["Jana is quiet."]);
+    const ids = involvedCast([{ id: "x", name: "Jan", initials: "J", position: "" }], ["Jana is quiet."]);
     expect(ids.size).toBe(0);
   });
 });

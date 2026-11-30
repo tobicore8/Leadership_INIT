@@ -34,7 +34,8 @@ export const scenarioSchema = z.object({
         id: z.string(),
         name: z.string(),
         initials: z.string().min(1).max(3),
-        role: z.string(),
+        position: z.string(),
+        details: z.string().optional(),
         aliases: z.array(z.string()).optional(),
       }),
     )

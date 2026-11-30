@@ -9,19 +9,21 @@
       "id": "marek",
       "name": "Marek",
       "initials": "M",
-      "role": "Your friend on the team for years"
+      "position": "Team member",
+      "details": "Your friend on the team for years."
     },
     {
       "id": "jana",
       "name": "Jana",
       "initials": "J",
-      "role": "Quiet, but delivers the best results"
+      "position": "Team member",
+      "details": "Quiet, but delivers the best results."
     },
     {
       "id": "team-leads",
       "name": "Other team leads",
       "initials": "TL",
-      "role": "Your new peers",
+      "position": "Your new peers",
       "aliases": [
         "team leads"
       ]
@@ -30,7 +32,7 @@
       "id": "boss",
       "name": "Your boss",
       "initials": "B",
-      "role": "Your own manager",
+      "position": "Your manager",
       "aliases": [
         "boss"
       ]

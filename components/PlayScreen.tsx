@@ -28,11 +28,9 @@ export function PlayScreen({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const fill = (s: string) => fillText(s, scenario.role, context);
 
-  // Move keyboard/screen-reader focus to the new content on every phase change,
-  // but keep the page at the top so the who's-who panel stays in view.
+  // Move keyboard/screen-reader focus to the new content on every phase change.
   useEffect(() => {
-    headingRef.current?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0 });
+    headingRef.current?.focus();
   }, [phase]);
 
   const step = stepForWeek(scenario, state.week);
@@ -89,12 +87,6 @@ export function PlayScreen({
             ))}
           </ol>
         </header>
-
-        <CastPanel
-          cast={scenario.cast}
-          youLine={t.youAre(t.roleNames[scenario.role], fill("{domain}"))}
-          involved={involved}
-        />
 
         {state.week === weeks[0] && phase.kind === "decide" && (
           <p className="text-muted">{fill(scenario.setup)}</p>
@@ -174,6 +166,11 @@ export function PlayScreen({
       <aside className="flex flex-col gap-4">
         <Boat values={state.values} capsized={state.capsized} />
         <ValuePanel values={state.values} roleValueLabel={scenario.roleValueLabel} />
+        <CastPanel
+          cast={scenario.cast}
+          youLine={t.youAre(t.roleNames[scenario.role], fill("{domain}"))}
+          involved={involved}
+        />
       </aside>
     </div>
   );

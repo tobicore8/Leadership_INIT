@@ -9,19 +9,20 @@
       "id": "petra",
       "name": "Petra",
       "initials": "P",
-      "role": "One of your team leads. Presents her team's concept to the head of design."
+      "position": "Team lead (reports to you)",
+      "details": "Presents her team's concept to the head of design in two weeks."
     },
     {
       "id": "ondrej",
       "name": "Ondřej",
       "initials": "O",
-      "role": "Leads a neighbouring team"
+      "position": "Team lead, neighbouring team"
     },
     {
       "id": "head-of-design",
       "name": "Head of design",
       "initials": "HD",
-      "role": "Reviews Petra's concept",
+      "position": "Reviews Petra's concept",
       "aliases": [
         "head of design"
       ]
@@ -30,7 +31,7 @@
       "id": "boss",
       "name": "Your boss",
       "initials": "B",
-      "role": "Your own manager",
+      "position": "Your manager",
       "aliases": [
         "boss"
       ]

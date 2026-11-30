@@ -9,25 +9,26 @@
       "id": "hana",
       "name": "Hana",
       "initials": "H",
-      "role": "Head of model making. Her budget depends on physical models."
+      "position": "Head of model making",
+      "details": "Her budget depends on physical models."
     },
     {
       "id": "tomas",
       "name": "Tomáš",
       "initials": "T",
-      "role": "Engineering lead"
+      "position": "Engineering lead"
     },
     {
       "id": "lukas",
       "name": "Lukas",
       "initials": "L",
-      "role": "Controlling"
+      "position": "Controlling"
     },
     {
       "id": "director",
       "name": "Director",
       "initials": "D",
-      "role": "Sponsor of your project",
+      "position": "Project sponsor",
       "aliases": [
         "director",
         "sponsor"

@@ -44,8 +44,6 @@ export function DebriefCard({
           <p className="mt-1 text-muted">{t.debriefNoGrade}</p>
         </header>
 
-        <CastPanel cast={scenario.cast} youLine={t.youAre(t.roleNames[scenario.role], fill("{domain}"))} />
-
         <Card>
           <h2 className="text-lg font-semibold">{t.yourPath}</h2>
           <ol className="mt-3 flex flex-col gap-4">
@@ -116,6 +114,7 @@ export function DebriefCard({
       <aside className="flex flex-col gap-4">
         <Boat values={state.values} capsized={state.capsized} />
         <ValuePanel values={state.values} roleValueLabel={scenario.roleValueLabel} />
+        <CastPanel cast={scenario.cast} youLine={t.youAre(t.roleNames[scenario.role], fill("{domain}"))} />
       </aside>
     </div>
   );

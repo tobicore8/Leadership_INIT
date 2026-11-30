@@ -66,6 +66,8 @@ export const en = {
   castTitle: "Who's who",
   youAre: (roleName: string, domain: string) => `You: ${roleName}, ${domain}`,
   involvedNow: "In this decision",
+  moreInfo: "More info",
+  lessInfo: "Less info",
 
   debriefTitle: "Debrief",
   debriefNoGrade: "There is no grade and no single right path.",

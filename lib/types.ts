@@ -51,7 +51,10 @@ export interface CastMember {
   name: string;
   /** Shown in the avatar circle. */
   initials: string;
-  role: string;
+  /** Short job title, always shown. */
+  position: string;
+  /** Longer description, shown when the panel is opened. */
+  details?: string;
   /** Extra words that refer to this person in scenario text (e.g. "sponsor"). */
   aliases?: string[];
 }
