@@ -23,6 +23,7 @@ export const en = {
   domain: "Domain",
   source: { ai: "Classified by AI", keywords: "Classified by keyword matching (offline)" },
   overrideRole: "Not right? Choose the role yourself:",
+  chooseRole: "Or choose the role yourself:",
   play: "Play this scenario",
   back: "Back",
 
