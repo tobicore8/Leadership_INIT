@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { Chapter, GameState } from "@/lib/types";
 import { Boat } from "./Boat";
+import { ChapterChart } from "./ChapterChart";
 import { EffectChips } from "./EffectChips";
 import { useLocale } from "./LocaleProvider";
 import { ValuePanel } from "./ValuePanel";
@@ -74,6 +75,9 @@ export function ChapterSummary({
                   {later.map((a, j) => (
                     <div key={j} className="mt-2 rounded-md bg-paper p-2">
                       <p className="text-sm font-medium text-muted">{t.consequenceDelayed(a.text)}</p>
+                      <p className="italic">
+                        {a.flag ? sc?.callbacks.find((cb) => cb.flag === a.flag)?.addDelayed?.outcome : option?.delayed?.outcome}
+                      </p>
                       <div className="mt-1">
                         <EffectChips effects={a.effects} />
                       </div>
@@ -84,6 +88,10 @@ export function ChapterSummary({
             })}
           </ol>
           <p className="mt-4 text-sm text-muted">{t.energyLeft(state.energy)}</p>
+        </Card>
+
+        <Card>
+          <ChapterChart points={chartPoints(state)} />
         </Card>
 
         <div className="flex flex-wrap gap-3">
@@ -99,4 +107,15 @@ export function ChapterSummary({
       </aside>
     </div>
   );
+}
+
+/** Metrics at the start and after each scenario; adds the final state if the boat capsized mid-scenario. */
+function chartPoints(state: GameState): GameState["timeline"] {
+  const points = state.timeline.length > 0 ? [...state.timeline] : [];
+  const last = points[points.length - 1];
+  const m = state.metrics;
+  if (!last || last.team !== m.team || last.standing !== m.standing || last.result !== m.result || points.length <= state.history.length) {
+    points.push(m);
+  }
+  return points;
 }

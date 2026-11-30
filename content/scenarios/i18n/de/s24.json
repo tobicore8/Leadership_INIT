@@ -25,8 +25,9 @@
     "A": {
       "label": "Den Rang ausspielen",
       "description": "Erinnere Josef in der Halle daran, dass du jetzt Meister/in bist und volle Mitarbeit erwartest.",
-      "outcome": "Radka sieht, dass du dich durchsetzt. Josef geht in Dienst nach Vorschrift, und die Alteingesessenen schließen sich hinter ihm zusammen.",
-      "when": "In den folgenden Wochen"
+      "outcome": "Du machst deinen Standpunkt in der Halle klar. Josef nickt und sagt nichts. Radka, die vorbeikommt, wirkt zufrieden.",
+      "when": "In den folgenden Wochen",
+      "later": "In den folgenden Wochen. Josef macht genau, was man ihm sagt, und nichts mehr. Wenn die Presse klemmt, verrät niemand den Trick, der sie wieder freibekommt."
     },
     "B": {
       "label": "Josef machen lassen",

@@ -38,5 +38,37 @@
       "outcome": "Mia fühlt sich unterstützt. Die anderen 13 Personen haben den Raum trotzdem eingeschüchtert verlassen."
     }
   },
-  "callbacks": {}
+  "callbacks": {},
+  "variants": {
+    "shopfloor": {
+      "situation": "An den Wänden der Halle hängen Plakate mit „Wir führen, indem wir dienen“ und „Fehler machen uns besser“. In der Morgenrunde mit dem Werkleiter berichtet Lenka, dass ein Auditfahrzeug den Wassertest nicht bestanden hat und drei Tage Produktion geprüft werden müssen. Brandt fällt ihr ins Wort: „Ich will keine Probleme, ich will Lösungen. Wer hat das freigegeben?“ Der Raum wird still. Lenka schaut auf den Boden.",
+      "cast": {
+        "brandt": {
+          "name": "Werkleiter Brandt",
+          "position": "Werkleiter",
+          "details": "Stolz auf seine „hohen Ansprüche“.",
+          "aliases": [
+            "Brandt"
+          ]
+        },
+        "lenka": {
+          "name": "Lenka",
+          "position": "Junge Qualitätsprüferin",
+          "aliases": [
+            "Lenka",
+            "Lenkas"
+          ]
+        }
+      },
+      "options": {
+        "B": {
+          "description": "„Lenkas Prüfung hat es gefunden, bevor der Kunde es getan hat. Das ist etwas wert. Schauen wir uns die Optionen an.“"
+        },
+        "C": {
+          "description": "Lass den Moment vorbeigehen. Stärk danach Lenka den Rücken und sprich es unter vier Augen bei Brandt an.",
+          "outcome": "Lenka fühlt sich unterstützt. Die anderen 13 Personen haben den Raum trotzdem eingeschüchtert verlassen."
+        }
+      }
+    }
+  }
 }

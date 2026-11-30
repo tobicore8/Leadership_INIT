@@ -25,8 +25,9 @@
   "options": {
     "A": {
       "label": "Lassen, Seniorität zählt",
-      "outcome": "Die Rotation bricht still zusammen. Zwei erfahrene Werker bitten um Versetzung an eine andere Linie.",
-      "when": "Nächster Monat"
+      "outcome": "Du sagst den beiden Werkern, dass Seniorität zählt. Sie gehen wortlos weg.",
+      "when": "Einen Monat später",
+      "later": "Einen Monat später. Die Rotation ist still zusammengebrochen. Zwei erfahrene Werker haben um Versetzung an eine andere Linie gebeten."
     },
     "B": {
       "label": "Beim nächsten Teamgespräch ansprechen",
@@ -43,5 +44,9 @@
       "outcome": "Der Meister stellt die Rotation per Anweisung wieder her. Er sagt dir auch, das wäre dein Job gewesen."
     }
   },
-  "callbacks": {}
+  "callbacks": {
+    "SNITCH_LABEL": {
+      "note": "Die Alteingesessenen sehen dich schon als den, der nach oben geht."
+    }
+  }
 }

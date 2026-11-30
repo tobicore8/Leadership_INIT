@@ -105,6 +105,17 @@ export const en = {
   moreInfo: "More info",
   lessInfo: "Less info",
 
+  backToRoles: "← Back to roles",
+  leaveTitle: "Leave this chapter?",
+  leaveText: "Your progress is saved on this device. You can continue later from the start page.",
+  leave: "Leave",
+  stay: "Stay",
+  energyWas: (n: number) => `normally Energy ${n}`,
+  chartTitle: "Team, Standing and Result over the chapter",
+  chartStart: "Start",
+  chartAfter: (i: number) => `After ${i}`,
+  chartTable: "Show as table",
+  chartPoint: "Point",
   // Chapter debrief
   summaryTitle: "Chapter debrief",
   leadershipFailure: "Leadership failure",

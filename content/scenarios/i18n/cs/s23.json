@@ -35,8 +35,9 @@
     "A": {
       "label": "Vyřídit to sám/sama",
       "description": "Schval výměnu a sám/sama zavolej vysílačkou logistiku.",
-      "outcome": "Hotovo za 30 sekund. Linka se naučila, že Eva se nepočítá, a za dva týdny se tvůj stůl topí v drobných požadavcích.",
-      "when": "O dva týdny později"
+      "outcome": "Výměna schválena, logistika zavolána. Hotovo za 30 sekund. Eva se vrátí ke svému stanovišti.",
+      "when": "O dva týdny později",
+      "later": "O dva týdny později. Všichni z linky B teď chodí rovnou za tebou. Tvůj stůl se topí v drobných požadavcích a Eva to přestala zkoušet."
     },
     "B": {
       "label": "Karla úsečně odbýt",

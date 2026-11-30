@@ -26,8 +26,9 @@
     "A": {
       "label": "Die Serie schützen, still beheben",
       "description": "Streu selbst Bindemittel auf das Öl und lass die Meldung weg.",
-      "outcome": "Die Tafel bleibt grün, bis zwei Wochen später die undichte Hydraulikleitung platzt und jemand verletzt wird. Die Untersuchung ergibt, dass der Beinahe-Unfall bekannt war.",
-      "when": "Zwei Wochen später"
+      "outcome": "Fünf Minuten mit Bindemittel und Besen. Auf der Tafel stehen weiter 187 Tage.",
+      "when": "Zwei Wochen später",
+      "later": "Zwei Wochen später. Die Hydraulikleitung in Gasse 3 platzt. Ein Werker rutscht aus und verletzt sich. Die Untersuchung ergibt, dass der Beinahe-Unfall in deiner Schicht bekannt war."
     },
     "B": {
       "label": "Vortrag über Meldepflicht",

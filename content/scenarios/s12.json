@@ -96,5 +96,40 @@
       },
       "note": "Because Hannah's cynicism was never addressed, she confirms the team's worst suspicions."
     }
-  ]
+  ],
+  "variants": {
+    "shopfloor": {
+      "you": "Production manager, final assembly. Four Meister and about 180 operators report to you.",
+      "situation": "The Board has cancelled the planned third shift for the plug-in hybrid ramp-up. Many operators had counted on the shift allowances and the extra overtime. Behind closed doors you argued against the cancellation and lost. The Board expects you to announce it at tomorrow's shift meetings. Until then, the decision is confidential.",
+      "cast": [
+        {
+          "id": "josef",
+          "name": "Josef",
+          "position": "One of your Meister",
+          "aliases": [
+            "Josef",
+            "Meister"
+          ]
+        },
+        {
+          "id": "board",
+          "name": "The Board",
+          "position": "Executive board",
+          "details": "Has cancelled the planned third shift for the plug-in hybrid ramp-up. Many operators had counted on the shift allowances and the extra overtime.",
+          "aliases": [
+            "Board"
+          ]
+        }
+      ],
+      "options": {
+        "C": {
+          "outcome": "People are still disappointed but respect the honesty. Two experienced operators resign anyway; momentum takes a month to return."
+        },
+        "D": {
+          "label": "Brief your Meister the evening before",
+          "outcome": "The Meister feel trusted and prepare their shifts. Someone leaks the news to the canteen before the official announcement, and the Board notices."
+        }
+      }
+    }
+  }
 }

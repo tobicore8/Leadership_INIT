@@ -76,5 +76,30 @@
       },
       "note": "Leo micromanages because he learned from you that the boss checks and fixes everything: you once rewrote his work overnight."
     }
-  ]
+  ],
+  "variants": {
+    "shopfloor": {
+      "you": "Production manager, final assembly.",
+      "situation": "Ines asks for 15 minutes and closes the door: \"I don't want to get Leo into trouble, but he checks every single thing I do at my station. Can you tell him to back off?\"",
+      "cast": [
+        {
+          "id": "leo",
+          "name": "Leo",
+          "position": "Meister reporting to you",
+          "aliases": [
+            "Leo"
+          ]
+        },
+        {
+          "id": "ines",
+          "name": "Ines",
+          "position": "Operator on Leo's shift",
+          "details": "Talented.",
+          "aliases": [
+            "Ines"
+          ]
+        }
+      ]
+    }
+  }
 }

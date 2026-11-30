@@ -23,7 +23,7 @@ describe("content rules (docs/leadership_init_v2.md)", () => {
   });
 
   it("gives each chapter 2 Energy per scenario, floating scenarios included", () => {
-    expect(CHAPTERS.map((c) => ch(c.id).energy)).toEqual([10, 18, 12, 10, 14, 12]);
+    expect(CHAPTERS.map((c) => ch(c.id).energy)).toEqual([8, 18, 12, 8, 14, 12]);
   });
 
   it.each(all)("$id: every option lowers at least one metric (immediate or delayed) and stays within −3..+2", (sc) => {
@@ -49,7 +49,7 @@ describe("start and choosing", () => {
   it("starts with all metrics at 5 and the chapter's Energy", () => {
     const { state } = startChapter(ch("office_project"));
     expect(state.metrics).toEqual({ team: 5, standing: 5, result: 5 });
-    expect(state.energy).toBe(10);
+    expect(state.energy).toBe(8);
     expect(state.index).toBe(0);
   });
 
@@ -92,7 +92,7 @@ describe("delayed effects", () => {
     let s = choose(startChapter(c).state, c, "A"); // s17 A: T+1 R+1, delayed S-2 R-1
     expect(s.metrics).toEqual({ team: 6, standing: 5, result: 6 });
     const { state, arrivals } = advance(s, c);
-    expect(arrivals).toEqual([expect.objectContaining({ kind: "delayed", effects: { standing: -2, result: -1 }, text: "Next week" })]);
+    expect(arrivals).toEqual([expect.objectContaining({ kind: "delayed", effects: { standing: -2, result: -1 }, text: "Next week", optionId: "A" })]);
     expect(state.metrics).toEqual({ team: 6, standing: 3, result: 5 });
     expect(state.pending).toHaveLength(0);
     s = state;
@@ -100,7 +100,7 @@ describe("delayed effects", () => {
   });
 
   it("arrive at chapter end when set in the last scenario", () => {
-    const c = ch("office_project");
+    const c = ch("office_first");
     const s = choose(at(c, "s16"), c, "A"); // s16 A: delayed R-2
     const { state, arrivals } = advance(s, c);
     expect(state.finished).toBe(true);

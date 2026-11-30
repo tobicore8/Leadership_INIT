@@ -45,5 +45,45 @@
       "outcome": "Mia se cítí podpořená. Ostatních 13 lidí ale z místnosti odešlo zastrašených."
     }
   },
-  "callbacks": {}
+  "callbacks": {},
+  "variants": {
+    "shopfloor": {
+      "situation": "Na stěnách haly visí plakáty „Vedeme tím, že sloužíme“ a „Chyby nás posouvají“. Na ranní poradě s ředitelem závodu Lenka hlásí, že auditní vůz neprošel vodním testem a že je potřeba zkontrolovat tři dny výroby. Brandt ji přeruší: „Nechci problémy, chci řešení. Kdo to podepsal?“ V místnosti zavládne ticho. Lenka se dívá do země.",
+      "cast": {
+        "brandt": {
+          "name": "Ředitel závodu Brandt",
+          "position": "Ředitel závodu",
+          "details": "Hrdý na své „vysoké nároky“.",
+          "aliases": [
+            "Brandt",
+            "Brandta",
+            "Brandtovi",
+            "Brandtem"
+          ]
+        },
+        "lenka": {
+          "name": "Lenka",
+          "position": "Mladá kontrolorka kvality",
+          "aliases": [
+            "Lenka",
+            "Lenky",
+            "Lence",
+            "Lenku",
+            "Lenkou",
+            "Lenčina",
+            "Lenčin"
+          ]
+        }
+      },
+      "options": {
+        "B": {
+          "description": "„Lenčina kontrola to zachytila dřív než zákazník. To má cenu. Pojďme se podívat na možnosti.“"
+        },
+        "C": {
+          "description": "Nech chvíli přejít. Potom Lenku podpoř a s Brandtem to otevři mezi čtyřma očima.",
+          "outcome": "Lenka se cítí podpořená. Ostatních 13 lidí ale z místnosti odešlo zastrašených."
+        }
+      }
+    }
+  }
 }

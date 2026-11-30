@@ -44,5 +44,12 @@
       "outcome": "Nach oben sieht alles glatt aus. Dein Team zahlt für das Versagen eines anderen."
     }
   },
-  "callbacks": {}
+  "callbacks": {
+    "MAREK_ALLY": {
+      "note": "Marek hört von dem Contech-Problem und bietet an, zwei der Teile selbst nachzubauen."
+    },
+    "MAREK_COLD": {
+      "note": "Marek lehnt ab. „Nicht mein Projekt, das hast du ja deutlich gemacht.“ Der Rest des Teams trägt es allein."
+    }
+  }
 }

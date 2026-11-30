@@ -43,5 +43,29 @@
     "LEO_DEPENDENT": {
       "note": "Leo kontrolliert so eng, weil er von dir gelernt hat, dass der Chef alles prüft und korrigiert: Du hast seine Arbeit einmal über Nacht neu geschrieben."
     }
+  },
+  "variants": {
+    "shopfloor": {
+      "you": "Produktionsleitung Endmontage.",
+      "situation": "Ines bittet um 15 Minuten und schließt die Tür: „Ich will Leo keinen Ärger machen, aber er kontrolliert jeden einzelnen Handgriff an meiner Station. Kannst du ihm sagen, dass er sich zurücknehmen soll?“",
+      "cast": {
+        "leo": {
+          "name": "Leo",
+          "position": "Meister, berichtet an dich",
+          "aliases": [
+            "Leo",
+            "Leos"
+          ]
+        },
+        "ines": {
+          "name": "Ines",
+          "position": "Werkerin in Leos Schicht",
+          "details": "Talentiert.",
+          "aliases": [
+            "Ines"
+          ]
+        }
+      }
+    }
   }
 }

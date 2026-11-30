@@ -121,26 +121,28 @@ public/video/                 intro video, subtitles, still image
 components/                   start page, play screen, chapter debrief, boat, panels
 ```
 
-## 90-second demo script (project manager path)
+## 90-second demo script (shows the three differentiators)
+
+Route: **Production & shopfloor → Team coordinator (Teamsprecher)**, chapter Energy 8. It shows a delayed consequence card, a flag callback and options locked by Energy. `lib/v21.test.ts` plays exactly this route and checks all three.
 
 | Time | Do | Say |
 | --- | --- | --- |
-| 0:00 | Start page: the proverb. (Play the intro video before the demo, or skip it.) | "Every new leader sits in this boat. The team is the water." |
-| 0:10 | Point at the office/production switch, then click **Project manager without formal authority**. | "Office or shopfloor, three levels. Here: get things done without being able to tell anyone what to do." |
-| 0:20 | Scenario 1, the change board nobody uses. Choose **A — Escalate to Dr. Kraus** (no Energy). | "The quick move. Result +1, but Team −2 and Standing −1." Show the research debrief. |
-| 0:40 | Scenario 2, the resource tug-of-war. Choose **A — Ask Priya to cover both** (no Energy). | "Again the cheap option. Team is down to 1." |
-| 0:55 | Scenario 3, the supplier who always says yes. Choose **D — Absorb it quietly**. | "Looks smooth upward, Result is up. But Team hits 0: the boat capsizes." |
-| 1:10 | **Chapter debrief.** Scroll the path. | "Leadership failure. No grade, but you see what each choice cost and when. Good results did not save the boat." |
-| 1:25 | **Play this chapter again** or **Try another role**. | "Try it again, or switch to the shopfloor." |
+| 0:00 | Start page: the proverb. Switch to **Production & shopfloor**, click **Team coordinator (Teamsprecher)**. | "Every new leader sits in this boat. Here: the most visible person on the line, without authority." |
+| 0:15 | Scenario 1, the bypassed interlock. Choose **C — Talk to Petr, peer to peer, and leave it there** (Energy 2). | "The friendly peer answer. Team +2. Looks good today." Show the research debrief. |
+| 0:30 | **Continue** → the consequence card **"Consequence (Safety audit)"** appears. | "Weeks later: the audit finds the bypass, and you knew. Standing −1. Consequences arrive late." |
+| 0:45 | Scenario 2, the broken rotation. Choose **C — Private talk first, then a visible rotation board** (Energy 3). Energy is now 3 of 8. | "The fair option, and the expensive one." |
+| 1:00 | Scenario 3, the messenger trap. Option **C** now costs **Energy 2 instead of 3** and shows "Because of an earlier decision: After the rotation board, the group gives your stopwatch a chance…". Choose **C**. | "Earlier decisions change later ones." |
+| 1:15 | Scenario 4, the poster and the room. With Energy 1, **B** and **C** are **locked** ("Not enough energy"). Choose **A**, then **Chapter debrief**. | "You can't afford the good option everywhere. Then the chart: no grade, just the course." |
 
-To show a hidden consequence, play the shopfloor Teamsprecher chapter: in scenario 17 choose **A — Let it go this once**; at the start of scenario 18 the consequence card shows Standing −2 and Result −1 ("Next week").
+Alternative short route (capsizing): **Office → Project manager**, choose A, A, D. Team falls to 0 in scenario 3 while Result rises: leadership failure.
 
 ## Content status
 
-- All numbers, Energy costs, delayed effects and flags were checked automatically against the v2 documents (84 options, no differences).
+- All numbers, Energy costs, delayed effects and flags were checked automatically against the v2 documents (84 options, no differences). Update v2.1 (`docs/claude_code_tasks_v2_1.md`) then added today/later texts for delayed effects, five callbacks within chapters (MAREK_*, SNITCH_LABEL, ROTATION_RESET), removed scenario 16 from the two chapters without formal authority, and added shopfloor versions of scenarios 12, 15 and 16.
 - Small text changes for players: internal flag names and notes such as "the player meets Leo again" were turned into plain sentences, and the callback notes ("Because you once …") were written for the game. Scenarios 12 and 22 got one sentence of context from the v2 character lists (the cancelled hybrid variant; the extra Saturday shift).
 - Not verified: shopfloor job titles at Škoda (Teamsprecher, Meister, *mistr*), and the references marked "verify" in the v2 documents.
-- The Czech and German texts are translations without a native-speaker review.
+- The Czech and German texts are translations without a native-speaker review. New Czech texts from v2.1 are listed in `docs/CS_NATIVE_CHECK.md`.
+- Beyond the v2.1 file: scenario 13 also got a minimal shopfloor version (Leo as Meister, Ines as operator), and the shop versions of 12 C and 16 A say "operators" instead of "engineers", so no shop chapter mentions engineers, gate reviews or design work.
 - Changing content: edit `content/scenarios/sNN.json` (numbers and English) and the matching files in `content/scenarios/i18n/`. `npm test` checks the v2 rules and that every translation is complete.
 
 ## Ethics constraints

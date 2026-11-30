@@ -1,16 +1,6 @@
 // Pure, deterministic game engine (system from docs/leadership_init_v2.md).
 // No React, no network, no randomness.
-import type {
-  Arrival,
-  Chapter,
-  ChapterDef,
-  DelayedSpec,
-  Effects,
-  GameState,
-  Metrics,
-  Option,
-  Scenario,
-} from "./types";
+import type { Arrival, Chapter, ChapterDef, DelayedSpec, Effects, GameState, Metrics, Option, Scenario } from "./types";
 import { METRIC_KEYS } from "./types";
 
 export const MIN_VALUE = 0;
@@ -82,6 +72,7 @@ export function startChapter(chapter: Chapter): { state: GameState; arrivals: Ar
     arrivals: [],
     capsized: false,
     finished: false,
+    timeline: [{ team: START_VALUE, standing: START_VALUE, result: START_VALUE }],
   };
   return enterScenario(state, chapter);
 }
@@ -91,22 +82,29 @@ export function startChapter(chapter: Chapter): { state: GameState; arrivals: Ar
  * 0-Energy option), the cheapest ones stay available: "autopilot".
  */
 export function availableOptions(state: GameState, sc: Scenario): Option[] {
-  const affordable = sc.options.filter((o) => o.energy <= state.energy);
+  const cost = (o: Option) => resolveOption(state, sc, o.id).energy;
+  const affordable = sc.options.filter((o) => cost(o) <= state.energy);
   if (affordable.length > 0) return affordable;
-  const cheapest = Math.min(...sc.options.map((o) => o.energy));
-  return sc.options.filter((o) => o.energy === cheapest);
+  const cheapest = Math.min(...sc.options.map(cost));
+  return sc.options.filter((o) => cost(o) === cheapest);
 }
 
-/** The option's effects after callbacks from earlier flags ("set" replaces, "add" adds). */
-export function resolveOption(
-  state: GameState,
-  sc: Scenario,
-  optionId: string,
-): { effects: Effects; delayed: DelayedSpec[]; notes: string[] } {
+export interface ResolvedOption {
+  effects: Effects;
+  /** Energy cost after callbacks. */
+  energy: number;
+  /** Delayed effects; `flag` marks one added by a callback. */
+  delayed: (DelayedSpec & { flag?: string })[];
+  notes: string[];
+}
+
+/** The option's effects after callbacks from earlier flags ("set" replaces, "add" adds, "energy" replaces the cost). */
+export function resolveOption(state: GameState, sc: Scenario, optionId: string): ResolvedOption {
   const option = sc.options.find((o) => o.id === optionId);
   if (!option) throw new Error(`Unknown option ${optionId} in ${sc.id}`);
   const effects: Effects = { ...option.effects };
-  const delayed: DelayedSpec[] = option.delayed ? [option.delayed] : [];
+  let energy = option.energy;
+  const delayed: (DelayedSpec & { flag?: string })[] = option.delayed ? [option.delayed] : [];
   const notes: string[] = [];
   for (const cb of sc.callbacks) {
     if (cb.enter || !state.flags.includes(cb.flag)) continue;
@@ -119,10 +117,11 @@ export function resolveOption(
         if (d !== undefined) effects[k] = (effects[k] ?? 0) + d;
       }
     }
-    if (cb.addDelayed) delayed.push(cb.addDelayed);
+    if (cb.addDelayed) delayed.push({ ...cb.addDelayed, flag: cb.flag });
+    if (cb.energy !== undefined) energy = cb.energy;
     notes.push(cb.note);
   }
-  return { effects, delayed, notes };
+  return { effects, energy, delayed, notes };
 }
 
 export function choose(state: GameState, chapter: Chapter, optionId: string): GameState {
@@ -133,19 +132,22 @@ export function choose(state: GameState, chapter: Chapter, optionId: string): Ga
   const option = availableOptions(state, sc).find((o) => o.id === optionId);
   if (!option) throw new Error(`Option ${optionId} is not available`);
 
-  const { effects, delayed, notes } = resolveOption(state, sc, optionId);
+  const { effects, energy, delayed, notes } = resolveOption(state, sc, optionId);
   const metrics = applyEffects(state.metrics, effects);
   const flags = option.flag && !state.flags.includes(option.flag) ? [...state.flags, option.flag] : state.flags;
   return {
     ...state,
     metrics,
-    energy: Math.max(0, state.energy - option.energy),
+    energy: Math.max(0, state.energy - energy),
     flags,
     pending: [
       ...state.pending,
-      ...delayed.map((d) => ({ effects: d.effects, when: d.when, scenarioId: sc.id, optionId })),
+      ...delayed.map((d) => ({ effects: d.effects, when: d.when, scenarioId: sc.id, optionId, ...(d.flag && { flag: d.flag }) })),
     ],
-    history: [...state.history, { scenarioId: sc.id, optionId, energy: option.energy, effects, delayed, notes }],
+    history: [
+      ...state.history,
+      { scenarioId: sc.id, optionId, energy, effects, delayed: delayed.map(({ flag: _flag, ...d }) => d), notes },
+    ],
     capsized: isCapsized(metrics),
   };
 }
@@ -161,7 +163,14 @@ export function advance(state: GameState, chapter: Chapter): { state: GameState;
   let metrics = state.metrics;
   const arrivals: Arrival[] = state.pending.map((p) => {
     metrics = applyEffects(metrics, p.effects);
-    return { kind: "delayed", effects: p.effects, text: p.when, scenarioId: p.scenarioId, optionId: p.optionId };
+    return {
+      kind: "delayed",
+      effects: p.effects,
+      text: p.when,
+      scenarioId: p.scenarioId,
+      optionId: p.optionId,
+      ...(p.flag && { flag: p.flag }),
+    };
   });
   const index = state.index + 1;
   const finished = index >= chapter.scenarios.length;
@@ -179,6 +188,7 @@ export function advance(state: GameState, chapter: Chapter): { state: GameState;
     next = entered.state;
     arrivals.push(...entered.arrivals);
   }
+  next = { ...next, timeline: [...next.timeline, next.metrics] };
   return { state: next, arrivals };
 }
 

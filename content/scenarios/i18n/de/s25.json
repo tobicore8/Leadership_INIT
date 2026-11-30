@@ -24,7 +24,7 @@
   "options": {
     "A": {
       "label": "Die Vorrichtung finanzieren",
-      "outcome": "Die Hochlaufkurve sieht gut aus. Josef und die Pressenmannschaft schließen daraus, dass Ausbringung mehr zählt als ihre Hände."
+      "outcome": "Die Vorrichtung ist bestellt. Die Hochlaufkurve wird gut aussehen. Josef nimmt die Nachricht wortlos hin."
     },
     "B": {
       "label": "Den Schutz finanzieren",
@@ -39,7 +39,8 @@
   "callbacks": {
     "SHORTCUT_NORM": {
       "note": "Die Gewohnheit, die Sicherung zu überbrücken, lebt am Pressenband noch: Es kommt zu einer Handverletzung, und die Linie steht während der Untersuchung still.",
-      "when": "Nächster Monat"
+      "when": "Nächster Monat",
+      "later": "Nächster Monat. Ein Werker im Pressenbereich verletzt sich die Hand an der Clinchpresse. Die Linie steht während der Untersuchung still."
     }
   }
 }

@@ -32,8 +32,9 @@
     "A": {
       "label": "Chránit sérii, potichu to opravit",
       "description": "Sám/sama nasyp na olej sorbent a hlášení vynech.",
-      "outcome": "Tabule zůstane zelená, dokud o dva týdny později netěsné hydraulické vedení nepraskne a někdo se nezraní. Vyšetřování zjistí, že o skoronehodě se vědělo.",
-      "when": "O dva týdny později"
+      "outcome": "Pět minut se sorbentem a koštětem. Na tabuli pořád svítí 187 dní.",
+      "when": "O dva týdny později",
+      "later": "O dva týdny později. Hydraulické vedení v uličce 3 praskne. Operátor uklouzne a zraní se. Vyšetřování zjistí, že o skoronehodě se na tvé směně vědělo."
     },
     "B": {
       "label": "Kázání o povinném hlášení",

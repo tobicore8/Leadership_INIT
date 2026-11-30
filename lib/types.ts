@@ -16,6 +16,8 @@ export interface DelayedSpec {
   effects: Effects;
   /** When it surfaces, as told to the player, e.g. "Month-end". */
   when: string;
+  /** What happened, shown only on the consequence card when the effect arrives. */
+  outcome: string;
 }
 
 export interface Option {
@@ -26,6 +28,7 @@ export interface Option {
   /** Energy cost 0–3. */
   energy: number;
   delayed?: DelayedSpec;
+  /** What the player sees right after choosing ("today"). Later events go in delayed.outcome. */
   outcome?: string;
   flag?: string;
 }
@@ -43,6 +46,8 @@ export interface Callback {
   set?: Effects;
   /** An extra delayed effect for the option. */
   addDelayed?: DelayedSpec;
+  /** Replaces the option's Energy cost. */
+  energy?: number;
   /** Shown to the player when the callback applies. */
   note: string;
 }
@@ -54,6 +59,15 @@ export interface CastMember {
   details?: string;
   /** Words that refer to this person in the texts (for highlighting). */
   aliases?: string[];
+}
+
+/** Text overrides for one work environment (e.g. a shopfloor version of an office scenario). Numbers never change. */
+export interface ScenarioVariant {
+  you?: string;
+  situation?: string;
+  /** Replaces the whole cast. */
+  cast?: CastMember[];
+  options?: Record<string, { label?: string; description?: string; outcome?: string; later?: string }>;
 }
 
 export interface Scenario {
@@ -69,6 +83,7 @@ export interface Scenario {
   callbacks: Callback[];
   debrief: string;
   floating: boolean;
+  variants?: Partial<Record<Environment, ScenarioVariant>>;
 }
 
 export interface ChapterDef {
@@ -93,6 +108,8 @@ export interface PendingEffect {
   when: string;
   scenarioId: string;
   optionId: string;
+  /** Set when the delayed effect came from a callback (addDelayed) rather than the option itself. */
+  flag?: string;
 }
 
 export interface Choice {
@@ -114,6 +131,8 @@ export interface Arrival {
   text: string;
   scenarioId: string;
   optionId?: string;
+  /** For delayed effects added by a callback: the callback's flag. */
+  flag?: string;
 }
 
 export interface GameState {
@@ -128,4 +147,6 @@ export interface GameState {
   arrivals: Arrival[];
   capsized: boolean;
   finished: boolean;
+  /** Metrics at the start and after each scenario (for the chapter chart). */
+  timeline: Metrics[];
 }

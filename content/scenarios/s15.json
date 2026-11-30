@@ -69,5 +69,38 @@
       "outcome": "Mia feels supported. The other 13 people still left the room intimidated."
     }
   ],
-  "callbacks": []
+  "callbacks": [],
+  "variants": {
+    "shopfloor": {
+      "situation": "The walls of the hall carry posters saying \"We lead by serving\" and \"Mistakes make us better.\" At the morning meeting with the plant director, Lenka reports that an audit car failed the water test and three days of production need to be checked. Brandt cuts in: \"I don't want problems, I want solutions. Who signed off on this?\" The room goes silent. Lenka looks at the floor.",
+      "cast": [
+        {
+          "id": "brandt",
+          "name": "Plant director Brandt",
+          "position": "Plant director",
+          "details": "Proud of his \"high standards\".",
+          "aliases": [
+            "Brandt"
+          ]
+        },
+        {
+          "id": "lenka",
+          "name": "Lenka",
+          "position": "Young quality inspector",
+          "aliases": [
+            "Lenka"
+          ]
+        }
+      ],
+      "options": {
+        "B": {
+          "description": "\"Lenka's check caught it before the customer did. That's worth something. Let's look at the options.\""
+        },
+        "C": {
+          "description": "Let the moment pass. Afterwards, back Lenka and raise it with Brandt one-on-one.",
+          "outcome": "Lenka feels supported. The other 13 people still left the room intimidated."
+        }
+      }
+    }
+  }
 }

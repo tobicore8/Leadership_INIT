@@ -37,9 +37,10 @@
         "effects": {
           "result": -2
         },
-        "when": "Three months later"
+        "when": "Three months later",
+        "outcome": "Three months later. Two engineers have resigned. Recruiting and onboarding their replacements costs more than Viktor's extra output brought in."
       },
-      "outcome": "Two engineers resign. Recruiting and onboarding replacements eats up more than Viktor's extra output brought in."
+      "outcome": "You tell the team that Viktor's output matters too much to risk. He carries on as before. Nobody argues."
     },
     {
       "id": "B",
@@ -75,5 +76,30 @@
       },
       "note": "Because you once nominated your friend Ben over your strongest engineer, the team assumes you protect people you like."
     }
-  ]
+  ],
+  "variants": {
+    "shopfloor": {
+      "you": "Viktor works on a shift you are responsible for.",
+      "situation": "Viktor interrupts colleagues, keeps his tricks to himself, and younger operators are afraid to ask him anything. Two good operators have hinted that they want to move to another shift because of him. Ramp-up is in five months, and nobody else can do the complex rework.",
+      "cast": [
+        {
+          "id": "viktor",
+          "name": "Viktor",
+          "position": "Rework specialist",
+          "details": "The best rework specialist on the shift. Fixes anything, fast and brilliant, and abrasive.",
+          "aliases": [
+            "Viktor"
+          ]
+        }
+      ],
+      "options": {
+        "A": {
+          "later": "Three months later. Two good operators have moved to another shift. Training their replacements costs more than Viktor's extra output brought in."
+        },
+        "B": {
+          "description": "Give Viktor specific examples and make it clear that his specialist allowance and the senior technician role he wants depend on how he treats people."
+        }
+      }
+    }
+  }
 }

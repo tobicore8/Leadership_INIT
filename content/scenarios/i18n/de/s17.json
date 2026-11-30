@@ -24,8 +24,9 @@
   "options": {
     "A": {
       "label": "Dieses eine Mal durchgehen lassen",
-      "outcome": "Das Ziel wird erreicht. Zwei jüngere Werker kopieren den Trick. Eine Woche später quetscht sich einer von ihnen die Hand, und die Untersuchung ergibt, dass die Überbrückung allen bekannt war.",
-      "when": "Nächste Woche"
+      "outcome": "Der Abschnitt holt den Takt wieder auf. Niemand sagt ein Wort.",
+      "when": "Nächste Woche",
+      "later": "Nächste Woche. Zwei jüngere Werker haben Petrs Keil kopiert. Einer von ihnen quetscht sich die Hand. Die Untersuchung ergibt, dass die Überbrückung allen bekannt war – und dass der Teamsprecher davon wusste."
     },
     "B": {
       "label": "Petr beim Meister melden, ohne vorher mit ihm zu reden",
@@ -34,8 +35,9 @@
     "C": {
       "label": "Mit Petr reden, auf Augenhöhe, und es dabei belassen",
       "description": "„Petr, nimm den Keil raus. Für vier Minuten riskieren wir keine Hand. Ich sag dem Meister, dass uns das Band zurückgeworfen hat.“",
-      "outcome": "Petr murrt und entfernt den Keil. Beim nächsten Sicherheitsaudit kommt heraus, dass es eine Überbrückung gab und du davon wusstest, ohne sie zu melden.",
-      "when": "Sicherheitsaudit"
+      "outcome": "Petr murrt und zieht den Keil heraus. Der Abschnitt beendet die Schicht leicht hinter dem Takt.",
+      "when": "Sicherheitsaudit",
+      "later": "Sicherheitsaudit. Das Pressenprotokoll zeigt eine Überbrückung an einem Tag, an dem du Schicht hattest. Auf direkte Nachfrage gibst du zu, dass du es wusstest und nicht gemeldet hast."
     },
     "D": {
       "label": "Mit Petr reden und die Gefahr melden",

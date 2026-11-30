@@ -19,13 +19,15 @@
   "options": {
     "A": {
       "label": "Zavést ho v pondělí",
-      "outcome": "Tvému šéfovi se rychlý úspěch líbí. Na konci měsíce se ukáže, že tabulka napájela nákladový report pro controlling. Controlling eskaluje.",
-      "when": "Konec měsíce"
+      "outcome": "Tvému šéfovi se rychlý úspěch líbí. Tým reptá, že se musí učit nový nástroj, ale dashboard běží od středy.",
+      "when": "Konec měsíce",
+      "later": "Konec měsíce. Nákladový report controllingu vyjde prázdný. Napájela ho stará tabulka a nikdo ti to neřekl. Controlling eskaluje k tvému šéfovi."
     },
     "B": {
       "label": "Nejdřív se 30 dní ptát „proč“",
-      "outcome": "Tvůj šéf se ptá, co vlastně děláš. Najdeš závislost na controllingu a v den 45 spustíš vylepšení společně s týmem.",
-      "when": "Den 45"
+      "outcome": "Místo změn se ptáš. Tvůj šéf se ptá, co vlastně celý den děláš.",
+      "when": "Den 45",
+      "later": "Den 45. Zjistil/a jsi, že tabulka napájí nákladový report controllingu. Vylepšení spustíš společně s týmem a nic se nerozbije."
     },
     "C": {
       "label": "Pilotovat souběžně se starou tabulkou",

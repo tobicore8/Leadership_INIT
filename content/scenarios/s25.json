@@ -40,7 +40,7 @@
         "result": 1
       },
       "energy": 0,
-      "outcome": "The ramp-up curve looks good. Josef and the press crew conclude that output counts more than their hands."
+      "outcome": "The fixture is ordered. The ramp-up curve will look good. Josef takes the news without comment."
     },
     {
       "id": "B",
@@ -77,7 +77,8 @@
           "standing": -2,
           "result": -2
         },
-        "when": "Next month"
+        "when": "Next month",
+        "outcome": "Next month. An operator in the press area injures a hand on the clinch press. The line stops for the investigation."
       },
       "note": "The bypass habit from the press line is still alive: a hand injury follows, and the line stops during the investigation."
     }

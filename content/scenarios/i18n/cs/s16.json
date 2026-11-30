@@ -22,8 +22,9 @@
   "options": {
     "A": {
       "label": "Tolerovat to kvůli číslům",
-      "outcome": "Dva inženýři dají výpověď. Nábor a zaučení náhrady spolknou víc, než přinesl Viktorův výkon navíc.",
-      "when": "O tři měsíce později"
+      "outcome": "Řekneš týmu, že Viktorův výkon je příliš důležitý, než aby se riskoval. Pokračuje jako dřív. Nikdo neodporuje.",
+      "when": "O tři měsíce později",
+      "later": "O tři měsíce později. Dva inženýři dali výpověď. Nábor a zaučení náhrady stojí víc, než přinesl Viktorův výkon navíc."
     },
     "B": {
       "label": "Navázat odměny na chování",
@@ -39,6 +40,35 @@
   "callbacks": {
     "FAVOURITISM": {
       "note": "Protože jsi kdysi nominoval/a svého kamaráda Bena místo své nejsilnější inženýrky, tým předpokládá, že chráníš lidi, které máš rád/a."
+    }
+  },
+  "variants": {
+    "shopfloor": {
+      "you": "Viktor pracuje na směně, za kterou odpovídáš.",
+      "situation": "Viktor skáče kolegům do řeči, nechává si své finty pro sebe a mladší operátoři se ho bojí na cokoli zeptat. Dva dobří operátoři naznačili, že kvůli němu chtějí přejít na jinou směnu. Náběh je za pět měsíců a nikdo jiný složité přepracování nezvládne.",
+      "cast": {
+        "viktor": {
+          "name": "Viktor",
+          "position": "Specialista na přepracování",
+          "details": "Nejlepší specialista na přepracování na směně. Opraví cokoli, rychle a brilantně – a je příkrý.",
+          "aliases": [
+            "Viktor",
+            "Viktora",
+            "Viktorovi",
+            "Viktorem",
+            "Viktorovy",
+            "Viktorův"
+          ]
+        }
+      },
+      "options": {
+        "A": {
+          "later": "O tři měsíce později. Dva dobří operátoři přešli na jinou směnu. Zaučení náhrady stojí víc, než přinesl Viktorův výkon navíc."
+        },
+        "B": {
+          "description": "Dej Viktorovi konkrétní příklady a jasně řekni, že jeho specialistický příplatek i role senior technika, o kterou stojí, závisejí na tom, jak jedná s lidmi."
+        }
+      }
     }
   }
 }

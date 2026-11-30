@@ -37,14 +37,16 @@
     "B": {
       "label": "Postavit se na stranu vedení",
       "description": "Řekni skupině, že logistika rozmístění schválila a musí s tím žít.",
-      "outcome": "Skupina se cítí zrazená a přestane tě brát jako svého zástupce. Zpomalení přijde stejně.",
-      "when": "Příští týden"
+      "outcome": "Řekneš skupině, že logistika rozmístění schválila. Když si k nim o přestávce přisedneš, hovor utichne.",
+      "when": "Příští týden",
+      "later": "Příští týden. Linka u stanoviště 4 jede pomaleji. Nikdo se k ničemu nepřizná."
     },
     "C": {
       "label": "Proměnit vztek v data",
       "description": "Změř se skupinou chůzi navíc (asi čtyři sekundy na cyklus) a přines Radce krátký návrh na zlepšení (KVP) s dopadem na takt a ergonomii.",
-      "outcome": "Skupina chtěla akci dnes, ne stopky. Za tři dny se regál přesune a skupina vidí, co data dokázala.",
-      "when": "Regál přesunut, den 3"
+      "outcome": "Místo odpovědi rozdáš stopky. Skupina je viditelně nenadšená. Radka si tvůj návrh přečte a řekne, že promluví s logistikou.",
+      "when": "Den 3",
+      "later": "Den 3. Regál je přesunutý. O přestávce někdo řekne: „Dobře, ty stopky fungovaly.“"
     },
     "D": {
       "label": "Přivést Radku k lince",
@@ -52,5 +54,9 @@
       "outcome": "Problém hned vidí a zavolá logistiku. Nelíbí se jí, že ji někdo zavolal před celou skupinou."
     }
   },
-  "callbacks": {}
+  "callbacks": {
+    "ROTATION_RESET": {
+      "note": "Po tabuli rotace dá skupina tvým stopkám šanci a pomůže ti změřit chůzi."
+    }
+  }
 }

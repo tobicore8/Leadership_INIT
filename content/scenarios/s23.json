@@ -45,9 +45,10 @@
         "effects": {
           "result": -1
         },
-        "when": "Two weeks later"
+        "when": "Two weeks later",
+        "outcome": "Two weeks later. Everyone on line B now comes straight to you. Your desk is buried in small requests, and Eva has stopped trying."
       },
-      "outcome": "Done in 30 seconds. The line has learned that Eva doesn't count, and two weeks later your desk is buried in small requests.",
+      "outcome": "Swap approved, logistics called. Done in 30 seconds. Eva goes back to her station.",
       "flag": "EVA_SIDELINED"
     },
     {

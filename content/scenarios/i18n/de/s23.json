@@ -26,8 +26,9 @@
     "A": {
       "label": "Selbst erledigen",
       "description": "Genehmige den Tausch und funk die Logistik selbst an.",
-      "outcome": "In 30 Sekunden erledigt. Die Linie hat gelernt, dass Eva nicht zählt, und zwei Wochen später ertrinkt dein Schreibtisch in Kleinkram.",
-      "when": "Zwei Wochen später"
+      "outcome": "Tausch genehmigt, Logistik angerufen. In 30 Sekunden erledigt. Eva geht zurück an ihre Station.",
+      "when": "Zwei Wochen später",
+      "later": "Zwei Wochen später. Alle an Linie B kommen jetzt direkt zu dir. Dein Schreibtisch ertrinkt in Kleinkram, und Eva hat aufgehört, es zu versuchen."
     },
     "B": {
       "label": "Karel kurz angebunden wegschicken",

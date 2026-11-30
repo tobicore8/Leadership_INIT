@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { involvedCast, scenarioTexts } from "@/lib/cast";
-import { advance, availableOptions, choose, startChapter } from "@/lib/engine";
+import { advance, availableOptions, choose, resolveOption, startChapter } from "@/lib/engine";
 import { REFERENCES } from "@/lib/scenarios";
 import type { Arrival, Chapter, GameState } from "@/lib/types";
 import { Boat } from "./Boat";
@@ -25,6 +25,7 @@ export function PlayScreen({
   initial,
   onProgress,
   onFinish,
+  onBack,
 }: {
   chapter: Chapter;
   /** Role title shown as the chapter title. */
@@ -34,8 +35,11 @@ export function PlayScreen({
   /** Called after every change so the game can be saved on this device. */
   onProgress?: (state: GameState) => void;
   onFinish: (state: GameState) => void;
+  /** Back to the role cards (progress stays saved). */
+  onBack: () => void;
 }) {
   const { t } = useLocale();
+  const [confirmLeave, setConfirmLeave] = useState(false);
   const [start] = useState(() => (initial ? { state: initial, arrivals: [] as Arrival[] } : startChapter(chapter)));
   const [state, setState] = useState<GameState>(start.state);
   const [phase, setPhase] = useState<Phase>(() => (initial ? resumePhase(initial) : { kind: "decide", arrivals: start.arrivals }));
@@ -56,7 +60,15 @@ export function PlayScreen({
   const choice = phase.kind === "result" ? state.history[state.index] : undefined;
   const chosen = choice ? sc.options.find((o) => o.id === choice.optionId) : undefined;
   const available = new Set(availableOptions(state, sc).map((o) => o.id));
-  const fallback = sc.options.every((o) => o.energy > state.energy);
+  const resolved = Object.fromEntries(sc.options.map((o) => [o.id, resolveOption(state, sc, o.id)]));
+  const fallback = sc.options.every((o) => resolved[o.id]!.energy > state.energy);
+
+  /** The "later" text of a delayed effect, from the current-language scenario. */
+  function laterText(a: Arrival): string | undefined {
+    const src = chapter.scenarios.find((s) => s.id === a.scenarioId);
+    if (a.flag) return src?.callbacks.find((c) => c.flag === a.flag)?.addDelayed?.outcome;
+    return src?.options.find((o) => o.id === a.optionId)?.delayed?.outcome;
+  }
   const involved = involvedCast(sc.cast, phase.kind === "decide" ? scenarioTexts(sc) : [chosen?.label ?? "", chosen?.outcome ?? ""]);
 
   function pick(optionId: string) {
@@ -77,9 +89,35 @@ export function PlayScreen({
     <div className="mx-auto grid max-w-5xl gap-5 py-6 lg:grid-cols-[1fr_340px]">
       <div className="flex flex-col gap-5">
         <header className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="text-sm font-semibold uppercase tracking-wide text-muted">{title}</p>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <button
+              type="button"
+              onClick={() => setConfirmLeave(true)}
+              aria-expanded={confirmLeave}
+              className="text-sm font-semibold text-water underline-offset-2 hover:underline"
+            >
+              {t.backToRoles}
+            </button>
+            <p className="text-sm font-semibold uppercase tracking-wide text-muted">{title}</p>
+          </div>
           <p className="text-sm font-semibold text-muted">{t.scenarioOf(state.index + 1, n)}</p>
         </header>
+        {confirmLeave && (
+          <div role="dialog" aria-labelledby="leave-title" className="rounded-xl border-2 border-water bg-card p-4 shadow-sm">
+            <p id="leave-title" className="font-semibold">
+              {t.leaveTitle}
+            </p>
+            <p className="mt-1 text-sm text-muted">{t.leaveText}</p>
+            <div className="mt-3 flex gap-2">
+              <Button onClick={onBack} autoFocus>
+                {t.leave}
+              </Button>
+              <Button variant="secondary" onClick={() => setConfirmLeave(false)}>
+                {t.stay}
+              </Button>
+            </div>
+          </div>
+        )}
         <ol className="flex gap-1" aria-hidden="true">
           {chapter.scenarios.map((s, i) => (
             <li key={s.id + i} className={`h-1.5 flex-1 rounded-full ${i < state.index ? "bg-water" : i === state.index ? "bg-accent" : "bg-line"}`} />
@@ -96,12 +134,10 @@ export function PlayScreen({
                     {a.kind === "delayed" ? t.consequenceDelayed(a.text) : t.consequenceEnter}
                   </p>
                   {a.kind === "delayed" ? (
-                    <p className="italic">
-                      {(() => {
-                        const src = chapter.scenarios.find((s) => s.id === a.scenarioId);
-                        return `${src?.title}: ${src?.options.find((o) => o.id === a.optionId)?.label}`;
-                      })()}
-                    </p>
+                    <>
+                      <p className="text-sm font-semibold">{chapter.scenarios.find((s) => s.id === a.scenarioId)?.title}</p>
+                      <p className="italic">{laterText(a)}</p>
+                    </>
                   ) : (
                     <p className="italic">{a.text}</p>
                   )}
@@ -119,9 +155,6 @@ export function PlayScreen({
             <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold outline-none">
               {sc.title}
             </h2>
-            <p className="mt-1 text-sm text-muted">
-              {t.competency}: {sc.competency}
-            </p>
             <p className="mt-3 text-sm">
               <span className="font-semibold">{t.you}:</span> {sc.you}
             </p>
@@ -133,6 +166,8 @@ export function PlayScreen({
             <div className="mt-3 flex flex-col gap-2">
               {sc.options.map((o) => {
                 const ok = available.has(o.id);
+                const r = resolved[o.id]!;
+                const changedCost = r.energy !== o.energy;
                 return (
                   <button
                     key={o.id}
@@ -145,12 +180,21 @@ export function PlayScreen({
                     <span className="flex-1">
                       <span className="block font-semibold">{o.label}</span>
                       {o.description && <span className="mt-0.5 block text-sm text-muted">{o.description}</span>}
+                      {changedCost &&
+                        r.notes.map((note) => (
+                          <span key={note} className="mt-1 block text-sm italic text-water">
+                            {t.earlierDecision}: {note}
+                          </span>
+                        ))}
                       {!ok && <span className="mt-0.5 block text-sm text-down">{t.notAffordable}</span>}
                     </span>
-                    <span
-                      className={`h-fit shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${o.energy === 0 ? "bg-line text-muted" : "bg-orange-100 text-accent"}`}
-                    >
-                      {t.energyCost(o.energy)}
+                    <span className="flex h-fit shrink-0 flex-col items-end gap-0.5">
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${r.energy === 0 ? "bg-line text-muted" : "bg-orange-100 text-accent"}`}
+                      >
+                        {t.energyCost(r.energy)}
+                      </span>
+                      {changedCost && <span className="text-xs text-muted line-through">{t.energyWas(o.energy)}</span>}
                     </span>
                   </button>
                 );
@@ -192,6 +236,9 @@ export function PlayScreen({
             </Card>
             <Card>
               <h3 className="text-lg font-semibold">{t.research}</h3>
+              <p className="mt-1 text-sm text-muted">
+                {t.competency}: {sc.competency}
+              </p>
               <p className="mt-2">{sc.debrief}</p>
               <details className="mt-3 text-sm text-muted">
                 <summary className="cursor-pointer font-medium">{t.sources}</summary>

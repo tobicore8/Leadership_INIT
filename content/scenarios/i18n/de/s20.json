@@ -27,8 +27,9 @@
     "A": {
       "label": "Filip anfahren und neu starten",
       "description": "„Wir sind 12 Autos hinten. Zieh nicht für so eine Kleinigkeit!“",
-      "outcome": "Du holst heute Abend vier Autos auf. Alle, die zugeschaut haben, haben gelernt, nicht am Andon zu ziehen. Drei Tage später erreicht eine Serie von Fehlern die Endkontrolle.",
-      "when": "Drei Tage später"
+      "outcome": "Die Linie läuft wieder. Bis Schichtende holst du vier Autos auf. Filip schaut dich nicht an.",
+      "when": "Drei Tage später",
+      "later": "Drei Tage später. Die Endkontrolle findet eine Serie von Fehlern an Verkleidungen. Niemand an der Linie hat am Andon gezogen."
     },
     "B": {
       "label": "Filip danken und das Problem eindämmen",
@@ -38,8 +39,9 @@
     "C": {
       "label": "Selbst richten, ohne zu protokollieren",
       "description": "Drück das Verkleidungsteil selbst in Position und starte neu, ohne die Qualität zu informieren.",
-      "outcome": "Die Linie läuft. Die Vorrichtung ist weiter verstellt, und die Nachtschicht hat dasselbe Problem.",
-      "when": "Nachtschicht"
+      "outcome": "Du drückst das Teil selbst in Position und startest neu. Niemand sonst muss es wissen.",
+      "when": "Nachtschicht",
+      "later": "Nachtschicht. Dieselbe Fehlausrichtung, alle paar Autos. Die Vorrichtung ist die ganze Zeit gedriftet."
     },
     "D": {
       "label": "Mit Sperrzettel weiterlaufen lassen",

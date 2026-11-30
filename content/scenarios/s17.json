@@ -46,9 +46,10 @@
           "standing": -2,
           "result": -1
         },
-        "when": "Next week"
+        "when": "Next week",
+        "outcome": "Next week. Two younger operators have copied Petr's wedge. One of them bruises a hand. The investigation finds the bypass was common knowledge, and that the Teamsprecher knew."
       },
-      "outcome": "The target is met. Two younger operators copy the trick. A week later one of them bruises a hand, and the investigation finds that the bypass was common knowledge.",
+      "outcome": "The section catches up on takt. Nobody says a word.",
       "flag": "SHORTCUT_NORM"
     },
     {
@@ -60,7 +61,8 @@
         "result": 0
       },
       "energy": 1,
-      "outcome": "The Meister intervenes immediately. On the line you are now \"the snitch\", and people stop telling you about problems."
+      "outcome": "The Meister intervenes immediately. On the line you are now \"the snitch\", and people stop telling you about problems.",
+      "flag": "SNITCH_LABEL"
     },
     {
       "id": "C",
@@ -76,9 +78,10 @@
         "effects": {
           "standing": -1
         },
-        "when": "Safety audit"
+        "when": "Safety audit",
+        "outcome": "Safety audit. The press log shows a bypass on a day you were on shift. Asked directly, you admit you knew and didn't report it."
       },
-      "outcome": "Petr grumbles and removes the wedge. At the next safety audit it comes out that a bypass happened and you knew about it without reporting it."
+      "outcome": "Petr grumbles and pulls out the wedge. The section finishes the shift slightly behind takt."
     },
     {
       "id": "D",

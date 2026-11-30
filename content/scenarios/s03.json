@@ -82,5 +82,26 @@
       "outcome": "Everything looks smooth upward. Your team pays for someone else's failure."
     }
   ],
-  "callbacks": []
+  "callbacks": [
+    {
+      "flag": "MAREK_ALLY",
+      "options": [
+        "D"
+      ],
+      "set": {
+        "team": -1
+      },
+      "note": "Marek hears about the Contech problem and offers to rebuild two of the parts himself."
+    },
+    {
+      "flag": "MAREK_COLD",
+      "options": [
+        "D"
+      ],
+      "set": {
+        "team": -3
+      },
+      "note": "Marek refuses to help. \"Not my project, as you made very clear.\" The rest of the team carries it alone."
+    }
+  ]
 }

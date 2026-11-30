@@ -30,14 +30,16 @@
     "B": {
       "label": "Sich auf die Seite des Managements stellen",
       "description": "Sag der Gruppe, dass die Logistik das Layout freigegeben hat und sie damit leben muss.",
-      "outcome": "Die Gruppe fühlt sich verraten und sieht dich nicht mehr als ihre Vertretung. Die Verlangsamung passiert trotzdem.",
-      "when": "Nächste Woche"
+      "outcome": "Du sagst der Gruppe, dass die Logistik das Layout freigegeben hat. Als du dich in der Pause dazusetzt, verstummt das Gespräch.",
+      "when": "Nächste Woche",
+      "later": "Nächste Woche. Die Linie läuft an Station 4 langsamer. Niemand gibt etwas zu."
     },
     "C": {
       "label": "Die Wut in Daten verwandeln",
       "description": "Miss mit der Gruppe die zusätzlichen Wege (etwa vier Sekunden pro Takt) und bring Radka einen kurzen KVP-Vorschlag mit den Auswirkungen auf Takt und Ergonomie.",
-      "outcome": "Die Gruppe wollte heute Taten, keine Stoppuhr. Drei Tage später wird das Regal versetzt, und die Gruppe sieht, was die Daten bewirkt haben.",
-      "when": "Regal versetzt, Tag 3"
+      "outcome": "Du verteilst eine Stoppuhr statt einer Antwort. Die Gruppe ist sichtlich unbeeindruckt. Radka liest deinen Vorschlag und sagt, sie spricht mit der Logistik.",
+      "when": "Tag 3",
+      "later": "Tag 3. Das Regal ist versetzt. In der Pause sagt jemand: „Okay, das mit der Stoppuhr hat funktioniert.“"
     },
     "D": {
       "label": "Radka ans Band holen",
@@ -45,5 +47,9 @@
       "outcome": "Sie sieht das Problem sofort und ruft die Logistik an. Dass sie vor der Gruppe herbeizitiert wurde, gefällt ihr nicht."
     }
   },
-  "callbacks": {}
+  "callbacks": {
+    "ROTATION_RESET": {
+      "note": "Nach der Rotationstafel gibt die Gruppe deiner Stoppuhr eine Chance und hilft dir, die Wege zu messen."
+    }
+  }
 }

@@ -48,5 +48,38 @@
     "HANNAH_CYNIC": {
       "note": "Weil Hannahs Zynismus nie angesprochen wurde, bestätigt sie die schlimmsten Vermutungen des Teams."
     }
+  },
+  "variants": {
+    "shopfloor": {
+      "you": "Produktionsleitung Endmontage. Vier Meister und rund 180 Werker/innen berichten an dich.",
+      "situation": "Der Vorstand hat die geplante dritte Schicht für den Hochlauf des Plug-in-Hybrids gestrichen. Viele Werker hatten mit den Schichtzulagen und den zusätzlichen Überstunden gerechnet. Hinter verschlossenen Türen hast du gegen die Streichung argumentiert und verloren. Der Vorstand erwartet, dass du sie morgen in den Schichtgesprächen verkündest. Bis dahin ist die Entscheidung vertraulich.",
+      "cast": {
+        "josef": {
+          "name": "Josef",
+          "position": "Einer deiner Meister",
+          "aliases": [
+            "Josef",
+            "Meister"
+          ]
+        },
+        "board": {
+          "name": "Der Vorstand",
+          "position": "Geschäftsleitung",
+          "details": "Hat die geplante dritte Schicht für den Hochlauf des Plug-in-Hybrids gestrichen. Viele Werker hatten mit den Schichtzulagen und den zusätzlichen Überstunden gerechnet.",
+          "aliases": [
+            "Vorstand"
+          ]
+        }
+      },
+      "options": {
+        "C": {
+          "outcome": "Die Leute sind trotzdem enttäuscht, respektieren aber die Ehrlichkeit. Zwei erfahrene Werker kündigen trotzdem; es dauert einen Monat, bis der Schwung zurück ist."
+        },
+        "D": {
+          "label": "Deine Meister am Vorabend einweihen",
+          "outcome": "Die Meister fühlen sich ins Vertrauen gezogen und bereiten ihre Schichten vor. Jemand trägt die Nachricht vor der offiziellen Verkündung in die Kantine, und der Vorstand merkt es."
+        }
+      }
+    }
   }
 }

@@ -47,9 +47,10 @@
         "effects": {
           "result": -2
         },
-        "when": "Three days later"
+        "when": "Three days later",
+        "outcome": "Three days later. Final inspection finds a batch of trim defects. Nobody on the line pulled the andon."
       },
-      "outcome": "You recover four cars tonight. Everyone watching has learned not to pull the andon. Three days later a batch of defects reaches final inspection.",
+      "outcome": "The line restarts. You recover four cars before the end of the shift. Filip doesn't look at you.",
       "flag": "ANDON_FEAR"
     },
     {
@@ -78,9 +79,10 @@
         "effects": {
           "result": -1
         },
-        "when": "Night shift"
+        "when": "Night shift",
+        "outcome": "Night shift. The same misalignment, every few cars. The fixture was drifting all along."
       },
-      "outcome": "The line runs. The fixture is still misaligned, and the night shift has the same problem."
+      "outcome": "You push the part into place yourself and restart. Nobody else needs to know."
     },
     {
       "id": "D",

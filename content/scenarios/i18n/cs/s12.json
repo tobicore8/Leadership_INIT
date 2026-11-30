@@ -53,5 +53,43 @@
     "HANNAH_CYNIC": {
       "note": "Protože Hannin cynismus nikdo nikdy neřešil, potvrdí nejhorší podezření týmu."
     }
+  },
+  "variants": {
+    "shopfloor": {
+      "you": "Vedoucí výroby finální montáže. Podléhají ti čtyři mistři a asi 180 operátorů.",
+      "situation": "Představenstvo zrušilo plánovanou třetí směnu pro náběh plug-in hybridu. Mnoho operátorů počítalo se směnovými příplatky a přesčasy navíc. Za zavřenými dveřmi jsi proti zrušení argumentoval/a a prohrál/a. Představenstvo čeká, že to zítra oznámíš na směnových poradách. Do té doby je rozhodnutí důvěrné.",
+      "cast": {
+        "josef": {
+          "name": "Josef",
+          "position": "Jeden z tvých mistrů",
+          "aliases": [
+            "Josef",
+            "Josefa",
+            "mistry",
+            "mistři"
+          ]
+        },
+        "board": {
+          "name": "Představenstvo",
+          "position": "Vrcholové vedení",
+          "details": "Zrušilo plánovanou třetí směnu pro náběh plug-in hybridu. Mnoho operátorů počítalo se směnovými příplatky a přesčasy navíc.",
+          "aliases": [
+            "Představenstvo",
+            "představenstvo",
+            "představenstvu",
+            "představenstva"
+          ]
+        }
+      },
+      "options": {
+        "C": {
+          "outcome": "Lidé jsou pořád zklamaní, ale respektují upřímnost. Dva zkušení operátoři přesto dají výpověď; trvá měsíc, než se tempo vrátí."
+        },
+        "D": {
+          "label": "Večer předem zasvětit své mistry",
+          "outcome": "Mistři cítí důvěru a připraví své směny. Někdo zprávu vynese do jídelny před oficiálním oznámením a představenstvo si toho všimne."
+        }
+      }
+    }
   }
 }

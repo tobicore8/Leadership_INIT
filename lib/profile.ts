@@ -11,7 +11,7 @@ export const MAX_RUNS = 20;
 
 const metrics = z.object({ team: z.number(), standing: z.number(), result: z.number() });
 const effects = metrics.partial();
-const delayedSpec = z.object({ effects, when: z.string() });
+const delayedSpec = z.object({ effects, when: z.string(), outcome: z.string().default("") });
 
 const gameStateSchema = z.object({
   chapterId: z.string(),
@@ -19,7 +19,7 @@ const gameStateSchema = z.object({
   metrics,
   energy: z.number().int().min(0),
   flags: z.array(z.string()),
-  pending: z.array(z.object({ effects, when: z.string(), scenarioId: z.string(), optionId: z.string() })),
+  pending: z.array(z.object({ effects, when: z.string(), scenarioId: z.string(), optionId: z.string(), flag: z.string().optional() })),
   history: z.array(
     z.object({
       scenarioId: z.string(),
@@ -37,10 +37,12 @@ const gameStateSchema = z.object({
       text: z.string(),
       scenarioId: z.string(),
       optionId: z.string().optional(),
+      flag: z.string().optional(),
     }),
   ),
   capsized: z.boolean(),
   finished: z.boolean(),
+  timeline: z.array(metrics).default([]),
 });
 
 const savedGameSchema = z.object({

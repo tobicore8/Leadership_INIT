@@ -31,8 +31,9 @@
     "A": {
       "label": "Ukázat, kdo je šéf",
       "description": "Připomeň Josefovi v hale, že teď jsi mistr ty a čekáš plnou spolupráci.",
-      "outcome": "Radka vidí, že se prosazuješ. Josef přejde na práci podle předpisů a staří pardi se za ním semknou.",
-      "when": "V dalších týdnech"
+      "outcome": "Řekneš svůj názor přímo v hale. Josef kývne a nic neřekne. Radka, která jde kolem, vypadá spokojeně.",
+      "when": "V dalších týdnech",
+      "later": "V dalších týdnech. Josef dělá přesně to, co se mu řekne, a nic víc. Když se lis zasekne, nikdo neprozradí trik, který ho uvolní."
     },
     "B": {
       "label": "Nechat to vést Josefa",

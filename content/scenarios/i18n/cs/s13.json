@@ -49,5 +49,35 @@
     "LEO_DEPENDENT": {
       "note": "Leo všechno kontroluje, protože se od tebe naučil, že šéf všechno prověří a opraví: kdysi jsi mu přes noc přepsal/a práci."
     }
+  },
+  "variants": {
+    "shopfloor": {
+      "you": "Vedoucí výroby finální montáže.",
+      "situation": "Ines požádá o 15 minut a zavře dveře: „Nechci Leovi dělat problémy, ale kontroluje každý můj pohyb na stanovišti. Můžeš mu říct, ať trochu ubere?“",
+      "cast": {
+        "leo": {
+          "name": "Leo",
+          "position": "Mistr, podléhá ti",
+          "aliases": [
+            "Leo",
+            "Lea",
+            "Leovi",
+            "Leem",
+            "Leův",
+            "Leova",
+            "Leovo",
+            "Leově"
+          ]
+        },
+        "ines": {
+          "name": "Ines",
+          "position": "Operátorka na Leově směně",
+          "details": "Talentovaná.",
+          "aliases": [
+            "Ines"
+          ]
+        }
+      }
+    }
   }
 }

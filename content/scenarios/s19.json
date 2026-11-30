@@ -59,9 +59,10 @@
         "effects": {
           "result": -1
         },
-        "when": "Next week"
+        "when": "Next week",
+        "outcome": "Next week. The line runs slower around station 4. Nobody admits to anything."
       },
-      "outcome": "The group feels betrayed and stops seeing you as their representative. The slowdown happens anyway."
+      "outcome": "You tell the group that logistics approved the layout. When you join them at break, the conversation stops."
     },
     {
       "id": "C",
@@ -77,9 +78,10 @@
         "effects": {
           "team": 2
         },
-        "when": "Rack moved, day 3"
+        "when": "Day 3",
+        "outcome": "Day 3. The rack has been moved. At break someone says: \"Okay, the stopwatch thing worked.\""
       },
-      "outcome": "The group wanted action today, not a stopwatch. Three days later the rack is moved, and the group sees what the data achieved.",
+      "outcome": "You hand out a stopwatch instead of an answer. The group is visibly unimpressed. Radka reads your proposal and says she will talk to logistics.",
       "flag": "RADKA_TRUSTS"
     },
     {
@@ -95,5 +97,14 @@
       "outcome": "She sees the problem immediately and calls logistics. She doesn't like being summoned in front of the group."
     }
   ],
-  "callbacks": []
+  "callbacks": [
+    {
+      "flag": "ROTATION_RESET",
+      "options": [
+        "C"
+      ],
+      "energy": 2,
+      "note": "After the rotation board, the group gives your stopwatch a chance and helps you time the walk."
+    }
+  ]
 }

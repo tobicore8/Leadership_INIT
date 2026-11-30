@@ -137,6 +137,7 @@ function GameScreens({ video }: { video: VideoInfo }) {
             update((p) => withFinishedRun(p, { chapterId: screen.chapterId, state }));
             setScreen({ kind: "summary", chapterId: screen.chapterId, state });
           }}
+          onBack={() => setScreen({ kind: "start" })}
         />
       )}
       {screen.kind === "summary" && (

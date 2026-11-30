@@ -44,9 +44,10 @@
         "effects": {
           "result": -1
         },
-        "when": "Next month"
+        "when": "A month later",
+        "outcome": "A month later. The rotation has quietly collapsed. Two skilled operators have asked to move to another line."
       },
-      "outcome": "The rotation quietly collapses. Two skilled operators ask for a transfer to another line."
+      "outcome": "You tell the two operators that seniority counts. They walk off without a word."
     },
     {
       "id": "B",
@@ -70,7 +71,8 @@
         "result": 0
       },
       "energy": 3,
-      "outcome": "Zdeněk keeps his dignity: he either rotates or gets an official exemption. He tells the Meister that the new Teamsprecher \"is making trouble\", and the veterans grumble for weeks."
+      "outcome": "Zdeněk keeps his dignity: he either rotates or gets an official exemption. He tells the Meister that the new Teamsprecher \"is making trouble\", and the veterans grumble for weeks.",
+      "flag": "ROTATION_RESET"
     },
     {
       "id": "D",
@@ -84,5 +86,17 @@
       "outcome": "The Meister restores the rotation by instruction. He also tells you this was your job."
     }
   ],
-  "callbacks": []
+  "callbacks": [
+    {
+      "flag": "SNITCH_LABEL",
+      "options": [
+        "B",
+        "C"
+      ],
+      "add": {
+        "team": -1
+      },
+      "note": "The veterans already see you as the one who goes upstairs."
+    }
+  ]
 }

@@ -18,8 +18,9 @@
   "options": {
     "A": {
       "label": "Für die Zahlen dulden",
-      "outcome": "Zwei Ingenieure kündigen. Rekrutierung und Einarbeitung der Nachfolge kosten mehr, als Viktors Mehrleistung eingebracht hat.",
-      "when": "Drei Monate später"
+      "outcome": "Du sagst dem Team, dass Viktors Leistung zu wichtig ist, um sie zu riskieren. Er macht weiter wie bisher. Niemand widerspricht.",
+      "when": "Drei Monate später",
+      "later": "Drei Monate später. Zwei Ingenieure haben gekündigt. Rekrutierung und Einarbeitung der Nachfolge kosten mehr, als Viktors Mehrleistung eingebracht hat."
     },
     "B": {
       "label": "Belohnung an Verhalten knüpfen",
@@ -35,6 +36,31 @@
   "callbacks": {
     "FAVOURITISM": {
       "note": "Weil du einmal deinen Freund Ben statt deiner stärksten Ingenieurin nominiert hast, geht das Team davon aus, dass du Leute schützt, die du magst."
+    }
+  },
+  "variants": {
+    "shopfloor": {
+      "you": "Viktor arbeitet in einer Schicht, für die du verantwortlich bist.",
+      "situation": "Viktor fällt Kolleg/innen ins Wort, behält seine Kniffe für sich, und jüngere Werker trauen sich nicht, ihn etwas zu fragen. Zwei gute Werker haben angedeutet, dass sie seinetwegen in eine andere Schicht wechseln wollen. Der Hochlauf ist in fünf Monaten, und niemand sonst kann die komplexe Nacharbeit.",
+      "cast": {
+        "viktor": {
+          "name": "Viktor",
+          "position": "Nacharbeitsspezialist",
+          "details": "Der beste Nacharbeitsspezialist der Schicht. Repariert alles, schnell und brillant – und schroff.",
+          "aliases": [
+            "Viktor",
+            "Viktors"
+          ]
+        }
+      },
+      "options": {
+        "A": {
+          "later": "Drei Monate später. Zwei gute Werker sind in eine andere Schicht gewechselt. Die Einarbeitung der Nachfolge kostet mehr, als Viktors Mehrleistung eingebracht hat."
+        },
+        "B": {
+          "description": "Gib Viktor konkrete Beispiele und mach klar, dass seine Spezialistenzulage und die Rolle als Senior-Techniker, die er will, davon abhängen, wie er mit Menschen umgeht."
+        }
+      }
     }
   }
 }

@@ -45,9 +45,10 @@
         "effects": {
           "result": -1
         },
-        "when": "Following weeks"
+        "when": "The following weeks",
+        "outcome": "The following weeks. Josef does exactly what he is told and nothing more. When the press jams, nobody volunteers the trick that fixes it."
       },
-      "outcome": "Radka sees you assert yourself. Josef switches to work-to-rule, and the veterans close ranks behind him."
+      "outcome": "You make your point on the floor. Josef nods and says nothing. Radka, passing by, looks satisfied."
     },
     {
       "id": "B",

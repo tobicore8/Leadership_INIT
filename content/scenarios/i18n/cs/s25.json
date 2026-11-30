@@ -30,7 +30,7 @@
   "options": {
     "A": {
       "label": "Financovat přípravek",
-      "outcome": "Náběhová křivka vypadá dobře. Josef a parta z lisovny si odvodí, že výkon se počítá víc než jejich ruce."
+      "outcome": "Přípravek je objednaný. Náběhová křivka bude vypadat dobře. Josef zprávu přijme bez komentáře."
     },
     "B": {
       "label": "Financovat kryt",
@@ -45,7 +45,8 @@
   "callbacks": {
     "SHORTCUT_NORM": {
       "note": "Zvyk přemosťovat pojistku v lisovně pořád žije: dojde ke zranění ruky a linka během vyšetřování stojí.",
-      "when": "Příští měsíc"
+      "when": "Příští měsíc",
+      "later": "Příští měsíc. Operátor v lisovně si na lisu zraní ruku. Linka během vyšetřování stojí."
     }
   }
 }

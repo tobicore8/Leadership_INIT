@@ -32,8 +32,9 @@
     "A": {
       "label": "Okřiknout Filipa a znovu spustit",
       "description": "„Jsme 12 aut pozadu. Netahej za to kvůli takové maličkosti!“",
-      "outcome": "Dnes večer doženeš čtyři auta. Každý, kdo se díval, se naučil za andon netahat. O tři dny později dorazí na výstupní kontrolu série vad.",
-      "when": "O tři dny později"
+      "outcome": "Linka se znovu rozjede. Do konce směny doženeš čtyři auta. Filip se na tebe nepodívá.",
+      "when": "O tři dny později",
+      "later": "O tři dny později. Výstupní kontrola najde sérii vad na obložení. Nikdo na lince nezatáhl za andon."
     },
     "B": {
       "label": "Poděkovat Filipovi a problém zachytit",
@@ -43,8 +44,9 @@
     "C": {
       "label": "Opravit to sám/sama bez záznamu",
       "description": "Zatlač díl obložení na místo sám/sama a spusť linku bez informování kvality.",
-      "outcome": "Linka jede. Přípravek je pořád posunutý a noční směna má stejný problém.",
-      "when": "Noční směna"
+      "outcome": "Díl zatlačíš na místo sám/sama a linku znovu spustíš. Nikdo jiný to nemusí vědět.",
+      "when": "Noční směna",
+      "later": "Noční směna. Stejné nesouosé usazení, každých pár aut. Přípravek se celou dobu rozjížděl."
     },
     "D": {
       "label": "Nechat jet s visačkou k přepracování",

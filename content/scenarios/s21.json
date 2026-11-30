@@ -49,9 +49,10 @@
           "team": -2,
           "standing": -2
         },
-        "when": "Two weeks later"
+        "when": "Two weeks later",
+        "outcome": "Two weeks later. The hydraulic line in bay 3 bursts. An operator slips and is injured. The investigation finds the near-miss was known on your shift."
       },
-      "outcome": "The board stays green until the leaking hydraulic line bursts two weeks later and someone is injured. The investigation finds the near-miss was known."
+      "outcome": "Five minutes with absorbent and a broom. The board still says 187 days."
     },
     {
       "id": "B",

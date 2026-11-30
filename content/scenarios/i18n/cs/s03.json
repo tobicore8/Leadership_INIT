@@ -49,5 +49,12 @@
       "outcome": "Směrem nahoru vypadá všechno hladce. Tvůj tým platí za cizí selhání."
     }
   },
-  "callbacks": {}
+  "callbacks": {
+    "MAREK_ALLY": {
+      "note": "Marek se o problému s Contechem doslechne a nabídne, že dva díly dopočítá sám."
+    },
+    "MAREK_COLD": {
+      "note": "Marek pomoc odmítne. „Není to můj projekt, jak jsi dal/a jasně najevo.“ Zbytek týmu to nese sám."
+    }
+  }
 }

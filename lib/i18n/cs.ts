@@ -104,6 +104,19 @@ export const cs: Strings = {
   moreInfo: "Více informací",
   lessInfo: "Méně informací",
 
+  // TODO: native check (new in v2.1)
+  backToRoles: "← Zpět na role",
+  leaveTitle: "Opustit kapitolu?",
+  leaveText: "Tvůj postup je uložený na tomto zařízení. Později můžeš pokračovat z úvodní stránky.",
+  leave: "Opustit",
+  stay: "Zůstat",
+  energyWas: (n: number) => `jinak energie ${n}`,
+  chartTitle: "Tým, Postavení a Výsledek v průběhu kapitoly",
+  chartStart: "Začátek",
+  chartAfter: (i: number) => `Po ${i}.`,
+  chartTable: "Zobrazit jako tabulku",
+  chartPoint: "Okamžik",
+  // end TODO: native check
   summaryTitle: "Shrnutí kapitoly",
   leadershipFailure: "Selhání vedení",
   summaryNoGrade: "Není tu žádná známka ani jediná správná cesta. Podívej se, co tě které rozhodnutí stálo – a kdy.",

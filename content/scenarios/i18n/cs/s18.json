@@ -32,8 +32,9 @@
   "options": {
     "A": {
       "label": "Nechat to, seniorita se počítá",
-      "outcome": "Rotace se potichu rozpadne. Dva zkušení operátoři požádají o přeřazení na jinou linku.",
-      "when": "Příští měsíc"
+      "outcome": "Řekneš oběma operátorům, že seniorita se počítá. Beze slova odejdou.",
+      "when": "O měsíc později",
+      "later": "O měsíc později. Rotace se potichu rozpadla. Dva zkušení operátoři požádali o přeřazení na jinou linku."
     },
     "B": {
       "label": "Říct to na příští týmové poradě",
@@ -50,5 +51,9 @@
       "outcome": "Mistr rotaci obnoví příkazem. Zároveň ti řekne, že tohle byla tvoje práce."
     }
   },
-  "callbacks": {}
+  "callbacks": {
+    "SNITCH_LABEL": {
+      "note": "Staří pardi tě už vidí jako toho, kdo chodí nahoru."
+    }
+  }
 }

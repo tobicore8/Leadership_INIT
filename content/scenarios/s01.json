@@ -47,7 +47,8 @@
         "result": 1
       },
       "energy": 0,
-      "outcome": "Marek complies on paper and stops warning you early about problems. Kraus wonders why you couldn't handle it yourself."
+      "outcome": "Marek complies on paper and stops warning you early about problems. Kraus wonders why you couldn't handle it yourself.",
+      "flag": "MAREK_COLD"
     },
     {
       "id": "B",
@@ -59,7 +60,8 @@
         "result": -1
       },
       "energy": 3,
-      "outcome": "Marek becomes the process's strongest advocate. The redesign takes two weeks, and Kraus is irritated that you softened her process without asking her first."
+      "outcome": "Marek becomes the process's strongest advocate. The redesign takes two weeks, and Kraus is irritated that you softened her process without asking her first.",
+      "flag": "MAREK_ALLY"
     },
     {
       "id": "C",

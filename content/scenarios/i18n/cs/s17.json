@@ -31,8 +31,9 @@
   "options": {
     "A": {
       "label": "Tentokrát to nechat být",
-      "outcome": "Cíl se splní. Dva mladší operátoři trik okopírují. O týden později si jeden z nich pohmoždí ruku a vyšetřování zjistí, že o přemostění všichni věděli.",
-      "when": "Příští týden"
+      "outcome": "Úsek dožene takt. Nikdo neřekne ani slovo.",
+      "when": "Příští týden",
+      "later": "Příští týden. Dva mladší operátoři okopírovali Petrův klín. Jeden z nich si pohmoždí ruku. Vyšetřování zjistí, že o přemostění všichni věděli – a že to věděl i mluvčí týmu."
     },
     "B": {
       "label": "Nahlásit Petra mistrovi, aniž bys s ním předtím mluvil/a",
@@ -41,8 +42,9 @@
     "C": {
       "label": "Promluvit s Petrem jako kolega a nechat to tak",
       "description": "„Petře, vyndej ten klín. Kvůli čtyřem minutám nebudeme riskovat ruku. Mistrovi řeknu, že nás zdržel dopravník.“",
-      "outcome": "Petr zabručí a klín vyndá. Při příštím bezpečnostním auditu vyjde najevo, že k přemostění došlo a ty jsi o tom věděl/a, aniž bys to nahlásil/a.",
-      "when": "Bezpečnostní audit"
+      "outcome": "Petr zabručí a klín vytáhne. Úsek dokončí směnu mírně za taktem.",
+      "when": "Bezpečnostní audit",
+      "later": "Bezpečnostní audit. Záznam lisu ukazuje přemostění v den, kdy jsi měl/a směnu. Na přímou otázku přiznáš, že jsi o tom věděl/a a nenahlásil/a to."
     },
     "D": {
       "label": "Promluvit s Petrem a nahlásit riziko",

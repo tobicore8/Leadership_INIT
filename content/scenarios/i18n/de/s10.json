@@ -17,13 +17,15 @@
   "options": {
     "A": {
       "label": "Am Montag ausrollen",
-      "outcome": "Dein Chef mag den schnellen Erfolg. Zum Monatsende stellt sich heraus, dass die Tabelle den Kostenbericht fürs Controlling gespeist hat. Das Controlling eskaliert.",
-      "when": "Monatsende"
+      "outcome": "Deinem Chef gefällt der schnelle Erfolg. Das Team murrt, weil es ein neues Tool lernen muss, aber das Dashboard läuft ab Mittwoch.",
+      "when": "Monatsende",
+      "later": "Monatsende. Der Kostenbericht des Controllings ist leer. Die alte Tabelle hat ihn gespeist, und niemand hat es dir gesagt. Das Controlling eskaliert an deinen Chef."
     },
     "B": {
       "label": "Erst 30 Tage lang nach dem „Warum“ fragen",
-      "outcome": "Dein Chef fragt, was du eigentlich machst. Du findest die Abhängigkeit zum Controlling und startest das Upgrade an Tag 45 gemeinsam mit dem Team.",
-      "when": "Tag 45"
+      "outcome": "Du stellst Fragen, statt etwas zu ändern. Dein Chef fragt, was du eigentlich den ganzen Tag machst.",
+      "when": "Tag 45",
+      "later": "Tag 45. Du hast herausgefunden, dass die Tabelle den Kostenbericht des Controllings speist. Du startest das Upgrade gemeinsam mit dem Team, und nichts geht kaputt."
     },
     "C": {
       "label": "Parallel zur alten Tabelle pilotieren",
