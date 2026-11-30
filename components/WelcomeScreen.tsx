@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { hasData, type Profile, type Run } from "@/lib/profile";
 import { getScenario } from "@/lib/scenarios";
@@ -166,6 +166,18 @@ export function WelcomeScreen({
 
 function VideoSlot({ video }: { video: VideoInfo }) {
   const { t, locale } = useLocale();
+  const ref = useRef<HTMLVideoElement>(null);
+
+  // Show the subtitles of the current language, also after switching language.
+  useEffect(() => {
+    const tracks = ref.current?.textTracks;
+    if (!tracks) return;
+    for (let i = 0; i < tracks.length; i++) {
+      const track = tracks[i]!;
+      track.mode = track.language === locale ? "showing" : "disabled";
+    }
+  }, [locale, video.src]);
+
   if (!video.src) {
     return (
       <div
@@ -180,7 +192,7 @@ function VideoSlot({ video }: { video: VideoInfo }) {
   return (
     <figure className="overflow-hidden rounded-xl border border-line bg-card">
       {/* No autoplay; subtitles in the current language are on by default. */}
-      <video controls preload="metadata" className="block aspect-video w-full bg-black" aria-label={t.videoTitle}>
+      <video ref={ref} controls preload="metadata" className="block aspect-video w-full bg-black" aria-label={t.videoTitle}>
         <source src={video.src} type="video/mp4" />
         {video.subtitles.map((l) => (
           <track key={l} kind="subtitles" srcLang={l} src={`/video/intro.${l}.vtt`} label={l.toUpperCase()} default={l === locale} />
