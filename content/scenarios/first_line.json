@@ -1,0 +1,136 @@
+{
+  "id": "lunch-with-marek",
+  "role": "first_line",
+  "title": "Lunch with Marek",
+  "setup": "As of today you are team lead in {domain}. Yesterday you were still a colleague. Marek has been your friend on the team for years. Jana is quiet, but delivers the best results.",
+  "roleValueLabel": "Fairness",
+  "echoesDraft": true,
+  "steps": [
+    {
+      "week": 1,
+      "title": "Lunch at noon",
+      "text": "At 12 o'clock Marek is standing at your desk: \"The usual?\" At the same time, the other team leads invite you to join them.",
+      "options": [
+        {
+          "id": "A",
+          "label": "Go with Marek as usual (let the roles overlap)",
+          "immediate": { "trust": 1 },
+          "delayed": {
+            "dueWeek": 3,
+            "effects": { "roleValue": -2, "respect": -1 },
+            "echo": "The team noticed you still have lunch with Marek every day. Some started wondering whether he gets an inside track."
+          },
+          "flag": "overlap"
+        },
+        {
+          "id": "B",
+          "label": "Go with the team leads; tell Marek openly why, and arrange lunch with him on Friday (keep the spheres separate)",
+          "immediate": { "trust": -1, "respect": 1 },
+          "delayed": {
+            "dueWeek": 3,
+            "effects": { "roleValue": 1 },
+            "echo": "Marek told a colleague you had been straight with him. The team read it as a sign you would treat everyone the same."
+          },
+          "flag": "divide"
+        },
+        {
+          "id": "C",
+          "label": "Invite the whole team to lunch",
+          "immediate": { "trust": 1 },
+          "delayed": {
+            "dueWeek": 3,
+            "effects": { "roleValue": 1 },
+            "echo": "The shared lunch became a small habit. Nobody on the team feels like an outsider to your old friendships."
+          },
+          "flag": "team"
+        },
+        {
+          "id": "D",
+          "label": "Avoid Marek and eat at your desk (end the friendship)",
+          "immediate": { "trust": -2 },
+          "delayed": {
+            "dueWeek": 3,
+            "effects": { "respect": -1 },
+            "echo": "Marek felt dropped without a word. The team concluded the promotion has changed you, and is holding back."
+          },
+          "flag": "withdraw"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "A missed deadline",
+      "text": "Marek misses a deadline for the second time; the customer escalates.",
+      "variants": [
+        {
+          "flag": "overlap",
+          "text": "Marek misses a deadline for the second time; the customer escalates. The team has already been commenting on Marek's lateness."
+        }
+      ],
+      "options": [
+        {
+          "id": "A",
+          "label": "\"Management is pushing, I'm just the messenger\" (hand off responsibility)",
+          "immediate": { "trust": 1 },
+          "delayed": {
+            "dueWeek": 6,
+            "effects": { "respect": -2, "result": -1 },
+            "echo": "The team heard the \"messenger\" line too. They now treat your requests as someone else's, and deadlines kept slipping."
+          }
+        },
+        {
+          "id": "B",
+          "label": "Formal one-to-one: a clear expectation and a written summary",
+          "immediate": { "trust": -1, "result": 1 },
+          "delayed": {
+            "dueWeek": 6,
+            "effects": { "respect": 2, "roleValue": 1 },
+            "echo": "Marek met the next deadline. The team saw that the same rules apply to your friend as to everyone else."
+          }
+        },
+        {
+          "id": "C",
+          "label": "Talk informally, over a beer after work",
+          "immediate": { "trust": 1 },
+          "delayed": {
+            "dueWeek": 6,
+            "effects": { "roleValue": -1 },
+            "echo": "Word got around that Marek's problem was settled over a beer. Others wonder whether they would get the same treatment."
+          }
+        },
+        {
+          "id": "D",
+          "label": "Finish it yourself overnight",
+          "immediate": { "result": 2 },
+          "delayed": {
+            "dueWeek": 6,
+            "effects": { "trust": -1, "respect": -1 },
+            "echo": "The team saw the work move from Marek's desk to yours overnight. Nobody learned what is expected now, and you are tired."
+          }
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "title": "One place in the development programme",
+      "text": "There is one place in the development programme: Marek or Jana?",
+      "options": [
+        { "id": "A", "label": "Marek", "immediate": { "trust": 1, "roleValue": -3, "respect": -1 } },
+        { "id": "B", "label": "Jana, with the criteria explained openly to the whole team", "immediate": { "roleValue": 2, "respect": 1, "trust": -1 } },
+        { "id": "C", "label": "Let your own boss decide", "immediate": { "respect": -2 } }
+      ]
+    }
+  ],
+  "debrief": {
+    "research": "People promoted from within experience a conflict between friendship and role; none of the five strategies comes without cost (Unsworth et al., 2018). Treating team members differently harms team harmony (Yu et al., 2018). Explained criteria strengthen perceived fairness (Colquitt et al., 2001).",
+    "sources": [
+      "Unsworth, K. L., Kragt, D., & Johnston-Billings, A. (2018). Am I a leader or a friend? The Leadership Quarterly, 29(6), 674–685. https://doi.org/10.1016/j.leaqua.2018.07.003",
+      "Yu, A., Matta, F. K., & Cornfield, B. (2018). Is LMX differentiation beneficial or detrimental for group effectiveness? Academy of Management Journal, 61(3), 1158–1188. https://doi.org/10.5465/amj.2016.1212",
+      "Colquitt, J. A., et al. (2001). Justice at the millennium. Journal of Applied Psychology, 86(3), 425–445. https://doi.org/10.1037/0021-9010.86.3.425"
+    ],
+    "counterPerspective": "Keeping the usual lunch with Marek can also be defended: dropping a long friendship overnight sends its own signal, and continuity can keep you approachable. It works best when the rest of the team sees the same openness and the same standards applied to everyone.",
+    "counterPerspectiveDraft": true,
+    "question": "Which relationship on your team do you need to renegotiate rather than end?",
+    "groupEssential": "We are honest and speak up"
+  }
+}
