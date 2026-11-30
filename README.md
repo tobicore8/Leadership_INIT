@@ -23,14 +23,18 @@ Open http://localhost:3000.
 
 ### Environment variables (optional)
 
-Copy `.env.example` to `.env.local`:
+Copy `.env.example` to `.env.local` and set **one** key:
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY` | – | Enables AI classification of the job description. Server-side only. |
-| `ANTHROPIC_MODEL` | `claude-haiku-5-5` | Model used for the intake. |
+| `GEMINI_API_KEY` | – | AI classification of the job description via Google Gemini. Server-side only. Used first if set. |
+| `GEMINI_MODEL` | `gemini-flash-latest` | Gemini model. Set an exact id (see the model list in Google AI Studio) if the alias does not work for your key. |
+| `ANTHROPIC_API_KEY` | – | AI classification via Claude instead. |
+| `ANTHROPIC_MODEL` | `claude-haiku-5-5` | Claude model. |
 
-Without a key, the app uses the offline keyword classifier. The role can always be chosen manually.
+Without a key, the app uses the offline keyword classifier. The role can always be chosen manually. After setting a key, restart the server and analyze a sample: the result should say "Classified by AI". If it says "keyword matching", the server log shows why (HTTP status only, never the job text).
+
+**Privacy:** on Google's free Gemini tier, inputs may be used by Google to improve its products. For the demo, use the sample job descriptions or a paid-tier key; do not paste real employees' job descriptions.
 
 ## Running offline (demo laptop)
 
@@ -62,7 +66,8 @@ lib/intake.ts              intake schema (zod) + keyword classifier
 lib/scenarios.ts           loads and validates scenario JSON
 lib/fill.ts                {domain} placeholder filling
 lib/strings.ts             all UI strings (add cs/de here later)
-app/api/intake/route.ts    Claude intake with zod validation and fallback
+app/api/intake/route.ts    AI intake (Gemini or Claude) with zod validation and fallback
+lib/intakeAi.ts            AI prompt, Gemini REST call, output normalisation
 components/                screens, boat visual, value panel
 ```
 
