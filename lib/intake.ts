@@ -70,6 +70,22 @@ const SIGNALS: Signal[] = [
   { role: "senior", pattern: /\blead(s|ing)? (\w+ )?(team leaders|managers|team leads|leaders)\b/i, weight: 4, reason: "leadsLeaders" },
   { role: "senior", pattern: /\bsuccession\b/i, weight: 2, reason: "succession" },
   { role: "senior", pattern: /\bdevelop(ing)? (your |the )?(managers|leaders|team leaders)\b/i, weight: 2, reason: "developsManagers" },
+  // German
+  { role: "project_lead", pattern: /projektleit(er|erin|ung)|projektmanager/i, weight: 3, reason: "projectTitle" },
+  { role: "project_lead", pattern: /ohne (disziplinarische|formale|fachliche) (verantwortung|weisungsbefugnis|autorität)/i, weight: 4, reason: "noAuthority" },
+  { role: "project_lead", pattern: /bereichsübergreifend|abteilungsübergreifend|crossfunktional/i, weight: 2, reason: "crossFunctional" },
+  { role: "project_lead", pattern: /lenkungskreis|steuerkreis|steuerungskreis/i, weight: 1, reason: "steering" },
+  { role: "project_lead", pattern: /meilenstein/i, weight: 1, reason: "milestones" },
+  { role: "first_line", pattern: /(^|\n)\s*teamleit(er|erin|ung)/i, weight: 3, reason: "teamLeadTitle" },
+  { role: "first_line", pattern: /(?<!ohne )disziplinarische (verantwortung|führung)/i, weight: 2, reason: "disciplinary" },
+  { role: "first_line", pattern: /direkt berichtend|direkten mitarbeit/i, weight: 2, reason: "directReports" },
+  { role: "first_line", pattern: /team von \d+/i, weight: 2, reason: "leadsTeamOf" },
+  { role: "first_line", pattern: /mitarbeitergespräch|jahresgespräch|beurteilungsgespräch/i, weight: 1, reason: "reviews" },
+  { role: "senior", pattern: /(^|\n)\s*(abteilungs|bereichs|hauptabteilungs)leit/i, weight: 3, reason: "headTitle" },
+  { role: "senior", pattern: /(teamleiter|führungskräfte)[^.]{0,30}berichten/i, weight: 3, reason: "managersReport" },
+  { role: "senior", pattern: /führ(st|t|en)? (drei |zwei |mehrere |\d+ )?(teamleiter|führungskräfte)|führungskraft von führungskräften/i, weight: 4, reason: "leadsLeaders" },
+  { role: "senior", pattern: /nachfolge/i, weight: 2, reason: "succession" },
+  { role: "senior", pattern: /(führungskräfte|teamleiter) (zu )?entwickeln|entwickl\w* (deine |der |die )?führungskräfte/i, weight: 2, reason: "developsManagers" },
 ];
 
 const STAKEHOLDER_TERMS = [
@@ -86,18 +102,44 @@ const STAKEHOLDER_TERMS = [
   "HR",
   "suppliers",
   "customers",
+  // German
+  "Modellbau",
+  "Einkauf",
+  "Produktion",
+  "Qualität",
+  "Vertrieb",
+  "Lieferanten",
+  "Kunden",
 ];
 
+// Tried in order; the first match wins.
+const DOMAIN_PATTERNS: RegExp[] = [
+  /\b(?:in|for) (?:the )?((?:[A-Z][\w-]+)(?: [A-Z][\w-]+){0,2})\b/,
+  /\b(?:im Bereich|im|in der) ([A-ZÄÖÜ][A-Za-zÄÖÜäöüß]+(?:-[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]+)?)/,
+];
+
+const TEAM_SIZE_PATTERNS: RegExp[] = [
+  /\bteam of (\d{1,4})\b/i,
+  /\b(\d{1,4}) (?:employees|engineers|people|designers|specialists|colleagues)\b/i,
+  /\bteam von (\d{1,4})\b/i,
+  /\b(\d{1,4}) (?:mitarbeit|ingenieur|designer|beschäftigt|personen|kolleg)/i,
+];
+
+function firstMatch(text: string, patterns: readonly RegExp[]): string | null {
+  for (const p of patterns) {
+    const m = text.match(p);
+    if (m?.[1]) return m[1].trim();
+  }
+  return null;
+}
+
 export function extractDomain(text: string): string | null {
-  const m = text.match(/\b(?:in|for) (?:the )?((?:[A-Z][\w-]+)(?: [A-Z][\w-]+){0,2})\b/);
-  return m?.[1] ?? null;
+  return firstMatch(text, DOMAIN_PATTERNS);
 }
 
 export function extractTeamSize(text: string): number | null {
-  const m =
-    text.match(/\bteam of (\d{1,4})\b/i) ??
-    text.match(/\b(\d{1,4}) (?:employees|engineers|people|designers|specialists|colleagues)\b/i);
-  return m?.[1] ? Number(m[1]) : null;
+  const n = firstMatch(text, TEAM_SIZE_PATTERNS);
+  return n === null ? null : Number(n);
 }
 
 export function extractStakeholders(text: string): string[] {

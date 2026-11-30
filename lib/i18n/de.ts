@@ -1,0 +1,116 @@
+// German UI strings (informal "du", as in KONZEPT.md).
+import type { Role, ValueKey } from "../types";
+import type { Strings } from "./en";
+
+export const de: Strings = {
+  languageNav: "Sprache",
+  appTitle: "Boot & Wasser",
+  proverbOriginal: "水能载舟，亦能覆舟",
+  proverb: "Wasser kann das Boot tragen, aber es auch zum Kentern bringen.",
+  proverbGloss: "Das Team ist das Wasser, die Führungskraft das Boot.",
+  intro:
+    "Ein Dilemma-Simulator für deine ersten Wochen in einer neuen Führungsrolle: Du entscheidest, dein Team antwortet – manches erst später.",
+  start: "Start",
+
+  intakeTitle: "Was ist deine neue Rolle?",
+  intakeHelp: "Füge eine Stellenbeschreibung ein. Sie wird nur zur Wahl des Szenarios genutzt und nicht gespeichert.",
+  intakeLabel: "Stellenbeschreibung",
+  intakePlaceholder: "Stellenbeschreibung hier einfügen …",
+  tryExample: "Beispiel ausprobieren:",
+  analyze: "Analysieren",
+  analyzing: "Analysiere …",
+  detectedRole: "Erkannte Rolle",
+  confidence: "Konfidenz",
+  reasons: "Warum",
+  domain: "Fachgebiet",
+  source: { ai: "Von der KI eingeordnet", keywords: "Per Schlüsselwörtern eingeordnet (offline)" },
+  overrideRole: "Passt nicht? Wähle die Rolle selbst:",
+  chooseRole: "Oder wähle die Rolle selbst:",
+  play: "Szenario spielen",
+  keywordReasons: {
+    projectTitle: "Titel ist eine Projektrolle",
+    noAuthority: "Keine disziplinarische Weisungsbefugnis",
+    crossFunctional: "Bereichsübergreifende Koordination",
+    stakeholders: "Arbeitet über Stakeholder",
+    steering: "Berichtet an einen Lenkungskreis",
+    milestones: "Arbeit entlang von Meilensteinen",
+    lateral: "Laterale Führung",
+    teamLeadTitle: "Titel ist Teamleitung",
+    disciplinary: "Hat disziplinarische Verantwortung",
+    directReports: "Hat direkt Berichtende",
+    leadsTeamOf: "Führt ein Team von Fachkräften",
+    reviews: "Führt Mitarbeitergespräche",
+    supervisor: "Führung auf der ersten Ebene",
+    headTitle: "Titel ist Abteilungsleitung",
+    managersReport: "Führungskräfte berichten an diese Rolle",
+    leadsLeaders: "Führt andere Führungskräfte",
+    succession: "Nachfolgeplanung",
+    developsManagers: "Entwickelt Führungskräfte",
+  },
+  noSignals: "Keine eindeutigen Hinweise gefunden; bitte wähle die Rolle selbst.",
+  defaultDomain: {
+    project_lead: "Exterieur-Design",
+    first_line: "Interieur-Design",
+    senior: "Design",
+  } satisfies Record<Role, string>,
+  back: "Zurück",
+
+  roleNames: {
+    project_lead: "Projektleitung (ohne Weisungsbefugnis)",
+    first_line: "Teamleitung (erste Führungsebene)",
+    senior: "Senior Manager (führt Führungskräfte)",
+  },
+  sampleLabels: {
+    project_lead: "Projektleitung",
+    first_line: "Teamleitung",
+    senior: "Senior Manager",
+  },
+
+  week: (n: number) => `Woche ${n}`,
+  whatWouldYouDo: "Was würdest du tun?",
+  yourChoice: "Deine Entscheidung",
+  immediateEffects: "Sofort",
+  noImmediate: "Noch keine sichtbare Veränderung.",
+  continue: "Weiter",
+  toDebrief: "Zum Debriefing",
+  echoTitle: (week: number) => `Woche ${week} – Was du nicht gesehen hast:`,
+  noEcho: "Aus früheren Entscheidungen ist nichts aufgetaucht.",
+  capsizedTitle: "Das Boot ist gekentert.",
+  capsizedText: "Vertrauen oder Respekt ist auf 2 oder darunter gefallen. Ein gutes Ergebnis hält das Boot nicht über Wasser.",
+
+  valueNames: (roleValueLabel: string): Record<ValueKey, string> => ({
+    trust: "Vertrauen",
+    respect: "Respekt",
+    result: "Ergebnis",
+    roleValue: roleValueLabel,
+  }),
+  valueHints: (roleValueLabel: string): Record<ValueKey, string> => ({
+    trust: "Trägt das Wasser das Boot?",
+    respect: "Wird dir die Rolle zugestanden?",
+    result: "Liefert das Team?",
+    roleValue: roleValueLabel,
+  }),
+
+  castTitle: "Wer ist wer",
+  youAre: (roleName: string, domain: string) => `Du: ${roleName}, ${domain}`,
+  involvedNow: "In dieser Entscheidung",
+  moreInfo: "Mehr Infos",
+  lessInfo: "Weniger Infos",
+
+  debriefTitle: "Debriefing",
+  debriefNoGrade: "Es gibt keine Note und keinen einzig richtigen Weg.",
+  yourPath: "Dein Weg",
+  hiddenArrivedIn: (w: number) => `Verdeckte Folge, aufgetaucht in Woche ${w}`,
+  hiddenNeverArrived: (w: number) => `Verdeckte Folge, wäre in Woche ${w} aufgetaucht`,
+  research: "Was die Forschung sagt",
+  counterPerspective: "Gegenperspektive",
+  draftNote: "Entwurf – wird noch geprüft",
+  questionForYou: "Frage an dich",
+  groupEssential: "Group Essential",
+  replay: "Nochmal spielen",
+  tryAnotherRole: "Andere Rolle ausprobieren",
+  boatLabel: (trust: number, respect: number, result: number, capsized: boolean) =>
+    capsized
+      ? "Das Boot ist gekentert."
+      : `Boot auf dem Wasser. Der Wasserstand zeigt Vertrauen ${trust} von 10, die Wellen zeigen Respekt ${respect} von 10, die Neigung zeigt Ergebnis ${result} im Verhältnis zum Vertrauen.`,
+};

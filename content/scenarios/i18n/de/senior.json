@@ -1,0 +1,50 @@
+{
+  "title": "Der Schattenentwurf",
+  "setup": "Du leitest drei Teamleiter in {domain}. Petra präsentiert in zwei Wochen das Konzept ihres Teams beim Designchef. Du hältst deine eigene Skizze für besser. Ondřej leitet ein Nachbarteam.",
+  "roleValueLabel": "Pipeline",
+  "cast": {
+    "petra": { "name": "Petra", "position": "Teamleiterin (berichtet an dich)", "details": "Präsentiert in zwei Wochen das Konzept ihres Teams beim Designchef." },
+    "ondrej": { "name": "Ondřej", "position": "Teamleiter, Nachbarteam" },
+    "head-of-design": { "name": "Designchef", "position": "Bewertet Petras Konzept", "aliases": ["Designchef"] },
+    "boss": { "name": "Dein Chef", "position": "Deine Führungskraft", "aliases": ["Chef"] }
+  },
+  "steps": {
+    "1": {
+      "title": "Deine Skizze oder Petras Konzept",
+      "text": "Petra präsentiert in zwei Wochen. Du hältst deine eigene Skizze immer noch für besser.",
+      "options": {
+        "A": { "label": "Parallel einen eigenen Entwurf bauen und selbst präsentieren", "echo": "Petras Team hat erfahren, dass es einen zweiten Entwurf gab. Deine Teamleiter schließen daraus, dass ihre Ideen nur zählen, bis deine kommen." },
+        "B": { "label": "Petra die Idee als einen Input geben; sie entscheidet", "echo": "Petra hat einen Teil deiner Idee übernommen und ihrem Team das Verdienst gegeben. Seitdem fragt sie früher nach deinem Input." },
+        "C": { "label": "Die Präsentation übernehmen, „weil es wichtig ist“", "echo": "Petra bereitet die nächste Präsentation nicht mehr gründlich vor. Wozu, wenn du sie ohnehin übernimmst?" },
+        "D": { "label": "Petra mit Fragen coachen, keine eigene Skizze", "echo": "Petra hat Ondřej von deinen Fragen erzählt. Beide bringen dir unfertige Ideen jetzt früher." }
+      }
+    },
+    "3": {
+      "title": "Zwei Teams, zwei Visualisierer",
+      "text": "Petra und Ondřej streiten um dieselben zwei Visualisierer. Beide kommen zu dir.",
+      "variants": {
+        "shadow": "Der Designchef sagt Petra: „Dein Chef hatte da ja noch was Besseres.“ Ondřej bringt seitdem keine eigenen Ideen mehr ein. Jetzt streiten Petra und Ondřej auch noch um dieselben zwei Visualisierer, und beide kommen zu dir."
+      },
+      "options": {
+        "A": { "label": "Selbst schnell entscheiden", "echo": "Deine schnelle Entscheidung hat den Streit beendet, und der nächste landete auch auf deinem Tisch. Petra und Ondřej warten jetzt darauf, dass du entscheidest." },
+        "B": { "label": "Petra und Ondřej lösen lassen, mit Kriterien und Frist", "echo": "Petra und Ondřej haben selbst einen Einsatzplan für die Visualisierer vereinbart. Beide Teams liefern jetzt nach einem gemeinsamen Zeitplan." },
+        "C": { "label": "An den eigenen Director eskalieren" }
+      }
+    },
+    "6": {
+      "title": "Wer könnte dich vertreten?",
+      "text": "Dein Chef fragt: Wer könnte dich vertreten?",
+      "options": {
+        "A": { "label": "„Im Moment niemand“" },
+        "B": { "label": "Petra nennen, mit Entwicklungsplan" },
+        "C": { "label": "Petra und Ondřej als Tandem vorschlagen" }
+      }
+    }
+  },
+  "debrief": {
+    "research": "Unter unsicherer Hierarchie neigen Führende mit hohem Dominanzmotiv dazu, die eigene Macht über das Gruppenziel zu stellen (Maner & Mead, 2010). Wer Führungskräfte führt, muss eigene Facharbeit loslassen und andere befähigen (Charan et al., 2011).",
+    "counterPerspective": "Mit einem eigenen Entwurf einzusteigen, kann gerechtfertigt sein, wenn viel auf dem Spiel steht und das Konzept des Teams eine echte Lücke hat. Wenn du das offen machst und Petra entscheiden lässt, was sie übernimmt, bleibt deine Expertise im Spiel, ohne dass du ihr die Bühne nimmst.",
+    "question": "Woran würde dein Team merken, dass du mit ihm konkurrierst?",
+    "groupEssential": "We not me"
+  }
+}

@@ -4,6 +4,9 @@ import type { Role, Scenario } from "./types";
 import projectLead from "@/content/scenarios/project_lead.json";
 import firstLine from "@/content/scenarios/first_line.json";
 import senior from "@/content/scenarios/senior.json";
+import deProjectLead from "@/content/scenarios/i18n/de/project_lead.json";
+import deFirstLine from "@/content/scenarios/i18n/de/first_line.json";
+import deSenior from "@/content/scenarios/i18n/de/senior.json";
 
 const effects = z
   .object({
@@ -180,7 +183,9 @@ export function localizeScenario(base: Scenario, texts: ScenarioTexts, label = b
   };
 }
 
-const OVERLAYS: Partial<Record<Locale, Record<Role, unknown>>> = {};
+const OVERLAYS: Partial<Record<Locale, Record<Role, unknown>>> = {
+  de: { project_lead: deProjectLead, first_line: deFirstLine, senior: deSenior },
+};
 
 const cache = new Map<string, Scenario>();
 

@@ -1,0 +1,51 @@
+{
+  "title": "Mittagessen mit Marek",
+  "setup": "Du bist seit heute Teamleiterin bzw. Teamleiter in {domain}. Gestern warst du noch Kollegin bzw. Kollege. Marek ist seit Jahren dein Freund im Team. Jana ist still, liefert aber die besten Ergebnisse.",
+  "roleValueLabel": "Fairness",
+  "cast": {
+    "marek": { "name": "Marek", "position": "Teammitglied", "details": "Seit Jahren dein Freund im Team." },
+    "jana": { "name": "Jana", "position": "Teammitglied", "details": "Still, liefert aber die besten Ergebnisse." },
+    "team-leads": { "name": "Andere Teamleiter", "position": "Deine neuen Peers", "aliases": ["Teamleiter", "Teamleitern"] },
+    "boss": { "name": "Dein Chef", "position": "Deine Führungskraft", "aliases": ["Chef"] }
+  },
+  "steps": {
+    "1": {
+      "title": "Mittagessen um zwölf",
+      "text": "Marek steht um 12 Uhr an deinem Tisch: „Wie immer?“ Gleichzeitig laden dich die anderen Teamleiter ein.",
+      "options": {
+        "A": { "label": "Mit Marek wie immer (Rollen überlappen lassen)", "echo": "Dem Team ist aufgefallen, dass du jeden Tag mit Marek isst. Manche fragen sich, ob er einen direkten Draht zu dir hat." },
+        "B": { "label": "Mit den Teamleitern; Marek offen erklären, warum, und mit ihm für Freitag verabreden (Sphären trennen)", "echo": "Marek hat einem Kollegen erzählt, dass du ehrlich zu ihm warst. Das Team hat es als Zeichen gelesen, dass du alle gleich behandelst." },
+        "C": { "label": "Das ganze Team zum Mittagessen einladen", "echo": "Das gemeinsame Mittagessen ist zur kleinen Gewohnheit geworden. Niemand im Team fühlt sich bei deinen alten Freundschaften außen vor." },
+        "D": { "label": "Marek ausweichen und am Schreibtisch essen (Freundschaft beenden)", "echo": "Marek fühlt sich wortlos fallen gelassen. Das Team schließt daraus, dass dich die Beförderung verändert hat, und hält sich zurück." }
+      }
+    },
+    "3": {
+      "title": "Eine verpasste Frist",
+      "text": "Marek verpasst zum zweiten Mal eine Frist; der Kunde eskaliert.",
+      "variants": {
+        "overlap": "Marek verpasst zum zweiten Mal eine Frist; der Kunde eskaliert. Das Team hat Mareks Verspätung schon kommentiert."
+      },
+      "options": {
+        "A": { "label": "„Das Management macht Druck, ich bin nur der Bote“ (Verantwortung abgeben)", "echo": "Auch das Team hat den Satz vom „Boten“ gehört. Deine Bitten gelten jetzt als die von jemand anderem, und Fristen rutschen weiter." },
+        "B": { "label": "Formelles Einzelgespräch: klare Erwartung und schriftliche Zusammenfassung", "echo": "Marek hat die nächste Frist gehalten. Das Team hat gesehen, dass für deinen Freund dieselben Regeln gelten wie für alle." },
+        "C": { "label": "Informell nach Feierabend beim Bier", "echo": "Es hat sich herumgesprochen, dass Mareks Problem beim Bier geklärt wurde. Andere fragen sich, ob sie genauso behandelt würden." },
+        "D": { "label": "Nachts selbst fertig machen", "echo": "Das Team hat gesehen, wie die Arbeit über Nacht von Mareks Tisch auf deinen gewandert ist. Niemand weiß jetzt, was erwartet wird, und du bist müde." }
+      }
+    },
+    "6": {
+      "title": "Ein Platz im Entwicklungsprogramm",
+      "text": "Es gibt einen Platz im Entwicklungsprogramm: Marek oder Jana?",
+      "options": {
+        "A": { "label": "Marek" },
+        "B": { "label": "Jana, mit offen erklärten Kriterien fürs ganze Team" },
+        "C": { "label": "Den eigenen Chef entscheiden lassen" }
+      }
+    }
+  },
+  "debrief": {
+    "research": "Intern Beförderte erleben einen Konflikt zwischen Freundschaft und Rolle; keine der fünf Strategien ist kostenlos (Unsworth et al., 2018). Unterschiedliche Behandlung im Team schadet der Harmonie (Yu et al., 2018). Erklärte Kriterien stärken die wahrgenommene Gerechtigkeit (Colquitt et al., 2001).",
+    "counterPerspective": "Auch das gewohnte Mittagessen mit Marek lässt sich vertreten: Eine lange Freundschaft über Nacht fallen zu lassen, sendet ein eigenes Signal, und Kontinuität kann dich ansprechbar halten. Es funktioniert am besten, wenn der Rest des Teams dieselbe Offenheit und dieselben Maßstäbe für alle sieht.",
+    "question": "Welche Beziehung in deinem Team musst du neu verhandeln, statt sie zu beenden?",
+    "groupEssential": "We are honest and speak up"
+  }
+}

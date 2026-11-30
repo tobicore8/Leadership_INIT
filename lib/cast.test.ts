@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { involvedCast, stepTexts, castTerms } from "./cast";
 import { stepForWeek, stepText } from "./engine";
-import { SCENARIOS } from "./scenarios";
+import { LOCALES } from "./i18n";
+import { getScenario, SCENARIOS } from "./scenarios";
+import { ROLES } from "./types";
 
 const pl = SCENARIOS.project_lead;
 
@@ -31,7 +33,8 @@ describe("involvedCast", () => {
 });
 
 describe("cast content", () => {
-  it.each(Object.values(SCENARIOS))("every cast member of $id is mentioned in the scenario", (sc) => {
+  const all_ = LOCALES.flatMap((loc) => ROLES.map((r) => ({ id: `${loc}/${r}`, sc: getScenario(r, loc) })));
+  it.each(all_)("every cast member of $id is mentioned in the scenario", ({ sc }) => {
     const all = [sc.setup, ...sc.steps.flatMap((s) => [s.text, ...(s.variants ?? []).map((v) => v.text), ...s.options.map((o) => o.label)])];
     for (const m of sc.cast) {
       expect(involvedCast([m], all).has(m.id), `${sc.id}: ${castTerms(m).join("/")}`).toBe(true);
