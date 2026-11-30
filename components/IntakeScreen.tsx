@@ -1,14 +1,31 @@
 "use client";
 
 import { useState } from "react";
-import { classifyByKeywords, MAX_JOB_TEXT, type IntakeResponse } from "@/lib/intake";
+import { z } from "zod";
+import { classifyByKeywords, intakeSchema, MAX_JOB_TEXT, type IntakeResponse } from "@/lib/intake";
 import { t } from "@/lib/strings";
 import type { Role } from "@/lib/types";
 import { ROLES } from "@/lib/types";
 import { Button, Card } from "./ui";
 
+/** Calls the intake API; falls back to the local keyword classifier if offline or on any error. */
 export async function analyzeJobText(text: string): Promise<IntakeResponse> {
-  return { ...classifyByKeywords(text), source: "keywords" };
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    const res = await fetch("/api/intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = intakeSchema.extend({ source: z.enum(["ai", "keywords"]) }).parse(await res.json());
+    return data;
+  } catch {
+    return { ...classifyByKeywords(text), source: "keywords" };
+  }
 }
 
 export function IntakeScreen({
