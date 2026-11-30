@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { advanceTo, applyChoice, initialState } from "./engine";
-import { EMPTY_PROFILE, hasData, MAX_RUNS, parseProfile, withCurrent, withFinishedRun, withName } from "./profile";
+import { EMPTY_PROFILE, hasData, hasProgress, MAX_RUNS, parseProfile, withCurrent, withFinishedRun, withIntroSeen, withName } from "./profile";
 import { SCENARIOS } from "./scenarios";
 
 const pl = SCENARIOS.project_lead;
@@ -37,5 +37,13 @@ describe("profile storage format", () => {
   it("an empty name means no name", () => {
     expect(withName(EMPTY_PROFILE, "   ").name).toBeUndefined();
     expect(hasData(withName(EMPTY_PROFILE, ""))).toBe(false);
+  });
+
+  it("counts a watched intro or any game as progress, a name alone not", () => {
+    expect(hasProgress(withName(EMPTY_PROFILE, "Jana"))).toBe(false);
+    const seen = withIntroSeen(EMPTY_PROFILE);
+    expect(hasProgress(seen)).toBe(true);
+    expect(parseProfile(JSON.stringify(seen)).introSeen).toBe(true);
+    expect(hasProgress(withCurrent(EMPTY_PROFILE, { role: "senior", startedAt: "x", state: midGame }))).toBe(true);
   });
 });

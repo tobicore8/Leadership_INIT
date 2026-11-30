@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classifyByKeywords } from "./intake";
-import { getStrings, LOCALES } from "./i18n";
-import { loadSamples } from "./samples";
+import { LOCALES } from "./i18n";
 import { extractTexts, getScenario, localizeScenario, SCENARIOS } from "./scenarios";
 import { ROLES } from "./types";
 
@@ -26,19 +24,6 @@ describe("scenario localisation", () => {
       const numbers = (s: typeof sc) =>
         s.steps.map((st) => st.options.map((o) => [o.id, o.immediate, o.delayed?.dueWeek, o.delayed?.effects, o.flag]));
       expect(numbers(sc)).toEqual(numbers(SCENARIOS[r]));
-    }
-  });
-});
-
-describe("keyword classifier in every language", () => {
-  const samples = loadSamples();
-  it.each(LOCALES)("%s: classifies all three samples and localises reasons", (loc) => {
-    for (const r of ROLES) {
-      const res = classifyByKeywords(samples[loc][r], loc);
-      expect(res.role, `${loc}/${r}`).toBe(r);
-      expect(res.confidence).toBeGreaterThan(0.5);
-      const known = Object.values(getStrings(loc).keywordReasons);
-      for (const reason of res.reasons) expect(known).toContain(reason);
     }
   });
 });

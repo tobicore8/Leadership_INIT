@@ -5,7 +5,7 @@
 
 A role-adaptive dilemma simulator for people moving into a leadership role: project leads without formal authority, new first-line team leads, and senior managers who lead leaders. Built for the Škoda Auto × 42 Prague Hackathon (3–4 Dec 2026). The game design, scenarios and numbers come from [`docs/KONZEPT.md`](docs/KONZEPT.md) (German).
 
-No database, no accounts, no tracking. There is no score or grade. Job descriptions are not stored.
+No database, no accounts, no tracking, no AI calls. The app makes no requests to external services. There is no score or grade.
 
 ## Setup
 
@@ -21,20 +21,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-### Environment variables (optional)
-
-Copy `.env.example` to `.env.local` and set **one** key:
-
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `GEMINI_API_KEY` | – | AI classification of the job description via Google Gemini. Server-side only. Used first if set. |
-| `GEMINI_MODEL` | `gemini-flash-latest` | Gemini model. Set an exact id (see the model list in Google AI Studio) if the alias does not work for your key. |
-| `ANTHROPIC_API_KEY` | – | AI classification via Claude instead. |
-| `ANTHROPIC_MODEL` | `claude-haiku-5-5` | Claude model. |
-
-Without a key, the app uses the offline keyword classifier. The role can always be chosen manually. After setting a key, restart the server and analyze a sample: the result should say "Classified by AI". If it says "keyword matching", the server log shows why (HTTP status only, never the job text).
-
-**Privacy:** on Google's free Gemini tier, inputs may be used by Google to improve its products. For the demo, use the sample job descriptions or a paid-tier key; do not paste real employees' job descriptions.
+No environment variables or API keys are needed.
 
 ## Languages
 
@@ -42,19 +29,19 @@ The UI and all scenario texts are available in English, Czech and German (switch
 
 ## Saved progress (this device only)
 
-There are no accounts. An optional first name, the game in progress and the last 20 finished runs are saved in the browser's `localStorage` on this device only — never sent anywhere, and the job description is never saved. Returning players see "Welcome back", can continue where they left off and reopen past debriefs. "Delete my data" on the start page removes everything. For a shared demo laptop, delete the data before handing it over.
+There are no accounts. The game in progress, the last 20 finished runs and whether the intro video was watched to the end are saved in the browser's `localStorage` on this device only — never sent anywhere. Returning players see "Continue where you left off" instead of the video (the video stays available via "Watch the intro again"), can start a new round via the role cards and reopen past debriefs. "Delete my data" in the start page footer removes everything. **For a shared demo laptop, delete the data before the demo** so the start page shows the video again.
 
-## Intro video (optional)
+## Intro video
 
-Put the video at `public/video/intro.mp4` and, if you have subtitles, `public/video/intro.en.vtt`, `intro.cs.vtt`, `intro.de.vtt`. Then run `npm run build` again. The start page shows the video (no autoplay; subtitles in the current language). Without the file, it shows an "Intro video coming soon" placeholder. Keep the file small (≤ 60 s, a few MB); it is served from the laptop, so it works offline.
+`public/video/intro.mp4` with subtitles `intro.en.vtt`, `intro.cs.vtt`, `intro.de.vtt` and the still image `intro-poster.jpg`. The start page shows the still image with a play button (no autoplay); subtitles follow the selected language. To replace the video, swap the files and run `npm run build` again. Without `intro.mp4` the video section is left out.
 
 ## Running offline (demo laptop)
 
-Everything except the AI intake works without network: scenarios, samples and fonts are bundled.
+Everything runs without network: scenarios, video and fonts are bundled.
 
 1. While online: `npm install` and `npm run build`.
 2. Offline: `npm start` (production server on port 3000).
-3. The intake shows "Classified by keyword matching (offline)" — that is expected. If an API key is set but the network is down, the server falls back to keywords after at most ~8 s; the browser also falls back if the API cannot be reached.
+3. Optional: `npx next telemetry disable` once, so the Next.js build tool does not try to send its anonymous build statistics (this is tooling, not the app).
 
 ## Tests
 
@@ -66,36 +53,34 @@ npm test
 npm run typecheck
 ```
 
-Engine tests cover immediate effects, delayed effects arriving in the right week, flag variants, the capsize rule and clamping. Intake tests check the keyword classifier against the three samples.
+Engine tests cover immediate effects, delayed effects arriving in the right week, flag variants, the capsize rule and clamping. Further tests check translation completeness, the cast highlighting and the on-device storage format.
 
 ## Project layout
 
 ```
 content/scenarios/*.json   three scenarios (KONZEPT.md §5), numbers unchanged
-content/samples/<locale>/  sample job descriptions, one per role and language
 content/scenarios/i18n/    Czech and German scenario texts (texts only)
 lib/engine.ts              pure, deterministic game engine
-lib/intake.ts              intake schema (zod) + keyword classifier
+lib/profile.ts             on-device progress (localStorage, validated with zod)
 lib/scenarios.ts           loads and validates scenario JSON
 lib/fill.ts                {domain} placeholder filling
 lib/i18n/                  UI strings per language (en, de, cs)
-app/api/intake/route.ts    AI intake (Gemini or Claude) with zod validation and fallback
-lib/intakeAi.ts            AI prompt, Gemini REST call, output normalisation
-components/                screens, boat visual, value panel
+public/video/              intro video, subtitles, still image
+components/                start page, play and debrief screens, boat visual, panels
 ```
 
 ## 90-second demo script (project lead path)
 
 | Time | Do | Say |
 | --- | --- | --- |
-| 0:00 | Start page: congratulations, why the first weeks are hard, what the simulator does. Click **Start**. | "Every new leader sits in this boat. The team is the water." |
-| 0:10 | Click **Try an example: Project lead**, then **Analyze**. | "Paste a job description. The role is detected — project lead, no formal authority — with reasons. You can override it." |
-| 0:25 | **Play this scenario.** Week 1: *Hana blocks the first VR review.* Choose **A — Escalate to the sponsor**. | "The obvious move. Result +2, respect +1. Looks great." |
+| 0:00 | Start page: the proverb. (Play the intro video before the demo, or skip it.) | "Every new leader sits in this boat. The team is the water." |
+| 0:15 | Under "Where are you right now?" click **Project lead without formal authority**. | "Three roles, three core conflicts. Here: get things done without being able to tell anyone what to do." |
+| 0:25 | Week 1: *Hana blocks the first VR review.* Choose **A — Escalate to the sponsor**. | "The obvious move. Result +2, respect +1. Looks great." |
 | 0:40 | **Continue** → week 3 echo appears. | "Two weeks later: what you didn't see. Influence −3, trust −1. Hana's team now has 'headset problems'." |
 | 0:55 | Week 3: choose **C — Ask the sponsor to mandate VR for all reviews**. | "Double down. Result goes to 9 out of 10." |
 | 1:05 | **Continue** → week 6 echo: trust falls to 2, the boat capsizes. | "A high result does not save the boat. That is the core message." |
 | 1:15 | **See debrief.** Scroll the causal path, research, counter-perspective, question. | "No grade. Your path, including the hidden effects, what research says, and one question for your own job." |
-| 1:30 | **Replay** or **Try another role**. | "Try it again — practice with permitted mistakes." |
+| 1:30 | **Replay** or **Try another role** (back to the role cards). | "Try it again — practice with permitted mistakes." |
 
 A non-capsizing path for comparison: week 1 **B** (ask Hana what she loses), week 3 **A** (budget question to Lukas together), week 6 **B** (present together).
 

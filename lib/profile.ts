@@ -53,6 +53,8 @@ const runSchema = z.object({
 
 const profileSchema = z.object({
   name: z.string().max(40).optional(),
+  /** Set once the intro video played to the end; the start page then hides it. */
+  introSeen: z.boolean().optional(),
   current: savedGameSchema.optional(),
   runs: z.array(runSchema).default([]),
 });
@@ -75,7 +77,16 @@ export function parseProfile(raw: string | null): Profile {
 }
 
 export function hasData(p: Profile): boolean {
-  return Boolean(p.name || p.current || p.runs.length);
+  return Boolean(p.name || p.introSeen || p.current || p.runs.length);
+}
+
+/** A returning player: has played or finished the intro. The start page then shows "continue" instead of the video. */
+export function hasProgress(p: Profile): boolean {
+  return Boolean(p.introSeen || p.current || p.runs.length);
+}
+
+export function withIntroSeen(p: Profile): Profile {
+  return { ...p, introSeen: true };
 }
 
 export function withName(p: Profile, name: string): Profile {

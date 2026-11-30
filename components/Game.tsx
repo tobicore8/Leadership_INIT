@@ -2,38 +2,36 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { DebriefCard } from "./DebriefCard";
-import { IntakeScreen } from "./IntakeScreen";
 import { PlayScreen } from "./PlayScreen";
-import { WelcomeScreen, type VideoInfo } from "./WelcomeScreen";
+import { StartPage, type VideoInfo } from "./StartPage";
 import { isFinished, stepForWeek } from "@/lib/engine";
 import type { FillContext } from "@/lib/fill";
 import {
   deleteAllData,
   EMPTY_PROFILE,
+  hasProgress,
   loadProfile,
   saveProfile,
   withCurrent,
   withFinishedRun,
-  withName,
+  withIntroSeen,
   type Profile,
   type Run,
 } from "@/lib/profile";
 import { getScenario, SCENARIOS } from "@/lib/scenarios";
-import type { Samples } from "@/lib/samples";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { LocaleProvider, useLocale } from "./LocaleProvider";
 import type { GameState, Role } from "@/lib/types";
 
 type Screen =
   | { kind: "start" }
-  | { kind: "intake" }
   | { kind: "play"; role: Role; run: number; initial?: GameState }
   | { kind: "debrief"; role: Role; state: GameState };
 
-export function Game({ samples, video }: { samples: Samples; video: VideoInfo }) {
+export function Game({ video }: { video: VideoInfo }) {
   return (
     <LocaleProvider>
-      <GameScreens samples={samples} video={video} />
+      <GameScreens video={video} />
     </LocaleProvider>
   );
 }
@@ -47,12 +45,13 @@ function resumable(p: Profile): Profile["current"] {
   return c;
 }
 
-function GameScreens({ samples, video }: { samples: Samples; video: VideoInfo }) {
+function GameScreens({ video }: { video: VideoInfo }) {
   const { locale } = useLocale();
   const [screen, setScreen] = useState<Screen>({ kind: "start" });
   const [context, setContext] = useState<FillContext>({});
-  const [lastRole, setLastRole] = useState<Role | undefined>();
   const [profile, setProfile] = useState<Profile>(EMPTY_PROFILE);
+  // The intro is open for first-time visitors; returning players open it via a link.
+  const [introOpen, setIntroOpen] = useState(true);
 
   // Load the on-device profile after hydration.
   useEffect(() => {
@@ -63,6 +62,7 @@ function GameScreens({ samples, video }: { samples: Samples; video: VideoInfo })
     p = { ...p, current: resumable(p) };
     saveProfile(p);
     setProfile(p);
+    setIntroOpen(!hasProgress(p));
   }, []);
 
   const update = useCallback((change: (p: Profile) => Profile) => {
@@ -73,18 +73,18 @@ function GameScreens({ samples, video }: { samples: Samples; video: VideoInfo })
     });
   }, []);
 
-  function startPlay(role: Role, domain: string | undefined, initial?: GameState) {
-    setContext({ domain });
-    setLastRole(role);
-    setScreen({ kind: "play", role, run: Date.now(), initial });
-  }
-
-  const current = profile.current;
-
   // Each new screen starts at the top of the page.
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [screen]);
+
+  function startPlay(role: Role, domain: string | undefined, initial?: GameState) {
+    setContext({ domain });
+    setIntroOpen(false);
+    setScreen({ kind: "play", role, run: Date.now(), initial });
+  }
+
+  const current = profile.current;
 
   return (
     <main className="px-4 sm:px-6">
@@ -92,13 +92,14 @@ function GameScreens({ samples, video }: { samples: Samples; video: VideoInfo })
         <LanguageSwitch />
       </div>
       {screen.kind === "start" && (
-        <WelcomeScreen
+        <StartPage
           profile={profile}
           video={video}
-          onStart={(name) => {
-            update((p) => withName(p, name));
-            setScreen({ kind: "intake" });
-          }}
+          returning={hasProgress(profile)}
+          showIntro={introOpen}
+          onToggleIntro={() => setIntroOpen((o) => !o)}
+          onIntroEnded={() => update(withIntroSeen)}
+          onChooseRole={(role) => startPlay(role, undefined)}
           onContinue={() => current && startPlay(current.role, current.domain, current.state)}
           onOpenRun={(run: Run) => {
             setContext({ domain: run.domain });
@@ -107,15 +108,8 @@ function GameScreens({ samples, video }: { samples: Samples; video: VideoInfo })
           onDeleteData={() => {
             deleteAllData();
             setProfile(EMPTY_PROFILE);
+            setIntroOpen(true);
           }}
-        />
-      )}
-      {screen.kind === "intake" && (
-        <IntakeScreen
-          samples={samples}
-          initialRole={lastRole}
-          onBack={() => setScreen({ kind: "start" })}
-          onPlay={(role, domain) => startPlay(role, domain ?? undefined)}
         />
       )}
       {screen.kind === "play" && (
@@ -146,8 +140,7 @@ function GameScreens({ samples, video }: { samples: Samples; video: VideoInfo })
           state={screen.state}
           context={context}
           onReplay={() => startPlay(screen.role, context.domain)}
-          onAnotherRole={() => setScreen({ kind: "intake" })}
-          onHome={() => setScreen({ kind: "start" })}
+          onAnotherRole={() => setScreen({ kind: "start" })}
         />
       )}
     </main>
