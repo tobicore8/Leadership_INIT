@@ -28,6 +28,17 @@ export const scenarioSchema = z.object({
   title: z.string(),
   setup: z.string(),
   roleValueLabel: z.string(),
+  cast: z
+    .array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        initials: z.string().min(1).max(3),
+        role: z.string(),
+        aliases: z.array(z.string()).optional(),
+      }),
+    )
+    .min(1),
   echoesDraft: z.boolean(),
   steps: z.array(
     z.object({

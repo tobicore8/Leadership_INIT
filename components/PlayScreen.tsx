@@ -5,7 +5,9 @@ import { advanceTo, applyChoice, initialState, nextWeek, stepForWeek, stepText }
 import { fillText, type FillContext } from "@/lib/fill";
 import { t } from "@/lib/strings";
 import type { Choice, Echo, GameState, Scenario } from "@/lib/types";
+import { involvedCast, stepTexts } from "@/lib/cast";
 import { Boat } from "./Boat";
+import { CastPanel } from "./CastPanel";
 import { EffectChips } from "./EffectChips";
 import { ValuePanel } from "./ValuePanel";
 import { Button, Card } from "./ui";
@@ -26,13 +28,26 @@ export function PlayScreen({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const fill = (s: string) => fillText(s, scenario.role, context);
 
-  // Move keyboard/screen-reader focus to the new content on every phase change.
+  // Move keyboard/screen-reader focus to the new content on every phase change,
+  // but keep the page at the top so the who's-who panel stays in view.
   useEffect(() => {
-    headingRef.current?.focus();
+    headingRef.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
   }, [phase]);
 
   const step = stepForWeek(scenario, state.week);
   const weeks = scenario.steps.map((s) => s.week);
+
+  // Who is mentioned in what the player currently sees.
+  const visibleTexts =
+    phase.kind === "decide" && step
+      ? stepTexts(step, stepText(step, state.flags))
+      : phase.kind === "result"
+        ? [phase.choice.label]
+        : phase.kind === "echo"
+          ? phase.echoes.map((e) => e.echo)
+          : [];
+  const involved = involvedCast(scenario.cast, visibleTexts.map(fill));
 
   function choose(optionId: string) {
     const next = applyChoice(state, scenario, optionId);
@@ -74,6 +89,12 @@ export function PlayScreen({
             ))}
           </ol>
         </header>
+
+        <CastPanel
+          cast={scenario.cast}
+          youLine={t.youAre(t.roleNames[scenario.role], fill("{domain}"))}
+          involved={involved}
+        />
 
         {state.week === weeks[0] && phase.kind === "decide" && (
           <p className="text-muted">{fill(scenario.setup)}</p>

@@ -4,6 +4,38 @@
   "title": "Lunch with Marek",
   "setup": "As of today you are team lead in {domain}. Yesterday you were still a colleague. Marek has been your friend on the team for years. Jana is quiet, but delivers the best results.",
   "roleValueLabel": "Fairness",
+  "cast": [
+    {
+      "id": "marek",
+      "name": "Marek",
+      "initials": "M",
+      "role": "Your friend on the team for years"
+    },
+    {
+      "id": "jana",
+      "name": "Jana",
+      "initials": "J",
+      "role": "Quiet, but delivers the best results"
+    },
+    {
+      "id": "team-leads",
+      "name": "Other team leads",
+      "initials": "TL",
+      "role": "Your new peers",
+      "aliases": [
+        "team leads"
+      ]
+    },
+    {
+      "id": "boss",
+      "name": "Your boss",
+      "initials": "B",
+      "role": "Your own manager",
+      "aliases": [
+        "boss"
+      ]
+    }
+  ],
   "echoesDraft": true,
   "steps": [
     {
@@ -14,10 +46,15 @@
         {
           "id": "A",
           "label": "Go with Marek as usual (let the roles overlap)",
-          "immediate": { "trust": 1 },
+          "immediate": {
+            "trust": 1
+          },
           "delayed": {
             "dueWeek": 3,
-            "effects": { "roleValue": -2, "respect": -1 },
+            "effects": {
+              "roleValue": -2,
+              "respect": -1
+            },
             "echo": "The team noticed you still have lunch with Marek every day. Some started wondering whether he gets an inside track."
           },
           "flag": "overlap"
@@ -25,10 +62,15 @@
         {
           "id": "B",
           "label": "Go with the team leads; tell Marek openly why, and arrange lunch with him on Friday (keep the spheres separate)",
-          "immediate": { "trust": -1, "respect": 1 },
+          "immediate": {
+            "trust": -1,
+            "respect": 1
+          },
           "delayed": {
             "dueWeek": 3,
-            "effects": { "roleValue": 1 },
+            "effects": {
+              "roleValue": 1
+            },
             "echo": "Marek told a colleague you had been straight with him. The team read it as a sign you would treat everyone the same."
           },
           "flag": "divide"
@@ -36,10 +78,14 @@
         {
           "id": "C",
           "label": "Invite the whole team to lunch",
-          "immediate": { "trust": 1 },
+          "immediate": {
+            "trust": 1
+          },
           "delayed": {
             "dueWeek": 3,
-            "effects": { "roleValue": 1 },
+            "effects": {
+              "roleValue": 1
+            },
             "echo": "The shared lunch became a small habit. Nobody on the team feels like an outsider to your old friendships."
           },
           "flag": "team"
@@ -47,10 +93,14 @@
         {
           "id": "D",
           "label": "Avoid Marek and eat at your desk (end the friendship)",
-          "immediate": { "trust": -2 },
+          "immediate": {
+            "trust": -2
+          },
           "delayed": {
             "dueWeek": 3,
-            "effects": { "respect": -1 },
+            "effects": {
+              "respect": -1
+            },
             "echo": "Marek felt dropped without a word. The team concluded the promotion has changed you, and is holding back."
           },
           "flag": "withdraw"
@@ -71,40 +121,60 @@
         {
           "id": "A",
           "label": "\"Management is pushing, I'm just the messenger\" (hand off responsibility)",
-          "immediate": { "trust": 1 },
+          "immediate": {
+            "trust": 1
+          },
           "delayed": {
             "dueWeek": 6,
-            "effects": { "respect": -2, "result": -1 },
+            "effects": {
+              "respect": -2,
+              "result": -1
+            },
             "echo": "The team heard the \"messenger\" line too. They now treat your requests as someone else's, and deadlines kept slipping."
           }
         },
         {
           "id": "B",
           "label": "Formal one-to-one: a clear expectation and a written summary",
-          "immediate": { "trust": -1, "result": 1 },
+          "immediate": {
+            "trust": -1,
+            "result": 1
+          },
           "delayed": {
             "dueWeek": 6,
-            "effects": { "respect": 2, "roleValue": 1 },
+            "effects": {
+              "respect": 2,
+              "roleValue": 1
+            },
             "echo": "Marek met the next deadline. The team saw that the same rules apply to your friend as to everyone else."
           }
         },
         {
           "id": "C",
           "label": "Talk informally, over a beer after work",
-          "immediate": { "trust": 1 },
+          "immediate": {
+            "trust": 1
+          },
           "delayed": {
             "dueWeek": 6,
-            "effects": { "roleValue": -1 },
+            "effects": {
+              "roleValue": -1
+            },
             "echo": "Word got around that Marek's problem was settled over a beer. Others wonder whether they would get the same treatment."
           }
         },
         {
           "id": "D",
           "label": "Finish it yourself overnight",
-          "immediate": { "result": 2 },
+          "immediate": {
+            "result": 2
+          },
           "delayed": {
             "dueWeek": 6,
-            "effects": { "trust": -1, "respect": -1 },
+            "effects": {
+              "trust": -1,
+              "respect": -1
+            },
             "echo": "The team saw the work move from Marek's desk to yours overnight. Nobody learned what is expected now, and you are tired."
           }
         }
@@ -115,9 +185,31 @@
       "title": "One place in the development programme",
       "text": "There is one place in the development programme: Marek or Jana?",
       "options": [
-        { "id": "A", "label": "Marek", "immediate": { "trust": 1, "roleValue": -3, "respect": -1 } },
-        { "id": "B", "label": "Jana, with the criteria explained openly to the whole team", "immediate": { "roleValue": 2, "respect": 1, "trust": -1 } },
-        { "id": "C", "label": "Let your own boss decide", "immediate": { "respect": -2 } }
+        {
+          "id": "A",
+          "label": "Marek",
+          "immediate": {
+            "trust": 1,
+            "roleValue": -3,
+            "respect": -1
+          }
+        },
+        {
+          "id": "B",
+          "label": "Jana, with the criteria explained openly to the whole team",
+          "immediate": {
+            "roleValue": 2,
+            "respect": 1,
+            "trust": -1
+          }
+        },
+        {
+          "id": "C",
+          "label": "Let your own boss decide",
+          "immediate": {
+            "respect": -2
+          }
+        }
       ]
     }
   ],

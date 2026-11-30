@@ -63,6 +63,10 @@ export const en = {
     roleValue: roleValueLabel,
   }),
 
+  castTitle: "Who's who",
+  youAre: (roleName: string, domain: string) => `You: ${roleName}, ${domain}`,
+  involvedNow: "In this decision",
+
   debriefTitle: "Debrief",
   debriefNoGrade: "There is no grade and no single right path.",
   yourPath: "Your path",

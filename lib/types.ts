@@ -46,12 +46,23 @@ export interface Debrief {
   groupEssential: string;
 }
 
+export interface CastMember {
+  id: string;
+  name: string;
+  /** Shown in the avatar circle. */
+  initials: string;
+  role: string;
+  /** Extra words that refer to this person in scenario text (e.g. "sponsor"). */
+  aliases?: string[];
+}
+
 export interface Scenario {
   id: string;
   role: Role;
   title: string;
   setup: string;
   roleValueLabel: string;
+  cast: CastMember[];
   /** True while echo lines are drafted text awaiting review. */
   echoesDraft: boolean;
   steps: Step[];

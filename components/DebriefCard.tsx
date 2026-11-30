@@ -5,6 +5,7 @@ import { fillText, type FillContext } from "@/lib/fill";
 import { t } from "@/lib/strings";
 import type { GameState, Scenario } from "@/lib/types";
 import { Boat } from "./Boat";
+import { CastPanel } from "./CastPanel";
 import { EffectChips } from "./EffectChips";
 import { ValuePanel } from "./ValuePanel";
 import { Button, Card } from "./ui";
@@ -42,6 +43,8 @@ export function DebriefCard({
           )}
           <p className="mt-1 text-muted">{t.debriefNoGrade}</p>
         </header>
+
+        <CastPanel cast={scenario.cast} youLine={t.youAre(t.roleNames[scenario.role], fill("{domain}"))} />
 
         <Card>
           <h2 className="text-lg font-semibold">{t.yourPath}</h2>
