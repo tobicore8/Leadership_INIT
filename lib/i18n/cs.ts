@@ -1,0 +1,116 @@
+// Czech UI strings (informal "ty", matching the German "du").
+import type { Role, ValueKey } from "../types";
+import type { Strings } from "./en";
+
+export const cs: Strings = {
+  languageNav: "Jazyk",
+  appTitle: "Boot & Wasser",
+  proverbOriginal: "水能载舟，亦能覆舟",
+  proverb: "Voda může loď nést, ale také ji může převrhnout.",
+  proverbGloss: "Tým je voda, vedoucí je loď.",
+  intro:
+    "Simulátor dilemat pro tvé první týdny v nové vedoucí roli: ty rozhoduješ a tvůj tým odpovídá – něco až později.",
+  start: "Začít",
+
+  intakeTitle: "Jaká je tvoje nová role?",
+  intakeHelp: "Vlož popis pracovní pozice. Slouží jen k výběru scénáře a neukládá se.",
+  intakeLabel: "Popis pracovní pozice",
+  intakePlaceholder: "Sem vlož popis pracovní pozice…",
+  tryExample: "Vyzkoušej příklad:",
+  analyze: "Analyzovat",
+  analyzing: "Analyzuji…",
+  detectedRole: "Rozpoznaná role",
+  confidence: "Jistota",
+  reasons: "Proč",
+  domain: "Oblast",
+  source: { ai: "Zařazeno pomocí AI", keywords: "Zařazeno podle klíčových slov (offline)" },
+  overrideRole: "Nesedí to? Vyber roli sám/sama:",
+  chooseRole: "Nebo vyber roli sám/sama:",
+  play: "Hrát tento scénář",
+  keywordReasons: {
+    projectTitle: "Název pozice je projektová role",
+    noAuthority: "Bez disciplinární pravomoci",
+    crossFunctional: "Koordinace napříč útvary",
+    stakeholders: "Pracuje přes stakeholdery",
+    steering: "Reportuje řídicímu výboru",
+    milestones: "Práce podle milníků",
+    lateral: "Laterální vedení",
+    teamLeadTitle: "Název pozice je vedoucí týmu",
+    disciplinary: "Má disciplinární odpovědnost",
+    directReports: "Má přímé podřízené",
+    leadsTeamOf: "Vede tým specialistů",
+    reviews: "Vede hodnoticí rozhovory",
+    supervisor: "Vedení na první úrovni",
+    headTitle: "Název pozice je vedoucí oddělení",
+    managersReport: "Této roli podléhají vedoucí",
+    leadsLeaders: "Vede další vedoucí",
+    succession: "Plánování nástupnictví",
+    developsManagers: "Rozvíjí vedoucí",
+  },
+  noSignals: "Nenašly se jasné signály; vyber prosím roli sám/sama.",
+  defaultDomain: {
+    project_lead: "exteriérový design",
+    first_line: "interiérový design",
+    senior: "design",
+  } satisfies Record<Role, string>,
+  back: "Zpět",
+
+  roleNames: {
+    project_lead: "Projektový vedoucí (bez formální pravomoci)",
+    first_line: "Vedoucí týmu (první úroveň řízení)",
+    senior: "Senior manažer (vede vedoucí)",
+  },
+  sampleLabels: {
+    project_lead: "Projektový vedoucí",
+    first_line: "Vedoucí týmu",
+    senior: "Senior manažer",
+  },
+
+  week: (n: number) => `Týden ${n}`,
+  whatWouldYouDo: "Co bys udělal/a?",
+  yourChoice: "Tvoje rozhodnutí",
+  immediateEffects: "Okamžitě",
+  noImmediate: "Zatím žádná viditelná změna.",
+  continue: "Pokračovat",
+  toDebrief: "Na shrnutí",
+  echoTitle: (week: number) => `Týden ${week} – Co jsi neviděl/a:`,
+  noEcho: "Z dřívějších rozhodnutí se nic neobjevilo.",
+  capsizedTitle: "Loď se převrhla.",
+  capsizedText: "Důvěra nebo respekt klesly na 2 nebo níž. Dobrý výsledek loď nad vodou neudrží.",
+
+  valueNames: (roleValueLabel: string): Record<ValueKey, string> => ({
+    trust: "Důvěra",
+    respect: "Respekt",
+    result: "Výsledek",
+    roleValue: roleValueLabel,
+  }),
+  valueHints: (roleValueLabel: string): Record<ValueKey, string> => ({
+    trust: "Nese voda loď?",
+    respect: "Přiznávají ti tvou roli?",
+    result: "Dodává tým?",
+    roleValue: roleValueLabel,
+  }),
+
+  castTitle: "Kdo je kdo",
+  youAre: (roleName: string, domain: string) => `Ty: ${roleName}, oblast: ${domain}`,
+  involvedNow: "V tomto rozhodnutí",
+  moreInfo: "Více informací",
+  lessInfo: "Méně informací",
+
+  debriefTitle: "Shrnutí",
+  debriefNoGrade: "Není tu žádná známka ani jediná správná cesta.",
+  yourPath: "Tvoje cesta",
+  hiddenArrivedIn: (w: number) => `Skrytý důsledek, objevil se v týdnu ${w}`,
+  hiddenNeverArrived: (w: number) => `Skrytý důsledek, objevil by se v týdnu ${w}`,
+  research: "Co říká výzkum",
+  counterPerspective: "Jiný úhel pohledu",
+  draftNote: "Pracovní verze – čeká na kontrolu",
+  questionForYou: "Otázka pro tebe",
+  groupEssential: "Group Essential",
+  replay: "Hrát znovu",
+  tryAnotherRole: "Zkusit jinou roli",
+  boatLabel: (trust: number, respect: number, result: number, capsized: boolean) =>
+    capsized
+      ? "Loď se převrhla."
+      : `Loď na vodě. Hladina vody ukazuje důvěru ${trust} z 10, vlny ukazují respekt ${respect} z 10, náklon ukazuje výsledek ${result} vůči důvěře.`,
+};

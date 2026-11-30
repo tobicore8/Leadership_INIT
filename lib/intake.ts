@@ -86,6 +86,24 @@ const SIGNALS: Signal[] = [
   { role: "senior", pattern: /führ(st|t|en)? (drei |zwei |mehrere |\d+ )?(teamleiter|führungskräfte)|führungskraft von führungskräften/i, weight: 4, reason: "leadsLeaders" },
   { role: "senior", pattern: /nachfolge/i, weight: 2, reason: "succession" },
   { role: "senior", pattern: /(führungskräfte|teamleiter) (zu )?entwickeln|entwickl\w* (deine |der |die )?führungskräfte/i, weight: 2, reason: "developsManagers" },
+  // Czech
+  { role: "project_lead", pattern: /projektov(ý|á) (manažer|manažerka|vedoucí)|vedoucí projektu/i, weight: 3, reason: "projectTitle" },
+  { role: "project_lead", pattern: /bez (disciplinární|formální|přímé) (odpovědnosti|pravomoci|autority|podřízenosti)/i, weight: 4, reason: "noAuthority" },
+  { role: "project_lead", pattern: /napříč (útvary|odděleními)|mezioborov/i, weight: 2, reason: "crossFunctional" },
+  { role: "project_lead", pattern: /stakeholder/i, weight: 1, reason: "stakeholders" },
+  { role: "project_lead", pattern: /řídicí(mu|m)? (výbor|komis)/i, weight: 1, reason: "steering" },
+  { role: "project_lead", pattern: /milník/i, weight: 1, reason: "milestones" },
+  { role: "project_lead", pattern: /laterál/i, weight: 2, reason: "lateral" },
+  { role: "first_line", pattern: /(^|\n)\s*vedoucí (týmu|skupiny)/i, weight: 3, reason: "teamLeadTitle" },
+  { role: "first_line", pattern: /(?<!bez )disciplinární (odpovědnost|pravomoc)/i, weight: 2, reason: "disciplinary" },
+  { role: "first_line", pattern: /přím(ý|é|ých|ými) podřízen/i, weight: 2, reason: "directReports" },
+  { role: "first_line", pattern: /tým(u)? (o )?\d+/i, weight: 2, reason: "leadsTeamOf" },
+  { role: "first_line", pattern: /hodnot(i|í)cí (rozhovor|pohovor)/i, weight: 1, reason: "reviews" },
+  { role: "senior", pattern: /(^|\n)\s*(vedoucí (oddělení|útvaru|odboru)|ředitel(ka)? (útvaru|oddělení))/i, weight: 3, reason: "headTitle" },
+  { role: "senior", pattern: /vedoucí týmů[^.]{0,30}(podléhají|reportují)/i, weight: 3, reason: "managersReport" },
+  { role: "senior", pattern: /vedeš (tři |dva |několik |\d+ )?vedoucí|vedoucí vedoucích/i, weight: 4, reason: "leadsLeaders" },
+  { role: "senior", pattern: /nástupnictv/i, weight: 2, reason: "succession" },
+  { role: "senior", pattern: /rozvíjet (své |svoje )?vedoucí|rozvoj (svých )?vedoucích/i, weight: 2, reason: "developsManagers" },
 ];
 
 const STAKEHOLDER_TERMS = [
@@ -123,6 +141,8 @@ const TEAM_SIZE_PATTERNS: RegExp[] = [
   /\b(\d{1,4}) (?:employees|engineers|people|designers|specialists|colleagues)\b/i,
   /\bteam von (\d{1,4})\b/i,
   /\b(\d{1,4}) (?:mitarbeit|ingenieur|designer|beschäftigt|personen|kolleg)/i,
+  /tým(?:u)? (?:o )?(\d{1,4})/i,
+  /\b(\d{1,4}) (?:zaměstnanc|inženýr|designér|lidí|osob|specialist)/i,
 ];
 
 function firstMatch(text: string, patterns: readonly RegExp[]): string | null {

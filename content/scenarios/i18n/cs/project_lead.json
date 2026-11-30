@@ -1,0 +1,51 @@
+{
+  "title": "VR review",
+  "setup": "Vedeš projekt, který převádí design reviews z fyzických modelů na VR (oblast: {domain}). Nad nikým nemáš formální pravomoc. Zapojení: Hana (vedoucí modelárny, její rozpočet závisí na fyzických modelech), Tomáš (engineering lead), Lukas (controlling) a ředitel jako sponzor.",
+  "roleValueLabel": "Vliv",
+  "cast": {
+    "hana": { "name": "Hana", "position": "Vedoucí modelárny", "details": "Její rozpočet závisí na fyzických modelech.", "aliases": ["Hana", "Hany", "Hanou", "Hanu", "Hanin", "Haninu"] },
+    "tomas": { "name": "Tomáš", "position": "Engineering lead", "aliases": ["Tomáš", "Tomášem", "Tomášův"] },
+    "lukas": { "name": "Lukas", "position": "Controlling", "aliases": ["Lukas", "Lukasem"] },
+    "director": { "name": "Ředitel", "position": "Sponzor tvého projektu", "aliases": ["ředitel", "ředitele", "ředitelem", "sponzor", "sponzora"] }
+  },
+  "steps": {
+    "1": {
+      "title": "Hana blokuje první VR review",
+      "text": "Hana blokuje první VR review.",
+      "options": {
+        "A": { "label": "Eskalovat u sponzora", "echo": "Hana vzala eskalaci osobně. Mezi ostatními vedoucími se rozneslo, že jdeš lidem přes hlavu." },
+        "B": { "label": "Zeptat se Hany, o co přichází, a navrhnout hybridní review, na kterém se bude podílet její tým", "echo": "Hana řekla svému týmu, že hybridní review je zčásti jejich návrh. Od té doby ho hájí i na jiných schůzkách." },
+        "C": { "label": "Předložit pilotní data o úspoře času a nákladů", "echo": "Tvoje pilotní čísla se dostala dál než za tu schůzku. Někteří je teď citují, když přijde řeč na VR." },
+        "D": { "label": "Počkat a hledat lepší chvíli", "echo": "Všichni si všimli, že první review se prostě nekonalo. Někteří se teď ptají, kdo projekt vlastně táhne." }
+      }
+    },
+    "3": {
+      "title": "Další review",
+      "text": "Tomáš chce VR pro svůj review tolerancí. Hana zůstává skeptická.",
+      "variants": {
+        "escalated": "Hana se formálně zapojí; její tým najednou hlásí problémy s headsety. Tomáš se napůl v žertu ptá, jestli kvůli němu taky půjdeš za ředitelem.",
+        "understood": "Hana nabízí, že další review bude spolumoderovat. Za to chce pro svůj tým vlastní rozpočtovou položku."
+      },
+      "options": {
+        "A": { "label": "Vzít Haninu otázku rozpočtu spolu s ní za Lukasem", "echo": "Lukas našel rozpočtovou položku pro Hanin tým. Modelárna teď hybridní reviews podporuje, místo aby s nimi soupeřila." },
+        "B": { "label": "Pokračovat jen s Tomášem a ukázat rychlý úspěch", "echo": "Hanin tým se o rychlém úspěchu dozvěděl až z druhé ruky. VR teď vnímají jako Tomášův projekt, ne jako společný." },
+        "C": { "label": "Požádat sponzora, aby VR nařídil pro všechny reviews", "echo": "Nařízení se plní doslova a ani o krok dál. Vedoucí ti přestali hlásit problémy včas." }
+      }
+    },
+    "6": {
+      "title": "Kvartální review u ředitele",
+      "text": "Kvartální review u ředitele.",
+      "options": {
+        "A": { "label": "Prezentovat to jako svůj úspěch" },
+        "B": { "label": "Prezentovat společně s Hanou a Tomášem" },
+        "C": { "label": "Nechat Hanu prezentovat hybridní část" }
+      }
+    }
+  },
+  "debrief": {
+    "research": "Laterální vedení stojí na dorozumění, moci a důvěře (Kühl, 2017). Noví vedoucí jsou závislí právě na lidech, nad kterými nemají formální autoritu (Hill, 2007).",
+    "counterPerspective": "Eskalace u sponzora není vždy chyba: když je pevný termín a jednání uvízla, jasné rozhodnutí shora může ukončit dlouhou blokádu. Cenou je, že takto spotřebovaný vliv se pak musí znovu budovat člověk po člověku.",
+    "question": "Čí „lokální racionalitu“ ve svém vlastním projektu ještě nechápeš?",
+    "groupEssential": "Stavitel mostů, ne strážce brány"
+  }
+}

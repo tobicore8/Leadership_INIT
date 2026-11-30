@@ -1,0 +1,50 @@
+{
+  "title": "Stínový návrh",
+  "setup": "Vedeš tři vedoucí týmů (oblast: {domain}). Petra za dva týdny prezentuje koncept svého týmu šéfovi designu. Svou vlastní skicu považuješ za lepší. Ondřej vede sousední tým.",
+  "roleValueLabel": "Pipeline",
+  "cast": {
+    "petra": { "name": "Petra", "position": "Vedoucí týmu (podřízená tobě)", "details": "Za dva týdny prezentuje koncept svého týmu šéfovi designu.", "aliases": ["Petra", "Petře", "Petru", "Petřin"] },
+    "ondrej": { "name": "Ondřej", "position": "Vedoucí sousedního týmu", "aliases": ["Ondřej", "Ondřeje", "Ondřejovi"] },
+    "head-of-design": { "name": "Šéf designu", "position": "Posuzuje Petřin koncept", "aliases": ["šéf designu", "šéfovi designu"] },
+    "boss": { "name": "Tvůj šéf", "position": "Tvůj nadřízený", "aliases": ["tvůj šéf"] }
+  },
+  "steps": {
+    "1": {
+      "title": "Tvoje skica, nebo Petřin koncept",
+      "text": "Petra prezentuje za dva týdny. Pořád si myslíš, že tvoje skica je lepší.",
+      "options": {
+        "A": { "label": "Paralelně postavit vlastní návrh a prezentovat ho sám/sama", "echo": "Petřin tým zjistil, že existoval druhý návrh. Tvoji vedoucí týmů z toho usoudili, že jejich nápady platí jen do chvíle, než přijdou tvoje." },
+        "B": { "label": "Dát Petře nápad jako jeden z podnětů; rozhodne ona", "echo": "Petra převzala část tvého nápadu a zásluhy připsala svému týmu. Od té doby se tě ptá na názor dřív." },
+        "C": { "label": "Převzít prezentaci, „protože je to důležité“", "echo": "Petra přestala další prezentaci důkladně připravovat. Proč taky, když ji stejně převezmeš?" },
+        "D": { "label": "Koučovat Petru otázkami, žádná vlastní skica", "echo": "Petra řekla Ondřejovi o tvých otázkách. Oba ti teď nosí nehotové nápady dřív." }
+      }
+    },
+    "3": {
+      "title": "Dva týmy, dva vizualizéři",
+      "text": "Petra a Ondřej se přou o tytéž dva vizualizéry. Oba přicházejí za tebou.",
+      "variants": {
+        "shadow": "Šéf designu řekne Petře: „Tvůj šéf přece měl něco lepšího.“ Ondřej od té doby nepřináší žádné vlastní nápady. Teď se Petra a Ondřej navíc přou o tytéž dva vizualizéry a oba přicházejí za tebou."
+      },
+      "options": {
+        "A": { "label": "Rozhodnout rychle sám/sama", "echo": "Tvé rychlé rozhodnutí spor ukončilo – a další skončil zase na tvém stole. Petra a Ondřej teď čekají, až rozhodneš." },
+        "B": { "label": "Nechat to vyřešit Petru a Ondřeje, s kritérii a termínem", "echo": "Petra a Ondřej se sami dohodli na rozpisu vizualizérů. Oba týmy teď dodávají podle společného harmonogramu." },
+        "C": { "label": "Eskalovat na vlastního ředitele" }
+      }
+    },
+    "6": {
+      "title": "Kdo by tě mohl zastoupit?",
+      "text": "Tvůj šéf se ptá: Kdo by tě mohl zastoupit?",
+      "options": {
+        "A": { "label": "„Momentálně nikdo“" },
+        "B": { "label": "Jmenovat Petru, s plánem rozvoje" },
+        "C": { "label": "Navrhnout Petru a Ondřeje jako tandem" }
+      }
+    }
+  },
+  "debrief": {
+    "research": "Při nejisté hierarchii mají vedoucí se silným motivem dominance sklon stavět vlastní moc nad cíl skupiny (Maner & Mead, 2010). Kdo vede vedoucí, musí pustit vlastní odbornou práci a umožnit růst ostatním (Charan et al., 2011).",
+    "counterPerspective": "Vstoupit do hry s vlastním návrhem může být oprávněné, když je hodně v sázce a koncept týmu má skutečnou mezeru. Když to uděláš otevřeně a necháš Petru rozhodnout, co převezme, tvoje odbornost zůstane ve hře, aniž bys jí bral/a pódium.",
+    "question": "Podle čeho by tvůj tým poznal, že s ním soupeříš?",
+    "groupEssential": "We not me"
+  }
+}

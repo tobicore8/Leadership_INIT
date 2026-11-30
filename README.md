@@ -36,6 +36,10 @@ Without a key, the app uses the offline keyword classifier. The role can always 
 
 **Privacy:** on Google's free Gemini tier, inputs may be used by Google to improve its products. For the demo, use the sample job descriptions or a paid-tier key; do not paste real employees' job descriptions.
 
+## Languages
+
+The UI and all scenario texts are available in English, Czech and German (switch top right; default follows the browser language, the choice is remembered in that browser). Scenario numbers exist only once in `content/scenarios/*.json`; translations in `content/scenarios/i18n/<locale>/` contain texts only, so they cannot change the game logic. Tests check that every translation is complete. The Czech texts were translated without a native-speaker review.
+
 ## Running offline (demo laptop)
 
 Everything except the AI intake works without network: scenarios, samples and fonts are bundled.
@@ -60,7 +64,8 @@ Engine tests cover immediate effects, delayed effects arriving in the right week
 
 ```
 content/scenarios/*.json   three scenarios (KONZEPT.md §5), numbers unchanged
-content/samples/*.txt      sample job descriptions, one per role
+content/samples/<locale>/  sample job descriptions, one per role and language
+content/scenarios/i18n/    Czech and German scenario texts (texts only)
 lib/engine.ts              pure, deterministic game engine
 lib/intake.ts              intake schema (zod) + keyword classifier
 lib/scenarios.ts           loads and validates scenario JSON

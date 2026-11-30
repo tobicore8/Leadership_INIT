@@ -4,6 +4,9 @@ import type { Role, Scenario } from "./types";
 import projectLead from "@/content/scenarios/project_lead.json";
 import firstLine from "@/content/scenarios/first_line.json";
 import senior from "@/content/scenarios/senior.json";
+import csProjectLead from "@/content/scenarios/i18n/cs/project_lead.json";
+import csFirstLine from "@/content/scenarios/i18n/cs/first_line.json";
+import csSenior from "@/content/scenarios/i18n/cs/senior.json";
 import deProjectLead from "@/content/scenarios/i18n/de/project_lead.json";
 import deFirstLine from "@/content/scenarios/i18n/de/first_line.json";
 import deSenior from "@/content/scenarios/i18n/de/senior.json";
@@ -184,6 +187,7 @@ export function localizeScenario(base: Scenario, texts: ScenarioTexts, label = b
 }
 
 const OVERLAYS: Partial<Record<Locale, Record<Role, unknown>>> = {
+  cs: { project_lead: csProjectLead, first_line: csFirstLine, senior: csSenior },
   de: { project_lead: deProjectLead, first_line: deFirstLine, senior: deSenior },
 };
 

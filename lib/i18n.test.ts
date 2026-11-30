@@ -19,7 +19,9 @@ describe("scenario localisation", () => {
   it.each(LOCALES)("%s: every scenario has exactly the base text keys and unchanged numbers", (loc) => {
     for (const r of ROLES) {
       const sc = getScenario(r, loc);
-      expect(keyPaths(extractTexts(sc))).toEqual(keyPaths(extractTexts(SCENARIOS[r])));
+      // Aliases are language-specific (e.g. Czech name declensions), so they are not compared.
+      const texts = (s: typeof sc) => keyPaths(extractTexts(s)).filter((k) => !k.endsWith(".aliases"));
+      expect(texts(sc)).toEqual(texts(SCENARIOS[r]));
       // Structure and numbers come only from the base JSON.
       const numbers = (s: typeof sc) =>
         s.steps.map((st) => st.options.map((o) => [o.id, o.immediate, o.delayed?.dueWeek, o.delayed?.effects, o.flag]));

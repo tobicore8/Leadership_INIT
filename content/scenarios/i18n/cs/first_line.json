@@ -1,0 +1,51 @@
+{
+  "title": "Oběd s Markem",
+  "setup": "Od dneška jsi vedoucí týmu (oblast: {domain}). Ještě včera jsi byl/a kolega/kolegyně. Marek je už léta tvůj kamarád v týmu. Jana je tichá, ale odvádí nejlepší výsledky.",
+  "roleValueLabel": "Spravedlnost",
+  "cast": {
+    "marek": { "name": "Marek", "position": "Člen týmu", "details": "Už léta tvůj kamarád v týmu.", "aliases": ["Marek", "Markem", "Markovi", "Markovo", "Markův", "Markova"] },
+    "jana": { "name": "Jana", "position": "Členka týmu", "details": "Tichá, ale odvádí nejlepší výsledky.", "aliases": ["Jana", "Janu", "Janou"] },
+    "team-leads": { "name": "Ostatní vedoucí týmů", "position": "Tvoji noví kolegové na stejné úrovni", "aliases": ["vedoucí týmů", "vedoucími týmů"] },
+    "boss": { "name": "Tvůj šéf", "position": "Tvůj nadřízený", "aliases": ["šéf", "šéfa"] }
+  },
+  "steps": {
+    "1": {
+      "title": "Oběd ve dvanáct",
+      "text": "Ve 12 stojí Marek u tvého stolu: „Jako vždycky?“ Zároveň tě zvou na oběd ostatní vedoucí týmů.",
+      "options": {
+        "A": { "label": "S Markem jako vždycky (role se překrývají)", "echo": "Tým si všiml, že s Markem obědváš každý den. Někteří se ptají, jestli u tebe nemá přímou linku." },
+        "B": { "label": "S vedoucími týmů; Markovi otevřeně vysvětlit proč a domluvit se s ním na pátek (oddělit sféry)", "echo": "Marek řekl kolegovi, že jsi k němu byl/a upřímný/á. Tým to pochopil jako znamení, že budeš se všemi jednat stejně." },
+        "C": { "label": "Pozvat na oběd celý tým", "echo": "Ze společného oběda se stal malý zvyk. Nikdo v týmu se necítí odstrčený kvůli tvým starým přátelstvím." },
+        "D": { "label": "Vyhnout se Markovi a najíst se u stolu (ukončit přátelství)", "echo": "Marek se cítí odstrčený bez jediného slova. Tým z toho usoudil, že tě povýšení změnilo, a drží se zpátky." }
+      }
+    },
+    "3": {
+      "title": "Zmeškaný termín",
+      "text": "Marek podruhé nestihne termín; zákazník eskaluje.",
+      "variants": {
+        "overlap": "Marek podruhé nestihne termín; zákazník eskaluje. Tým už Markovo zpoždění komentoval."
+      },
+      "options": {
+        "A": { "label": "„Vedení tlačí, já jsem jen posel“ (zbavit se odpovědnosti)", "echo": "Větu o „poslovi“ slyšel i tým. Tvoje požadavky teď berou jako cizí a termíny dál ujíždějí." },
+        "B": { "label": "Formální rozhovor mezi čtyřma očima: jasné očekávání a písemné shrnutí", "echo": "Marek další termín stihl. Tým viděl, že pro tvého kamaráda platí stejná pravidla jako pro všechny." },
+        "C": { "label": "Neformálně po práci u piva", "echo": "Rozneslo se, že Markův problém se vyřešil u piva. Ostatní se ptají, jestli by s nimi bylo zacházeno stejně." },
+        "D": { "label": "Dodělat to v noci sám/sama", "echo": "Tým viděl, jak se práce přes noc přesunula z Markova stolu na tvůj. Nikdo teď neví, co se očekává, a ty jsi unavený/á." }
+      }
+    },
+    "6": {
+      "title": "Jedno místo v rozvojovém programu",
+      "text": "V rozvojovém programu je jedno místo: Marek, nebo Jana?",
+      "options": {
+        "A": { "label": "Marek" },
+        "B": { "label": "Jana, s kritérii otevřeně vysvětlenými celému týmu" },
+        "C": { "label": "Nechat rozhodnout vlastního šéfa" }
+      }
+    }
+  },
+  "debrief": {
+    "research": "Lidé povýšení zevnitř zažívají konflikt mezi přátelstvím a rolí; žádná z pěti strategií není zadarmo (Unsworth et al., 2018). Rozdílné zacházení v týmu poškozuje jeho harmonii (Yu et al., 2018). Vysvětlená kritéria posilují vnímanou spravedlnost (Colquitt et al., 2001).",
+    "counterPerspective": "I obvyklý oběd s Markem se dá obhájit: opustit dlouholeté přátelství přes noc vysílá vlastní signál a kontinuita tě může udržet přístupného/přístupnou. Funguje to nejlépe, když zbytek týmu vidí stejnou otevřenost a stejná měřítka pro všechny.",
+    "question": "Který vztah ve svém týmu musíš znovu vyjednat, místo abys ho ukončil/a?",
+    "groupEssential": "We are honest and speak up"
+  }
+}
