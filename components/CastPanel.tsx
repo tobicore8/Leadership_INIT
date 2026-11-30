@@ -7,6 +7,15 @@ import type { CastMember } from "@/lib/types";
 // White text on each of these meets WCAG AA contrast.
 const AVATAR_COLORS = ["#1f5f8b", "#b4532a", "#1d6b3a", "#6b3f99", "#8a5a00", "#a3261d"];
 
+const SKIP = new Set(["the", "your", "dr.", "vp", "der", "die", "das", "dein", "deine", "tvůj", "tvoje"]);
+
+/** One or two initials from a name, skipping articles and titles ("Dr. Elena Kraus" → "EK"). */
+export function initialsOf(name: string): string {
+  const words = name.split(/[\s&,]+/).filter((w) => w && !SKIP.has(w.toLowerCase()));
+  const letters = words.slice(0, 2).map((w) => w[0]!.toUpperCase());
+  return letters.join("") || "?";
+}
+
 function Avatar({ initials, color }: { initials: string; color: string }) {
   return (
     <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" className="shrink-0">
@@ -59,7 +68,7 @@ export function CastPanel({
                   active ? "border-accent bg-orange-50" : "border-transparent"
                 }`}
               >
-                <Avatar initials={m.initials} color={AVATAR_COLORS[i % AVATAR_COLORS.length]!} />
+                <Avatar initials={initialsOf(m.name)} color={AVATAR_COLORS[i % AVATAR_COLORS.length]!} />
                 <div className="min-w-0 text-sm leading-tight">
                   <p>
                     <span className="font-semibold">{m.name}</span>

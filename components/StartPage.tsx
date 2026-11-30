@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { Profile, Run } from "@/lib/profile";
-import { getScenario } from "@/lib/scenarios";
-import type { Role } from "@/lib/types";
-import { ROLES } from "@/lib/types";
+import { CHAPTERS, chapterFor } from "@/lib/scenarios";
+import type { Environment, Level } from "@/lib/types";
+import { ENVIRONMENTS, LEVELS } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
 
 /** Intro video bundled under public/video (detected at build time). */
@@ -21,6 +21,8 @@ const MAX_RUNS_SHOWN = 5;
 export function StartPage({
   profile,
   video,
+  environment,
+  onEnvironment,
   returning,
   showIntro,
   onToggleIntro,
@@ -32,13 +34,15 @@ export function StartPage({
 }: {
   profile: Profile;
   video: VideoInfo;
+  environment: Environment;
+  onEnvironment: (e: Environment) => void;
   /** Has progress on this device (played, or watched the intro to the end). */
   returning: boolean;
   /** First visit: the video is shown. Returning players: hidden until they ask for it. */
   showIntro: boolean;
   onToggleIntro: () => void;
   onIntroEnded: () => void;
-  onChooseRole: (role: Role) => void;
+  onChooseRole: (environment: Environment, level: Level) => void;
   onContinue: () => void;
   onOpenRun: (run: Run) => void;
   onDeleteData: () => void;
@@ -47,6 +51,14 @@ export function StartPage({
   const current = profile.current;
   const dateFmt = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" });
   const hasStoredData = Boolean(profile.name || profile.introSeen || current || profile.runs.length);
+  const chapterTitle = (chapterId: string) => {
+    const def = CHAPTERS.find((c) => c.id === chapterId);
+    return def ? t.roleCards[def.environment][def.level].title : chapterId;
+  };
+  const chapterLength = (chapterId: string) => {
+    const def = CHAPTERS.find((c) => c.id === chapterId);
+    return def ? def.scenarios.length + def.floating.length : 0;
+  };
 
   return (
     <div className="mx-auto max-w-4xl pb-10">
@@ -76,7 +88,9 @@ export function StartPage({
             className="inline-flex flex-col items-center rounded-xl bg-water px-6 py-3 text-white transition-colors hover:bg-water-deep"
           >
             <span className="text-lg font-semibold">{t.continueWhereLeft}</span>
-            <span className="text-sm opacity-90">{t.continueScenario(getScenario(current.role, locale).title, current.state.week)}</span>
+            <span className="text-sm opacity-90">
+              {t.continueScenario(chapterTitle(current.chapterId), current.state.index + 1, chapterLength(current.chapterId))}
+            </span>
           </button>
         </div>
       )}
@@ -104,23 +118,48 @@ export function StartPage({
         <h2 id="where-now" className="text-center text-2xl font-bold">
           {t.whereNow}
         </h2>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-3">
-          {ROLES.map((r) => (
-            <li key={r}>
+        <div role="group" aria-label={t.environmentLabel} className="mt-4 flex justify-center">
+          <div className="inline-flex rounded-xl border border-line bg-card p-1">
+            {ENVIRONMENTS.map((e) => (
               <button
+                key={e}
                 type="button"
-                onClick={() => onChooseRole(r)}
-                className="flex h-full w-full flex-col rounded-xl border-2 border-line bg-card p-5 text-left shadow-sm transition-colors hover:border-water"
+                aria-pressed={environment === e}
+                onClick={() => onEnvironment(e)}
+                className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+                  environment === e ? "bg-water text-white" : "text-ink hover:bg-paper"
+                }`}
               >
-                <span className="text-lg font-bold">{t.roleCards[r].title}</span>
-                <span className="mt-2 text-muted">{t.roleCards[r].conflict}</span>
-                <span aria-hidden="true" className="mt-auto pt-3 text-xl font-bold text-water">
-                  →
-                </span>
+                {t.environments[e]}
               </button>
-            </li>
-          ))}
+            ))}
+          </div>
+        </div>
+        <ul className="mt-5 grid gap-4 sm:grid-cols-3">
+          {LEVELS.map((level) => {
+            const card = t.roleCards[environment][level];
+            const def = chapterFor(environment, level);
+            return (
+              <li key={`${environment}-${level}`}>
+                <button
+                  type="button"
+                  onClick={() => onChooseRole(environment, level)}
+                  className="flex h-full w-full flex-col rounded-xl border-2 border-line bg-card p-5 text-left shadow-sm transition-colors hover:border-water"
+                >
+                  <span className="text-lg font-bold">{card.title}</span>
+                  <span className="mt-2 text-muted">{card.conflict}</span>
+                  <span className="mt-auto flex items-center justify-between pt-3">
+                    <span className="text-sm text-muted">{t.scenarioCount(def.scenarios.length + def.floating.length)}</span>
+                    <span aria-hidden="true" className="text-xl font-bold text-water">
+                      →
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
+        {environment === "shopfloor" && <p className="mt-3 text-center text-sm text-muted">{t.shopfloorTitlesNote}</p>}
       </section>
 
       <p className="mt-8 text-center text-lg font-semibold">{t.noGradeLine}</p>
@@ -139,7 +178,7 @@ export function StartPage({
                   onClick={() => onOpenRun(run)}
                   className="w-full rounded-md border border-line bg-card px-3 py-2 text-left text-sm hover:border-water"
                 >
-                  <span className="font-semibold">{getScenario(run.role, locale).title}</span>
+                  <span className="font-semibold">{chapterTitle(run.chapterId)}</span>
                   <span className="text-muted">
                     {" "}
                     · {dateFmt.format(new Date(run.finishedAt))} ·{" "}
@@ -160,6 +199,7 @@ export function StartPage({
         <p>
           {t.sourcesLabel}: {t.statSource}
         </p>
+        <p className="mt-1">{t.settingNote}</p>
         <p className="mt-1">{t.privacyNote}</p>
         {hasStoredData && (
           <button

@@ -1,110 +1,131 @@
-export type Role = "project_lead" | "first_line" | "senior";
-export const ROLES: readonly Role[] = ["project_lead", "first_line", "senior"] as const;
+// Game types (system from docs/leadership_init_v2.md).
 
-export type ValueKey = "trust" | "respect" | "result" | "roleValue";
-export const VALUE_KEYS: readonly ValueKey[] = ["trust", "respect", "result", "roleValue"] as const;
+export type MetricKey = "team" | "standing" | "result";
+export const METRIC_KEYS: readonly MetricKey[] = ["team", "standing", "result"] as const;
 
-export type Values = Record<ValueKey, number>;
-export type Effects = Partial<Values>;
+export type Metrics = Record<MetricKey, number>;
+export type Effects = Partial<Metrics>;
+
+export type Environment = "office" | "shopfloor";
+export const ENVIRONMENTS: readonly Environment[] = ["office", "shopfloor"] as const;
+
+export type Level = "no_authority" | "first_line" | "senior";
+export const LEVELS: readonly Level[] = ["no_authority", "first_line", "senior"] as const;
 
 export interface DelayedSpec {
-  dueWeek: number;
   effects: Effects;
-  /** Narrative line shown when the effect arrives ("What you didn't see: …"). */
-  echo: string;
+  /** When it surfaces, as told to the player, e.g. "Month-end". */
+  when: string;
 }
 
 export interface Option {
   id: string;
   label: string;
-  immediate: Effects;
+  description?: string;
+  effects: Effects;
+  /** Energy cost 0–3. */
+  energy: number;
   delayed?: DelayedSpec;
+  outcome?: string;
   flag?: string;
 }
 
-export interface Variant {
+/** A flag from an earlier scenario changes this one. */
+export interface Callback {
   flag: string;
-  text: string;
-}
-
-export interface Step {
-  week: number;
-  title: string;
-  /** Default text, used when no variant matches the current flags. */
-  text: string;
-  variants?: Variant[];
-  options: Option[];
-}
-
-export interface Debrief {
-  research: string;
-  sources: string[];
-  counterPerspective: string;
-  /** True while the counter-perspective is drafted text awaiting review. */
-  counterPerspectiveDraft: boolean;
-  question: string;
-  groupEssential: string;
+  /** Applied once when the scenario starts. */
+  enter?: Effects;
+  /** Which options it changes. */
+  options?: "all" | string[];
+  /** Added to the option's effects. */
+  add?: Effects;
+  /** Replaces these metrics of the option's effects. */
+  set?: Effects;
+  /** An extra delayed effect for the option. */
+  addDelayed?: DelayedSpec;
+  /** Shown to the player when the callback applies. */
+  note: string;
 }
 
 export interface CastMember {
   id: string;
   name: string;
-  /** Shown in the avatar circle. */
-  initials: string;
-  /** Short job title, always shown. */
   position: string;
-  /** Longer description, shown when the panel is opened. */
   details?: string;
-  /** Extra words that refer to this person in scenario text (e.g. "sponsor"). */
+  /** Words that refer to this person in the texts (for highlighting). */
   aliases?: string[];
 }
 
 export interface Scenario {
   id: string;
-  role: Role;
+  number: number;
   title: string;
-  setup: string;
-  roleValueLabel: string;
+  competency: string;
+  anchors: string[];
+  you: string;
+  situation: string;
   cast: CastMember[];
-  /** True while echo lines are drafted text awaiting review. */
-  echoesDraft: boolean;
-  steps: Step[];
-  debrief: Debrief;
+  options: Option[];
+  callbacks: Callback[];
+  debrief: string;
+  floating: boolean;
 }
 
-export interface DelayedEffect {
-  dueWeek: number;
+export interface ChapterDef {
+  id: string;
+  environment: Environment;
+  level: Level;
+  scenarios: string[];
+  floating: string[];
+}
+
+/** A chapter ready to play: its scenarios in order and its Energy budget. */
+export interface Chapter {
+  id: string;
+  environment: Environment;
+  level: Level;
+  scenarios: Scenario[];
+  energy: number;
+}
+
+export interface PendingEffect {
   effects: Effects;
-  echo: string;
-  /** Week and option that caused it, for the debrief causal list. */
-  sourceWeek: number;
-  sourceOptionId: string;
+  when: string;
+  scenarioId: string;
+  optionId: string;
 }
 
 export interface Choice {
-  week: number;
-  stepTitle: string;
+  scenarioId: string;
   optionId: string;
-  label: string;
-  immediate: Effects;
-  delayed?: DelayedSpec;
+  energy: number;
+  /** Effects actually applied, after callbacks. */
+  effects: Effects;
+  delayed: DelayedSpec[];
+  /** Notes of callbacks that changed this choice. */
+  notes: string[];
 }
 
-export interface Echo {
-  dueWeek: number;
-  echo: string;
+/** What happened between two scenarios: delayed effects and callbacks on entering. */
+export interface Arrival {
+  kind: "delayed" | "enter";
   effects: Effects;
-  sourceWeek: number;
-  sourceOptionId: string;
+  /** "when" label for delayed effects, the callback note for enter effects. */
+  text: string;
+  scenarioId: string;
+  optionId?: string;
 }
 
 export interface GameState {
-  week: number;
-  values: Values;
+  chapterId: string;
+  /** Index of the current scenario in the chapter. */
+  index: number;
+  metrics: Metrics;
+  energy: number;
   flags: string[];
-  pending: DelayedEffect[];
+  pending: PendingEffect[];
   history: Choice[];
-  /** Delayed effects that have already arrived, for the debrief. */
-  arrived: Echo[];
+  arrivals: Arrival[];
   capsized: boolean;
+  finished: boolean;
 }

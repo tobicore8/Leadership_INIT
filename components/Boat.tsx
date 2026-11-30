@@ -1,7 +1,7 @@
 // Boat & water visual. Inline SVG + CSS transitions, no image files.
-// Water level = trust, tilt = (result − trust), wave height = falling respect.
+// Water level = Team, tilt = (Result − Team), wave height = falling Standing.
 import { useLocale } from "./LocaleProvider";
-import type { Values } from "@/lib/types";
+import type { Metrics } from "@/lib/types";
 
 const W = 320;
 const H = 200;
@@ -31,19 +31,19 @@ function wavePath(amp: number, phase: number): string {
   return `${pts.join(" ")} L${W + WAVELENGTH * 2},${H + 40} L${-WAVELENGTH * 2},${H + 40} Z`;
 }
 
-export function Boat({ values, capsized }: { values: Values; capsized: boolean }) {
+export function Boat({ metrics, capsized }: { metrics: Metrics; capsized: boolean }) {
   const { t } = useLocale();
-  const y = surfaceY(values.trust);
-  const amp = waveAmp(values.respect);
-  const tilt = tiltDeg(values.result, values.trust);
-  const bobSeconds = 1.6 + values.respect * 0.25; // calmer when respected
+  const y = surfaceY(metrics.team);
+  const amp = waveAmp(metrics.standing);
+  const tilt = tiltDeg(metrics.result, metrics.team);
+  const bobSeconds = 1.6 + metrics.standing * 0.25; // calmer with high standing
 
   return (
     <figure className="overflow-hidden rounded-xl border border-line bg-card">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={t.boatLabel(values.trust, values.respect, values.result, capsized)}
+        aria-label={t.boatLabel(metrics.team, metrics.standing, metrics.result, capsized)}
         className="block h-auto w-full"
       >
         <defs>

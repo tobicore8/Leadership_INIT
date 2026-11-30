@@ -1,175 +1,194 @@
 import { describe, expect, it } from "vitest";
-import { advanceTo, applyChoice, clamp, initialState, nextWeek, stepForWeek, stepText } from "./engine";
-import { SCENARIOS } from "./scenarios";
-import type { GameState, Scenario } from "./types";
+import { advance, availableOptions, choose, clamp, isCapsized, resolveOption, startChapter } from "./engine";
+import { CHAPTERS, getChapter, REFERENCES, SCENARIOS } from "./scenarios";
+import type { Chapter, GameState } from "./types";
+import { METRIC_KEYS } from "./types";
 
-const pl = SCENARIOS.project_lead;
-const fl = SCENARIOS.first_line;
-const sr = SCENARIOS.senior;
-
-/** Plays a list of option ids, advancing weeks between choices like the UI does. */
-function play(scenario: Scenario, choices: string[]): GameState {
-  let s = initialState(scenario);
-  for (const id of choices) {
-    s = applyChoice(s, scenario, id);
-    if (s.capsized) break;
-    const next = nextWeek(scenario, s.week);
-    if (next === undefined) break;
-    s = advanceTo(s, next).state;
-    if (s.capsized) break;
-  }
-  return s;
+const ch = (id: string): Chapter => getChapter(id, "en");
+/** A state positioned at the scenario with the given id, with chosen flags/metrics. */
+function at(chapter: Chapter, scenarioId: string, patch: Partial<GameState> = {}): GameState {
+  const index = chapter.scenarios.findIndex((s) => s.id === scenarioId);
+  if (index < 0) throw new Error(`${scenarioId} not in ${chapter.id}`);
+  const base = startChapter(chapter).state;
+  const history = chapter.scenarios.slice(0, index).map((s) => ({ scenarioId: s.id, optionId: "A", energy: 0, effects: {}, delayed: [], notes: [] }));
+  return { ...base, index, history, ...patch };
 }
 
-describe("scenario content", () => {
-  it.each(Object.values(SCENARIOS))("$id has steps in weeks 1, 3, 6 with valid due weeks", (sc) => {
-    expect(sc.steps.map((s) => s.week)).toEqual([1, 3, 6]);
-    for (const step of sc.steps) {
-      for (const o of step.options) {
-        if (o.delayed) {
-          expect(o.delayed.dueWeek).toBeGreaterThan(step.week);
-          expect(sc.steps.some((s) => s.week === o.delayed!.dueWeek)).toBe(true);
-        }
-      }
+describe("content rules (docs/leadership_init_v2.md)", () => {
+  const all = Object.values(SCENARIOS);
+  it("has 25 scenarios and six chapters that reference existing scenarios", () => {
+    expect(all).toHaveLength(25);
+    expect(CHAPTERS.map((c) => c.id)).toEqual(["office_project", "office_first", "office_senior", "shop_coordinator", "shop_meister", "shop_senior"]);
+    for (const c of CHAPTERS) for (const id of [...c.scenarios, ...c.floating]) expect(SCENARIOS[id], id).toBeDefined();
+  });
+
+  it("gives each chapter 2 Energy per scenario, floating scenarios included", () => {
+    expect(CHAPTERS.map((c) => ch(c.id).energy)).toEqual([10, 18, 12, 10, 14, 12]);
+  });
+
+  it.each(all)("$id: every option lowers at least one metric (immediate or delayed) and stays within −3..+2", (sc) => {
+    for (const o of sc.options) {
+      const deltas = [...Object.values(o.effects), ...Object.values(o.delayed?.effects ?? {})];
+      expect(deltas.some((d) => d < 0), `${sc.id}${o.id} has no cost`).toBe(true);
+      for (const d of deltas) expect(d).toBeGreaterThanOrEqual(-3), expect(d).toBeLessThanOrEqual(2);
+      expect(o.energy).toBeGreaterThanOrEqual(0);
+      expect(o.energy).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it("every callback refers to a flag some option sets, and every anchor has a reference", () => {
+    const flags = new Set(all.flatMap((s) => s.options.flatMap((o) => (o.flag ? [o.flag] : []))));
+    for (const sc of all) {
+      for (const cb of sc.callbacks) expect(flags.has(cb.flag), `${sc.id} ${cb.flag}`).toBe(true);
+      for (const a of sc.anchors) expect(REFERENCES[a], a).toBeDefined();
     }
   });
 });
 
-describe("initial state", () => {
-  it("starts every value at 5 in week 1", () => {
-    const s = initialState(pl);
-    expect(s.week).toBe(1);
-    expect(s.values).toEqual({ trust: 5, respect: 5, result: 5, roleValue: 5 });
-    expect(s.capsized).toBe(false);
+describe("start and choosing", () => {
+  it("starts with all metrics at 5 and the chapter's Energy", () => {
+    const { state } = startChapter(ch("office_project"));
+    expect(state.metrics).toEqual({ team: 5, standing: 5, result: 5 });
+    expect(state.energy).toBe(10);
+    expect(state.index).toBe(0);
+  });
+
+  it("applies effects, spends Energy and sets flags", () => {
+    const c = ch("office_first");
+    const s = choose(startChapter(c).state, c, "B"); // s04 B: T-2 S+2, energy 0, DISTANT
+    expect(s.metrics).toEqual({ team: 3, standing: 7, result: 5 });
+    expect(s.energy).toBe(18);
+    expect(s.flags).toEqual(["DISTANT"]);
+    const s2 = choose(startChapter(c).state, c, "C"); // energy 2
+    expect(s2.energy).toBe(16);
+  });
+
+  it("only offers affordable options; at 0 Energy only 0-cost options", () => {
+    const c = ch("office_project");
+    const s = { ...startChapter(c).state, energy: 0 };
+    expect(availableOptions(s, c.scenarios[0]!).map((o) => o.id)).toEqual(["A"]);
+    expect(() => choose(s, c, "B")).toThrow();
+    const s2 = { ...s, energy: 2 };
+    expect(availableOptions(s2, c.scenarios[0]!).map((o) => o.id)).toEqual(["A", "C"]);
+  });
+
+  it("falls back to the cheapest options when nothing is affordable (scenario 3 has no 0-cost option)", () => {
+    const c = ch("office_project");
+    const s = at(c, "s03", { energy: 0 });
+    expect(availableOptions(s, c.scenarios[2]!).map((o) => o.id)).toEqual(["A", "D"]);
+    expect(choose(s, c, "A").energy).toBe(0);
+  });
+
+  it("does not allow deciding twice", () => {
+    const c = ch("office_project");
+    const s = choose(startChapter(c).state, c, "A");
+    expect(() => choose(s, c, "A")).toThrow();
   });
 });
 
-describe("applyChoice", () => {
-  it("applies immediate effects and sets the flag", () => {
-    const s = applyChoice(initialState(pl), pl, "A");
-    expect(s.values).toEqual({ trust: 5, respect: 6, result: 7, roleValue: 5 });
-    expect(s.flags).toEqual(["escalated"]);
-    expect(s.history).toHaveLength(1);
-  });
-
-  it("schedules delayed effects without applying them", () => {
-    const s = applyChoice(initialState(pl), pl, "A");
-    expect(s.pending).toEqual([
-      expect.objectContaining({ dueWeek: 3, effects: { roleValue: -3, trust: -1 }, sourceWeek: 1, sourceOptionId: "A" }),
-    ]);
-    expect(s.values.roleValue).toBe(5);
-  });
-
-  it("rejects unknown options and double choices", () => {
-    const s = applyChoice(initialState(pl), pl, "A");
-    expect(() => applyChoice(s, pl, "A")).toThrow();
-    expect(() => applyChoice(initialState(pl), pl, "Z")).toThrow();
-  });
-});
-
-describe("advanceTo / delayed effects", () => {
-  it("delivers the week-1 escalation echo in week 3, not before", () => {
-    let s = applyChoice(initialState(pl), pl, "A");
-    const early = advanceTo(s, 2);
-    expect(early.echoes).toHaveLength(0);
-    expect(early.state.values.roleValue).toBe(5);
-
-    const { state, echoes } = advanceTo(s, 3);
+describe("delayed effects", () => {
+  it("arrive at the start of the next scenario, not before", () => {
+    const c = ch("shop_coordinator");
+    let s = choose(startChapter(c).state, c, "A"); // s17 A: T+1 R+1, delayed S-2 R-1
+    expect(s.metrics).toEqual({ team: 6, standing: 5, result: 6 });
+    const { state, arrivals } = advance(s, c);
+    expect(arrivals).toEqual([expect.objectContaining({ kind: "delayed", effects: { standing: -2, result: -1 }, text: "Next week" })]);
+    expect(state.metrics).toEqual({ team: 6, standing: 3, result: 5 });
+    expect(state.pending).toHaveLength(0);
     s = state;
-    expect(echoes).toHaveLength(1);
-    expect(echoes[0]!.effects).toEqual({ roleValue: -3, trust: -1 });
-    expect(s.values).toEqual({ trust: 4, respect: 6, result: 7, roleValue: 2 });
-    expect(s.pending).toHaveLength(0);
-    expect(s.week).toBe(3);
+    expect(s.index).toBe(1);
   });
 
-  it("delivers week-3 delayed effects in week 6", () => {
-    const s = play(pl, ["B", "A"]);
-    expect(s.week).toBe(6);
-    // B: result -1; wk3 roleValue +2 trust +1. A(wk3): roleValue +1; wk6 result +2
-    expect(s.values).toEqual({ trust: 6, respect: 5, result: 6, roleValue: 8 });
-    expect(s.arrived.map((e) => e.dueWeek)).toEqual([3, 6]);
-  });
-
-  it("does not deliver an effect twice", () => {
-    const s = advanceTo(applyChoice(initialState(pl), pl, "A"), 3).state;
-    const again = advanceTo(s, 3);
-    expect(again.echoes).toHaveLength(0);
-    expect(again.state.values).toEqual(s.values);
+  it("arrive at chapter end when set in the last scenario", () => {
+    const c = ch("office_project");
+    const s = choose(at(c, "s16"), c, "A"); // s16 A: delayed R-2
+    const { state, arrivals } = advance(s, c);
+    expect(state.finished).toBe(true);
+    expect(arrivals[0]!.effects).toEqual({ result: -2 });
   });
 });
 
-describe("variants", () => {
-  const w3 = stepForWeek(pl, 3)!;
-  it("selects the variant for the set flag", () => {
-    expect(stepText(w3, ["escalated"])).toMatch(/headsets/);
-    expect(stepText(w3, ["understood"])).toMatch(/co-moderate/);
+describe("callbacks from earlier flags", () => {
+  it("'set' replaces a value (s08: BLURRED_BOUNDARY makes B Result +1 instead of +2)", () => {
+    const c = ch("office_first");
+    expect(resolveOption(at(c, "s08"), c.scenarios[4]!, "B").effects).toEqual({ team: -1, standing: 1, result: 2 });
+    const r = resolveOption(at(c, "s08", { flags: ["BLURRED_BOUNDARY"] }), c.scenarios[4]!, "B");
+    expect(r.effects).toEqual({ team: -1, standing: 1, result: 1 });
+    expect(r.notes).toHaveLength(1);
   });
-  it("falls back to the default text", () => {
-    expect(stepText(w3, [])).toMatch(/tolerance review/);
-    expect(stepText(w3, ["data"])).toMatch(/tolerance review/);
+
+  it("'add' on all options (s12: HANNAH_CYNIC Team −1 everywhere) and on some (HANNAH_ALLY +1 on C, D)", () => {
+    const c = ch("office_senior");
+    const sc = c.scenarios[1]!;
+    expect(resolveOption(at(c, "s12", { flags: ["HANNAH_CYNIC"] }), sc, "B").effects.team).toBe(-4);
+    expect(resolveOption(at(c, "s12", { flags: ["HANNAH_ALLY"] }), sc, "D").effects.team).toBe(3);
+    expect(resolveOption(at(c, "s12", { flags: ["HANNAH_ALLY"] }), sc, "A").effects.team).toBe(1);
   });
-  it("works through play: overlap and shadow variants", () => {
-    const flS = advanceTo(applyChoice(initialState(fl), fl, "A"), 3).state;
-    expect(stepText(stepForWeek(fl, 3)!, flS.flags)).toMatch(/commenting/);
-    const srS = applyChoice(initialState(sr), sr, "A");
-    expect(stepText(stepForWeek(sr, 3)!, srS.flags)).toMatch(/something better/);
+
+  it("'enter' applies when the scenario starts (s09: DISTANT → Team −1)", () => {
+    const c = ch("office_first");
+    const s8 = choose(at(c, "s08", { flags: ["DISTANT"] }), c, "A");
+    const { state, arrivals } = advance(s8, c);
+    expect(state.index).toBe(5);
+    expect(arrivals.some((a) => a.kind === "enter" && a.effects.team === -1)).toBe(true);
+  });
+
+  it("'addDelayed' adds a later consequence (s25: SHORTCUT_NORM on A)", () => {
+    const c = ch("shop_senior");
+    const s = choose(at(c, "s25", { flags: ["SHORTCUT_NORM"] }), c, "A");
+    expect(s.pending.map((p) => p.effects)).toEqual([{ standing: -2, result: -2 }]);
+  });
+
+  it("flags set earlier in the same chapter change later scenarios when actually played", () => {
+    const c = ch("office_first");
+    let s = choose(startChapter(c).state, c, "A"); // s04 A sets BLURRED_BOUNDARY
+    for (const id of ["A", "C", "C"]) {
+      s = advance(s, c).state;
+      s = choose(s, c, id);
+    } // s05 A, s06 C, s07 C
+    s = advance(s, c).state; // now at s08
+    expect(c.scenarios[s.index]!.id).toBe("s08");
+    expect(resolveOption(s, c.scenarios[s.index]!, "B").effects.result).toBe(1);
   });
 });
 
-describe("capsize rule", () => {
-  it("capsizes when trust drops to 2 via a delayed effect (senior shadow draft)", () => {
-    // A: result +2; wk3 trust -2 -> 3. Then wk3 A, wk6: no trust loss. Need trust <= 2.
-    let s = applyChoice(initialState(sr), sr, "A");
-    s = { ...s, values: { ...s.values, trust: 4 } };
-    const { state } = advanceTo(s, 3);
-    expect(state.values.trust).toBe(2);
-    expect(state.capsized).toBe(true);
+describe("capsizing", () => {
+  it.each(METRIC_KEYS)("capsizes when %s reaches 0 and ends the chapter", (k) => {
+    const c = ch("office_project");
+    const s = { ...startChapter(c).state, metrics: { team: 5, standing: 5, result: 5, [k]: 1 } };
+    const option = c.scenarios[0]!.options.find((o) => (o.effects[k] ?? 0) < 0)!;
+    const after = choose(s, c, option.id);
+    expect(after.metrics[k]).toBe(0);
+    expect(after.capsized).toBe(true);
+    expect(() => advance(after, c)).toThrow();
   });
 
-  it("capsizes when respect drops to 2 via immediate effects", () => {
-    // first_line: D (wk3 respect -1 -> 4), then C in week 3 is trust+1... use senior C escalation: respect -2.
-    let s = applyChoice(initialState(sr), sr, "D");
-    s = advanceTo(s, 3).state;
-    s = { ...s, values: { ...s.values, respect: 4 } };
-    s = applyChoice(s, sr, "C");
-    expect(s.values.respect).toBe(2);
-    expect(s.capsized).toBe(true);
-  });
-
-  it("capsizes in a real first-line playthrough and stops the scenario", () => {
-    // W1 D: trust 3; wk3 respect -1 -> 4. W3 D: result +2; wk6 trust -1 -> 2, respect -1 -> 3.
-    const s = play(fl, ["D", "D", "A"]);
-    expect(s.capsized).toBe(true);
-    expect(s.values.trust).toBe(2);
-    expect(s.history).toHaveLength(2);
-    expect(() => applyChoice(s, fl, "A")).toThrow();
-  });
-
-  it("does not capsize at 3", () => {
-    const s = applyChoice(initialState(fl), fl, "D");
-    expect(s.values.trust).toBe(3);
+  it("a delayed effect can capsize the boat", () => {
+    const c = ch("shop_coordinator");
+    const s = choose({ ...startChapter(c).state, metrics: { team: 5, standing: 2, result: 5 } }, c, "A");
     expect(s.capsized).toBe(false);
+    expect(advance(s, c).state.capsized).toBe(true);
   });
 
-  it("a high result does not save the boat", () => {
-    let s = applyChoice(initialState(pl), pl, "A");
-    s = { ...s, values: { ...s.values, trust: 3, result: 10 } };
-    s = advanceTo(s, 3).state;
-    expect(s.values.result).toBe(10);
-    expect(s.capsized).toBe(true);
+  it("does not capsize at 1, and clamps to 0..10", () => {
+    expect(isCapsized({ team: 1, standing: 1, result: 1 })).toBe(false);
+    expect(clamp(-2)).toBe(0);
+    expect(clamp(13)).toBe(10);
   });
 });
 
-describe("clamping", () => {
-  it("clamps to 0..10", () => {
-    expect(clamp(-3)).toBe(0);
-    expect(clamp(14)).toBe(10);
-    let s = initialState(pl);
-    s = { ...s, values: { ...s.values, result: 9, roleValue: 1 } };
-    s = applyChoice(s, pl, "A");
-    expect(s.values.result).toBe(10);
-    s = advanceTo(s, 3).state;
-    expect(s.values.roleValue).toBe(0);
+describe("full playthrough", () => {
+  it.each(CHAPTERS.map((c) => c.id))("%s can be played to the end with the cheapest options", (id) => {
+    const c = ch(id);
+    let s = startChapter(c).state;
+    while (!s.finished && !s.capsized) {
+      const sc = c.scenarios[s.index]!;
+      const opt = [...availableOptions(s, sc)].sort((a, b) => a.energy - b.energy)[0]!;
+      s = choose(s, c, opt.id);
+      if (s.capsized) break;
+      s = advance(s, c).state;
+    }
+    expect(s.finished || s.capsized).toBe(true);
+    expect(s.energy).toBeGreaterThanOrEqual(0);
   });
 });

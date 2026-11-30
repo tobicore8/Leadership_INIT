@@ -1,0 +1,84 @@
+{
+  "id": "s10",
+  "number": 10,
+  "title": "The Day-15 Overhaul",
+  "competency": "Diagnostic patience, change leadership.",
+  "anchors": [
+    "watkins_2013"
+  ],
+  "you": "Variant: you were hired externally as Team Lead. Today is day 15.",
+  "situation": "The spreadsheet wastes about three hours a week. At your previous employer you built an automated dashboard that is ten times better. You could roll it out next Monday.",
+  "debrief": "Watkins (2013) warns against the action imperative: changing things before understanding why they exist. Note that the cost of Option A appears only later. This is exactly why the trap works in real life.",
+  "floating": false,
+  "cast": [
+    {
+      "id": "team6",
+      "name": "The team",
+      "position": "6 engineers",
+      "details": "Have run their work for years from a home-grown tracking spreadsheet.",
+      "aliases": [
+        "team"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "Roll it out Monday",
+      "effects": {
+        "team": -1,
+        "standing": 1,
+        "result": 1
+      },
+      "energy": 1,
+      "delayed": {
+        "effects": {
+          "standing": -2,
+          "result": -2
+        },
+        "when": "Month-end"
+      },
+      "outcome": "Your boss likes the quick win. At month-end it turns out the spreadsheet fed the cost report for Controlling. Controlling escalates.",
+      "flag": "CONTROLLING_BURNED"
+    },
+    {
+      "id": "B",
+      "label": "Ask \"why\" for 30 days first",
+      "effects": {
+        "team": 2,
+        "standing": -1,
+        "result": -1
+      },
+      "energy": 3,
+      "delayed": {
+        "effects": {
+          "result": 1
+        },
+        "when": "Day 45"
+      },
+      "outcome": "Your boss asks what you're actually doing. You find the Controlling dependency and launch the upgrade together with the team on day 45."
+    },
+    {
+      "id": "C",
+      "label": "Pilot alongside the old spreadsheet",
+      "effects": {
+        "team": -1,
+        "standing": 0,
+        "result": 1
+      },
+      "energy": 2,
+      "outcome": "Two engineers maintain both systems for a month and complain. In week 3 the Controlling dependency shows up before it breaks anything."
+    },
+    {
+      "id": "D",
+      "label": "Leave it alone for six months",
+      "effects": {
+        "team": 1,
+        "standing": -2,
+        "result": -1
+      },
+      "energy": 0
+    }
+  ],
+  "callbacks": []
+}

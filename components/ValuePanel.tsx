@@ -1,21 +1,20 @@
-import type { Values } from "@/lib/types";
-import { VALUE_KEYS } from "@/lib/types";
+import type { Metrics } from "@/lib/types";
+import { METRIC_KEYS } from "@/lib/types";
 import { useLocale } from "./LocaleProvider";
-import { CAPSIZE_THRESHOLD } from "@/lib/engine";
 
-export function ValuePanel({ values, roleValueLabel }: { values: Values; roleValueLabel: string }) {
+const DANGER = 2;
+
+export function ValuePanel({ metrics, energy, maxEnergy }: { metrics: Metrics; energy: number; maxEnergy: number }) {
   const { t } = useLocale();
-  const names = t.valueNames(roleValueLabel);
-  const hints = t.valueHints(roleValueLabel);
   return (
-    <dl className="grid grid-cols-2 gap-3">
-      {VALUE_KEYS.map((k) => {
-        const v = values[k];
-        const danger = (k === "trust" || k === "respect") && v <= CAPSIZE_THRESHOLD + 1;
+    <dl className="grid grid-cols-3 gap-2">
+      {METRIC_KEYS.map((k) => {
+        const v = metrics[k];
+        const danger = v <= DANGER;
         return (
-          <div key={k} className="rounded-lg border border-line bg-card p-3" title={hints[k]}>
-            <dt className="text-sm font-medium text-muted">{names[k]}</dt>
-            <dd className="mt-1 flex items-baseline gap-2">
+          <div key={k} className="rounded-lg border border-line bg-card p-3" title={t.metricHints[k]}>
+            <dt className="text-sm font-medium text-muted">{t.metricNames[k]}</dt>
+            <dd className="mt-1 flex items-baseline gap-1">
               <span className={`text-2xl font-bold tabular-nums ${danger ? "text-down" : ""}`}>{v}</span>
               <span className="text-sm text-muted">/ 10</span>
             </dd>
@@ -25,7 +24,7 @@ export function ValuePanel({ values, roleValueLabel }: { values: Values; roleVal
               aria-valuemin={0}
               aria-valuemax={10}
               aria-valuenow={v}
-              aria-label={names[k]}
+              aria-label={t.metricNames[k]}
             >
               <div
                 className={`h-2 rounded-full transition-all duration-500 ${danger ? "bg-down" : "bg-water"}`}
@@ -35,6 +34,20 @@ export function ValuePanel({ values, roleValueLabel }: { values: Values; roleVal
           </div>
         );
       })}
+      <div className="col-span-3 rounded-lg border border-line bg-card p-3" title={t.energyHint}>
+        <dt className="flex items-baseline justify-between text-sm font-medium text-muted">
+          <span>{t.energy}</span>
+          <span className="font-bold tabular-nums text-ink">
+            {energy} / {maxEnergy}
+          </span>
+        </dt>
+        <dd className="mt-2 flex flex-wrap gap-1" role="meter" aria-valuemin={0} aria-valuemax={maxEnergy} aria-valuenow={energy} aria-label={t.energy}>
+          {Array.from({ length: maxEnergy }, (_, i) => (
+            <span key={i} aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${i < energy ? "bg-accent" : "bg-line"}`} />
+          ))}
+        </dd>
+        <p className="mt-2 text-xs text-muted">{t.energyHint}</p>
+      </div>
     </dl>
   );
 }

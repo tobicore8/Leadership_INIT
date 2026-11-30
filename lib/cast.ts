@@ -1,4 +1,4 @@
-import type { CastMember, Step } from "./types";
+import type { CastMember, Scenario } from "./types";
 
 function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -20,7 +20,7 @@ export function involvedCast(cast: readonly CastMember[], texts: readonly string
   return new Set(cast.filter((m) => castTerms(m).some((term) => mentions(joined, term))).map((m) => m.id));
 }
 
-/** Texts of a step as the player sees it: the shown prompt and all option labels. */
-export function stepTexts(step: Step, shownText: string): string[] {
-  return [shownText, ...step.options.map((o) => o.label)];
+/** Texts of a scenario as the player sees it before deciding: the situation and all options. */
+export function scenarioTexts(sc: Scenario): string[] {
+  return [sc.situation, ...sc.options.flatMap((o) => [o.label, o.description ?? ""])];
 }

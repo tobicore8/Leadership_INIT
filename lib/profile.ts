@@ -2,51 +2,56 @@
 // Stored only in this browser (localStorage). Never sent anywhere, never contains
 // the job description. Pure helpers here; reading/writing storage is in loadProfile/saveProfile.
 import { z } from "zod";
-import type { GameState, Role } from "./types";
+import type { Environment, GameState } from "./types";
 
-export const PROFILE_KEY = "bw-profile-v1";
+// v2: chapters of the leadership_init_v2 game system. Older saved data is ignored.
+export const PROFILE_KEY = "bw-profile-v2";
+const OLD_KEYS = ["bw-profile-v1"];
 export const MAX_RUNS = 20;
 
-const values = z.object({ trust: z.number(), respect: z.number(), result: z.number(), roleValue: z.number() });
-const effects = values.partial();
-const delayedSpec = z.object({ dueWeek: z.number(), effects, echo: z.string() });
+const metrics = z.object({ team: z.number(), standing: z.number(), result: z.number() });
+const effects = metrics.partial();
+const delayedSpec = z.object({ effects, when: z.string() });
 
 const gameStateSchema = z.object({
-  week: z.number(),
-  values,
+  chapterId: z.string(),
+  index: z.number().int().min(0),
+  metrics,
+  energy: z.number().int().min(0),
   flags: z.array(z.string()),
-  pending: z.array(
-    z.object({ dueWeek: z.number(), effects, echo: z.string(), sourceWeek: z.number(), sourceOptionId: z.string() }),
-  ),
+  pending: z.array(z.object({ effects, when: z.string(), scenarioId: z.string(), optionId: z.string() })),
   history: z.array(
     z.object({
-      week: z.number(),
-      stepTitle: z.string(),
+      scenarioId: z.string(),
       optionId: z.string(),
-      label: z.string(),
-      immediate: effects,
-      delayed: delayedSpec.optional(),
+      energy: z.number(),
+      effects,
+      delayed: z.array(delayedSpec),
+      notes: z.array(z.string()),
     }),
   ),
-  arrived: z.array(
-    z.object({ dueWeek: z.number(), echo: z.string(), effects, sourceWeek: z.number(), sourceOptionId: z.string() }),
+  arrivals: z.array(
+    z.object({
+      kind: z.enum(["delayed", "enter"]),
+      effects,
+      text: z.string(),
+      scenarioId: z.string(),
+      optionId: z.string().optional(),
+    }),
   ),
   capsized: z.boolean(),
+  finished: z.boolean(),
 });
 
-const role = z.enum(["project_lead", "first_line", "senior"]);
-
 const savedGameSchema = z.object({
-  role,
-  domain: z.string().max(80).optional(),
+  chapterId: z.string(),
   startedAt: z.string(),
   state: gameStateSchema,
 });
 
 const runSchema = z.object({
   id: z.string(),
-  role,
-  domain: z.string().max(80).optional(),
+  chapterId: z.string(),
   finishedAt: z.string(),
   state: gameStateSchema,
 });
@@ -55,6 +60,8 @@ const profileSchema = z.object({
   name: z.string().max(40).optional(),
   /** Set once the intro video played to the end; the start page then hides it. */
   introSeen: z.boolean().optional(),
+  /** Last chosen work environment on the start page. */
+  environment: z.enum(["office", "shopfloor"]).optional(),
   current: savedGameSchema.optional(),
   runs: z.array(runSchema).default([]),
 });
@@ -99,19 +106,21 @@ export function withCurrent(p: Profile, game: SavedGame | undefined): Profile {
 }
 
 /** Records a finished run (newest first, capped) and clears the game in progress. */
-export function withFinishedRun(
-  p: Profile,
-  run: { role: Role; domain?: string; state: GameState },
-  now: Date = new Date(),
-): Profile {
-  const entry: Run = { id: `${now.getTime()}-${run.role}`, role: run.role, domain: run.domain, finishedAt: now.toISOString(), state: run.state };
+export function withFinishedRun(p: Profile, run: { chapterId: string; state: GameState }, now: Date = new Date()): Profile {
+  const entry: Run = { id: `${now.getTime()}-${run.chapterId}`, chapterId: run.chapterId, finishedAt: now.toISOString(), state: run.state };
   return { ...p, current: undefined, runs: [entry, ...p.runs].slice(0, MAX_RUNS) };
+}
+
+export function withEnvironment(p: Profile, environment: Environment): Profile {
+  return { ...p, environment };
 }
 
 // ---- Browser storage (every access guarded: private mode, blocked storage, previews) ----
 
 export function loadProfile(): Profile {
   try {
+    // Data saved by the earlier game version cannot be resumed; remove it.
+    for (const k of OLD_KEYS) window.localStorage.removeItem(k);
     return parseProfile(window.localStorage.getItem(PROFILE_KEY));
   } catch {
     return EMPTY_PROFILE;
@@ -131,6 +140,7 @@ export function saveProfile(p: Profile): void {
 export function deleteAllData(): void {
   try {
     window.localStorage.removeItem(PROFILE_KEY);
+    for (const k of OLD_KEYS) window.localStorage.removeItem(k);
     window.localStorage.removeItem("bw-locale");
   } catch {
     // ignore
