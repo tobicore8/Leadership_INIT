@@ -32,7 +32,6 @@ export const cs: Strings = {
   continueScenario: (title: string, week: number) => `${title} · týden ${week}`,
   watchIntroAgain: "Přehrát úvod znovu",
   hideIntro: "Skrýt úvod",
-  playIntro: "Přehrát úvodní video",
   welcomeBack: (name?: string) => (name ? `Vítej zpět, ${name}!` : "Vítej zpět!"),
   privacyNote: "Tvůj postup se ukládá jen v tomto prohlížeči na tomto zařízení. Nic se nikam neodesílá.",
   pastRuns: "Tvoje předchozí hry",

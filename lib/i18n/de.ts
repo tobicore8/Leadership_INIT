@@ -32,7 +32,6 @@ export const de: Strings = {
   continueScenario: (title: string, week: number) => `${title} · Woche ${week}`,
   watchIntroAgain: "Intro nochmal ansehen",
   hideIntro: "Intro ausblenden",
-  playIntro: "Einführungsvideo abspielen",
   welcomeBack: (name?: string) => (name ? `Willkommen zurück, ${name}!` : "Willkommen zurück!"),
   privacyNote: "Dein Fortschritt wird nur in diesem Browser auf diesem Gerät gespeichert. Nichts wird irgendwohin gesendet.",
   pastRuns: "Deine bisherigen Durchläufe",

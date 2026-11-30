@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { Profile, Run } from "@/lib/profile";
 import { getScenario } from "@/lib/scenarios";
@@ -180,7 +180,6 @@ export function StartPage({
 function IntroVideo({ video, onEnded }: { video: VideoInfo; onEnded: () => void }) {
   const { t, locale } = useLocale();
   const ref = useRef<HTMLVideoElement>(null);
-  const [started, setStarted] = useState(false);
 
   // Show the subtitles of the current language, also after switching language.
   useEffect(() => {
@@ -190,19 +189,19 @@ function IntroVideo({ video, onEnded }: { video: VideoInfo; onEnded: () => void 
       const track = tracks[i]!;
       track.mode = track.language === locale ? "showing" : "disabled";
     }
-  }, [locale, started]);
+  }, [locale]);
 
+  // The browser's own player: still image (poster) with its native play button, no autoplay.
+  // Playback is started only by the browser's controls; no script calls play(), which Safari can refuse.
   return (
-    <figure className="relative mx-auto mt-3 max-w-3xl overflow-hidden rounded-xl border border-line bg-black shadow-sm">
-      {/* Still image with a play button; no autoplay. Controls appear once playing. */}
+    <figure className="mx-auto mt-3 max-w-3xl overflow-hidden rounded-xl border border-line bg-black shadow-sm">
       <video
         ref={ref}
-        controls={started}
+        controls
         preload="metadata"
         poster={video.poster}
         playsInline
         onEnded={onEnded}
-        onPlay={() => setStarted(true)}
         className="block aspect-video w-full"
         aria-label={t.videoTitle}
       >
@@ -211,23 +210,6 @@ function IntroVideo({ video, onEnded }: { video: VideoInfo; onEnded: () => void 
           <track key={l} kind="subtitles" srcLang={l} src={`/video/intro.${l}.vtt`} label={l.toUpperCase()} default={l === locale} />
         ))}
       </video>
-      {!started && (
-        <button
-          type="button"
-          onClick={() => {
-            setStarted(true);
-            void ref.current?.play();
-          }}
-          aria-label={t.playIntro}
-          className="group absolute inset-0 flex items-center justify-center"
-        >
-          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform group-hover:scale-105">
-            <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true">
-              <path d="M8 5v14l11-7z" fill="var(--color-water)" />
-            </svg>
-          </span>
-        </button>
-      )}
     </figure>
   );
 }
