@@ -9,7 +9,7 @@ Hackathon MVP "Boot & Wasser": a role-adaptive leadership dilemma simulator. Dem
 ## Stack (keep it boring)
 - Next.js App Router, TypeScript strict, Tailwind v4, zod, @anthropic-ai/sdk, Vitest. Gemini is called with plain fetch (no SDK).
 - Ask before adding dependencies beyond: next, react, react-dom, typescript, tailwindcss, @tailwindcss/postcss, zod, vitest, @anthropic-ai/sdk, @types/*.
-- No database, auth, analytics or tracking. State lives in the browser. No `next/font/google` (breaks offline builds).
+- No database, auth, analytics or tracking. State lives in the browser; an optional name, the game in progress and finished runs are kept in `localStorage` only (`lib/profile.ts`, validated with zod, "Delete my data" on the start page). Never store the job description. No `next/font/google` (breaks offline builds).
 
 ## Architecture rules
 - `lib/engine.ts` stays pure and deterministic: no React, no network, no randomness. Values 0–10, start 5. Capsize when trust ≤ 2 or respect ≤ 2 (checked after immediate and delayed effects).

@@ -40,6 +40,14 @@ Without a key, the app uses the offline keyword classifier. The role can always 
 
 The UI and all scenario texts are available in English, Czech and German (switch top right; default follows the browser language, the choice is remembered in that browser). Scenario numbers exist only once in `content/scenarios/*.json`; translations in `content/scenarios/i18n/<locale>/` contain texts only, so they cannot change the game logic. Tests check that every translation is complete. The Czech texts were translated without a native-speaker review.
 
+## Saved progress (this device only)
+
+There are no accounts. An optional first name, the game in progress and the last 20 finished runs are saved in the browser's `localStorage` on this device only — never sent anywhere, and the job description is never saved. Returning players see "Welcome back", can continue where they left off and reopen past debriefs. "Delete my data" on the start page removes everything. For a shared demo laptop, delete the data before handing it over.
+
+## Intro video (optional)
+
+Put the video at `public/video/intro.mp4` and, if you have subtitles, `public/video/intro.en.vtt`, `intro.cs.vtt`, `intro.de.vtt`. Then run `npm run build` again. The start page shows the video (no autoplay; subtitles in the current language). Without the file, it shows an "Intro video coming soon" placeholder. Keep the file small (≤ 60 s, a few MB); it is served from the laptop, so it works offline.
+
 ## Running offline (demo laptop)
 
 Everything except the AI intake works without network: scenarios, samples and fonts are bundled.
@@ -80,7 +88,7 @@ components/                screens, boat visual, value panel
 
 | Time | Do | Say |
 | --- | --- | --- |
-| 0:00 | Start screen, click **Start**. | "Every new leader sits in this boat. The team is the water." |
+| 0:00 | Start page: congratulations, why the first weeks are hard, what the simulator does. Click **Start**. | "Every new leader sits in this boat. The team is the water." |
 | 0:10 | Click **Try an example: Project lead**, then **Analyze**. | "Paste a job description. The role is detected — project lead, no formal authority — with reasons. You can override it." |
 | 0:25 | **Play this scenario.** Week 1: *Hana blocks the first VR review.* Choose **A — Escalate to the sponsor**. | "The obvious move. Result +2, respect +1. Looks great." |
 | 0:40 | **Continue** → week 3 echo appears. | "Two weeks later: what you didn't see. Influence −3, trust −1. Hana's team now has 'headset problems'." |

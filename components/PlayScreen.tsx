@@ -15,17 +15,33 @@ import { Button, Card } from "./ui";
 
 type Phase = { kind: "decide" } | { kind: "result"; choice: Choice } | { kind: "echo"; echoes: Echo[] };
 
+/** Where to pick up a saved game: show the result of this week's choice if it was already made. */
+function resumePhase(state: GameState): Phase {
+  const decided = state.history.find((c) => c.week === state.week);
+  return decided ? { kind: "result", choice: decided } : { kind: "decide" };
+}
+
 export function PlayScreen({
   scenario,
   context,
+  initial,
+  onProgress,
   onFinish,
 }: {
   scenario: Scenario;
   context: FillContext;
+  /** A saved game to resume; omitted for a new game. */
+  initial?: GameState;
+  /** Called after every change so the game can be saved on this device. */
+  onProgress?: (state: GameState) => void;
   onFinish: (state: GameState) => void;
 }) {
-  const [state, setState] = useState<GameState>(() => initialState(scenario));
-  const [phase, setPhase] = useState<Phase>({ kind: "decide" });
+  const [state, setState] = useState<GameState>(() => initial ?? initialState(scenario));
+  const [phase, setPhase] = useState<Phase>(() => (initial ? resumePhase(initial) : { kind: "decide" }));
+
+  useEffect(() => {
+    onProgress?.(state);
+  }, [state]);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const { t, locale } = useLocale();
   const fill = (s: string) => fillText(s, scenario.role, context, locale);

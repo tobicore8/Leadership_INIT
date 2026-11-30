@@ -17,12 +17,14 @@ export function DebriefCard({
   context,
   onReplay,
   onAnotherRole,
+  onHome,
 }: {
   scenario: Scenario;
   state: GameState;
   context: FillContext;
   onReplay: () => void;
   onAnotherRole: () => void;
+  onHome: () => void;
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
@@ -112,6 +114,9 @@ export function DebriefCard({
           <Button onClick={onReplay}>{t.replay}</Button>
           <Button variant="secondary" onClick={onAnotherRole}>
             {t.tryAnotherRole}
+          </Button>
+          <Button variant="secondary" onClick={onHome}>
+            {t.backHome}
           </Button>
         </div>
       </div>
