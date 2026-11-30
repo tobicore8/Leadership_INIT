@@ -1,11 +1,57 @@
-# Boot & Wasser (working title)
+# Boot & Wasser
 
 > 水能载舟，亦能覆舟 — Water can carry the boat, but it can also capsize it.
 > The team is the water. The leader is the boat.
 
-A role-adaptive dilemma simulator for people moving into a leadership role: project leads without formal authority, new first-line team leads, and senior managers who lead leaders. Built for the Škoda Auto × 42 Prague Hackathon (3–4 Dec 2026). The game design, scenarios and numbers come from [`docs/KONZEPT.md`](docs/KONZEPT.md) (German).
+A dilemma simulator for people moving into a leadership role. Players face realistic decisions from their first weeks as a leader and see how their team responds, including consequences that only show up weeks later. Built for the Škoda Auto × 42 Prague Hackathon (3–4 December 2026). The game design is based on [`docs/KONZEPT.md`](docs/KONZEPT.md) (German).
 
-No database, no accounts, no tracking, no AI calls. The app makes no requests to external services. There is no score or grade.
+## Why we built it
+
+Stepping into leadership is one of the hardest career transitions, and most people do it without practice:
+
+- In a CCL study of 295 first-time managers, "leading people and showing authority" was the most common challenge (59%), and 58% had received no training at all (Gentry, Logan & Tonidandel, 2014).
+- New leaders tend to confuse leadership with control and underestimate how much they depend on people they have no formal authority over (Hill, 2007).
+- Leading leaders requires different work values again, and few companies offer programmes for that second step (Charan, Drotter & Noel, 2011).
+- Project leads without formal authority ("lateral leadership") get almost no dedicated training, even though large organisations such as the Volkswagen Group run project careers alongside management careers.
+
+Existing tools mostly train a single conversation (AI role-play), give advice in the moment (coaching) or simulate business numbers (business simulations). What is missing is a safe place to practise **relationship decisions whose consequences unfold over weeks**, which is exactly where new leaders struggle: people systematically underestimate delays in dynamic systems (Sterman, 1989).
+
+## What it does
+
+1. **Pick where you are.** The start page asks "Where are you right now?" with three roles, each with its core conflict:
+   - *Project lead without formal authority*: get things done without being able to tell anyone what to do.
+   - *New team lead*: yesterday one of the team, today its leader, and old friendships get in the way.
+   - *Leader of leaders*: your impact runs through other leaders, and it is tempting to compete with your own team.
+2. **Decide.** Each scenario has three decisions (week 1, 3 and 6) with three or four options. None of them is clearly right.
+3. **See the effects.** Four values change: **Trust**, **Respect**, **Result** and a role-specific value (**Influence**, **Fairness** or **Pipeline**). Some effects are immediate; others stay hidden and surface weeks later as "What you didn't see".
+4. **Watch the boat.** The water level shows trust, the waves show falling respect, and the tilt shows the gap between result and trust. If trust or respect falls to 2 or below, the boat capsizes. A high result does not save it: that is the core message.
+5. **Reflect.** A debrief shows the full causal chain of your choices (including the hidden effects), what research says, a counter-perspective, a question for your own job and the Volkswagen Group Essential that was at stake.
+6. **Try again.** There is no grade and no single right answer. Practice with permitted mistakes works better than theory (error management training, Keith & Frese, 2008), so players can replay, try another path and reopen past debriefs.
+
+## What we built
+
+- **Three scenarios**, one per role: *The VR Review* (project lead), *Lunch with Marek* (new team lead), *The Shadow Draft* (leader of leaders). Each has delayed consequences and situation texts that change based on earlier choices.
+- **A deterministic game engine** (`lib/engine.ts`): same choices, same outcome; covered by unit tests.
+- **Boat-and-water visual** in SVG/CSS that reacts to the four values, including a capsize animation (respects reduced-motion settings).
+- **"Who's who" panel** with the people in each scenario; the ones involved in the current decision are highlighted.
+- **Three languages**: English, Czech and German, switchable at any time.
+- **Intro video** with subtitles in all three languages.
+- **Progress saved on the device**: continue where you left off, see past runs, delete everything with one click.
+
+## Design decisions
+
+- **No grade, no ranking.** The simulator is a practice tool, not an assessment. Results are never used to evaluate, select or promote people; otherwise the system could count as high-risk AI under Annex III no. 4 of the EU AI Act.
+- **No AI, no accounts, no tracking.** The app makes no requests to external services. Progress stays in the browser on the player's device. No emotion, voice or face analysis.
+- **Works offline.** Everything, including the video, is bundled, so the demo runs reliably on a laptop without network.
+- **Content separate from logic.** Scenario texts and numbers live in JSON files, so new scenarios and translations need no code changes (see [`docs/SCENARIOS_FOR_EDITING.md`](docs/SCENARIOS_FOR_EDITING.md)).
+- **No Škoda logos or brand assets.**
+
+## What could come next
+
+- A scenario library per role covering 10–12 weeks, plus topics such as performance conversations, leading upwards or a mentor joker.
+- A small-group mode where three people decide together.
+- Impact measurement, e.g. a situational judgement test before and after, and self-efficacy.
+- Integration into Škoda Academy onboarding for new leaders, with company sign-in where results remain visible only to the player.
 
 ## Setup
 
