@@ -1,8 +1,9 @@
 import type { Effects, ValueKey } from "@/lib/types";
 import { VALUE_KEYS } from "@/lib/types";
-import { t } from "@/lib/strings";
+import { useLocale } from "./LocaleProvider";
 
 export function EffectChips({ effects, roleValueLabel }: { effects: Effects; roleValueLabel: string }) {
+  const { t } = useLocale();
   const names = t.valueNames(roleValueLabel);
   const entries = VALUE_KEYS.filter((k) => effects[k] !== undefined && effects[k] !== 0).map(
     (k) => [k, effects[k] as number] as [ValueKey, number],

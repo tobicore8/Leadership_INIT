@@ -1,7 +1,10 @@
-import { t } from "@/lib/strings";
+"use client";
+
+import { useLocale } from "./LocaleProvider";
 import { Button } from "./ui";
 
 export function StartScreen({ onStart }: { onStart: () => void }) {
+  const { t } = useLocale();
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 py-16 text-center">
       <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{t.appTitle}</h1>

@@ -1,7 +1,9 @@
-// All UI strings. Add another locale by copying `en` and translating.
-import type { Role, ValueKey } from "./types";
+// English UI strings. Other locales implement the same `Strings` type.
+import type { ReasonKey } from "../intake";
+import type { Role, ValueKey } from "../types";
 
 export const en = {
+  languageNav: "Language",
   appTitle: "Boot & Wasser",
   proverbOriginal: "水能载舟，亦能覆舟",
   proverb: "Water can carry the boat, but it can also capsize it.",
@@ -25,6 +27,32 @@ export const en = {
   overrideRole: "Not right? Choose the role yourself:",
   chooseRole: "Or choose the role yourself:",
   play: "Play this scenario",
+  keywordReasons: {
+    projectTitle: "Title is a project role",
+    noAuthority: "No disciplinary authority",
+    crossFunctional: "Cross-functional coordination",
+    stakeholders: "Works through stakeholders",
+    steering: "Reports to a steering committee",
+    milestones: "Milestone-driven work",
+    lateral: "Lateral leadership",
+    teamLeadTitle: "Title is team lead",
+    disciplinary: "Has disciplinary responsibility",
+    directReports: "Has direct reports",
+    leadsTeamOf: "Leads a team of individual contributors",
+    reviews: "Conducts performance reviews",
+    supervisor: "First-line supervision",
+    headTitle: "Title is head of department",
+    managersReport: "Managers report to this role",
+    leadsLeaders: "Leads other leaders",
+    succession: "Succession planning",
+    developsManagers: "Develops managers",
+  } satisfies Record<ReasonKey, string>,
+  noSignals: "No clear signals found; please choose the role yourself.",
+  defaultDomain: {
+    project_lead: "exterior design",
+    first_line: "interior design",
+    senior: "design",
+  } satisfies Record<Role, string>,
   back: "Back",
 
   roleNames: {
@@ -88,4 +116,3 @@ export const en = {
 };
 
 export type Strings = typeof en;
-export const t: Strings = en;

@@ -4,12 +4,12 @@
 // Job descriptions are not stored or logged.
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { isLocale } from "@/lib/i18n";
 import { classifyByKeywords, MAX_JOB_TEXT, type IntakeResponse, type IntakeResult } from "@/lib/intake";
 import {
   AI_TIMEOUT_MS,
   classifyWithGemini,
   DEFAULT_ANTHROPIC_MODEL,
-  LANGUAGE_NAMES,
   modelOutputSchema,
   normalizeModelOutput,
   systemPrompt,
@@ -40,14 +40,14 @@ export async function POST(req: Request): Promise<Response> {
   try {
     const body = (await req.json()) as { text?: unknown; locale?: unknown };
     text = typeof body?.text === "string" ? body.text : "";
-    if (typeof body?.locale === "string" && body.locale in LANGUAGE_NAMES) lang = body.locale as ReasonLanguage;
+    if (isLocale(body?.locale)) lang = body.locale;
   } catch {
     return Response.json({ error: "Invalid JSON body" }, { status: 400 });
   }
   text = text.slice(0, MAX_JOB_TEXT).trim();
   if (!text) return Response.json({ error: "Missing text" }, { status: 400 });
 
-  const fallback = (): Response => Response.json({ ...classifyByKeywords(text), source: "keywords" } satisfies IntakeResponse);
+  const fallback = (): Response => Response.json({ ...classifyByKeywords(text, lang), source: "keywords" } satisfies IntakeResponse);
   const geminiKey = process.env.GEMINI_API_KEY;
   const anthropicKey = process.env.ANTHROPIC_API_KEY;
   if (!geminiKey && !anthropicKey) return fallback();

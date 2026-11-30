@@ -1,9 +1,10 @@
 import type { Values } from "@/lib/types";
 import { VALUE_KEYS } from "@/lib/types";
-import { t } from "@/lib/strings";
+import { useLocale } from "./LocaleProvider";
 import { CAPSIZE_THRESHOLD } from "@/lib/engine";
 
 export function ValuePanel({ values, roleValueLabel }: { values: Values; roleValueLabel: string }) {
+  const { t } = useLocale();
   const names = t.valueNames(roleValueLabel);
   const hints = t.valueHints(roleValueLabel);
   return (

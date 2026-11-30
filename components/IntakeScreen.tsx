@@ -3,20 +3,22 @@
 import { useState } from "react";
 import { z } from "zod";
 import { classifyByKeywords, intakeSchema, MAX_JOB_TEXT, type IntakeResponse } from "@/lib/intake";
-import { t } from "@/lib/strings";
+import type { Locale } from "@/lib/i18n";
+import { useLocale } from "./LocaleProvider";
 import type { Role } from "@/lib/types";
 import { ROLES } from "@/lib/types";
+import type { Samples } from "@/lib/samples";
 import { Button, Card } from "./ui";
 
 /** Calls the intake API; falls back to the local keyword classifier if offline or on any error. */
-export async function analyzeJobText(text: string): Promise<IntakeResponse> {
+export async function analyzeJobText(text: string, locale: Locale): Promise<IntakeResponse> {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
     const res = await fetch("/api/intake", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({ text, locale }),
       signal: controller.signal,
     });
     clearTimeout(timer);
@@ -24,7 +26,7 @@ export async function analyzeJobText(text: string): Promise<IntakeResponse> {
     const data = intakeSchema.extend({ source: z.enum(["ai", "keywords"]) }).parse(await res.json());
     return data;
   } catch {
-    return { ...classifyByKeywords(text), source: "keywords" };
+    return { ...classifyByKeywords(text, locale), source: "keywords" };
   }
 }
 
@@ -34,11 +36,12 @@ export function IntakeScreen({
   onPlay,
   onBack,
 }: {
-  samples: Record<Role, string>;
+  samples: Samples;
   initialRole?: Role;
   onPlay: (role: Role, domain: string | null) => void;
   onBack: () => void;
 }) {
+  const { t, locale } = useLocale();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<IntakeResponse | null>(null);
@@ -47,7 +50,7 @@ export function IntakeScreen({
   async function analyze() {
     setBusy(true);
     try {
-      const r = await analyzeJobText(text);
+      const r = await analyzeJobText(text, locale);
       setResult(r);
       setRole(r.role);
     } finally {
@@ -83,7 +86,7 @@ export function IntakeScreen({
               variant="secondary"
               className="!px-3 !py-1.5 !text-sm"
               onClick={() => {
-                setText(samples[r]);
+                setText(samples[locale][r]);
                 setResult(null);
               }}
             >

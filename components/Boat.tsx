@@ -1,6 +1,6 @@
 // Boat & water visual. Inline SVG + CSS transitions, no image files.
 // Water level = trust, tilt = (result − trust), wave height = falling respect.
-import { t } from "@/lib/strings";
+import { useLocale } from "./LocaleProvider";
 import type { Values } from "@/lib/types";
 
 const W = 320;
@@ -32,6 +32,7 @@ function wavePath(amp: number, phase: number): string {
 }
 
 export function Boat({ values, capsized }: { values: Values; capsized: boolean }) {
+  const { t } = useLocale();
   const y = surfaceY(values.trust);
   const amp = waveAmp(values.respect);
   const tilt = tiltDeg(values.result, values.trust);

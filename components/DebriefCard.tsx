@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { fillText, type FillContext } from "@/lib/fill";
-import { t } from "@/lib/strings";
+import { findOption } from "@/lib/scenarios";
+import { useLocale } from "./LocaleProvider";
 import type { GameState, Scenario } from "@/lib/types";
 import { Boat } from "./Boat";
 import { CastPanel } from "./CastPanel";
@@ -25,7 +26,8 @@ export function DebriefCard({
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => headingRef.current?.focus(), []);
-  const fill = (s: string) => fillText(s, scenario.role, context);
+  const { t, locale } = useLocale();
+  const fill = (s: string) => fillText(s, scenario.role, context, locale);
   const d = scenario.debrief;
 
   return (
@@ -49,13 +51,15 @@ export function DebriefCard({
           <ol className="mt-3 flex flex-col gap-4">
             {state.history.map((c) => {
               const arrived = state.arrived.find((e) => e.sourceWeek === c.week);
+              // Texts from the current-language scenario (language may have changed since playing).
+              const { step, option } = findOption(scenario, c.week, c.optionId);
               return (
                 <li key={c.week} className="border-l-4 border-line pl-3">
                   <p className="text-sm font-semibold text-muted">
-                    {t.week(c.week)} · {fill(c.stepTitle)}
+                    {t.week(c.week)} · {fill(step?.title ?? c.stepTitle)}
                   </p>
                   <p className="font-semibold">
-                    {c.optionId}: {fill(c.label)}
+                    {c.optionId}: {fill(option?.label ?? c.label)}
                   </p>
                   <div className="mt-1.5">
                     <EffectChips effects={c.immediate} roleValueLabel={scenario.roleValueLabel} />
@@ -65,7 +69,7 @@ export function DebriefCard({
                       <p className="text-sm font-medium text-muted">
                         {arrived ? t.hiddenArrivedIn(c.delayed.dueWeek) : t.hiddenNeverArrived(c.delayed.dueWeek)}
                       </p>
-                      <p className="italic">{fill(c.delayed.echo)}</p>
+                      <p className="italic">{fill(option?.delayed?.echo ?? c.delayed.echo)}</p>
                       <div className="mt-1.5">
                         <EffectChips effects={c.delayed.effects} roleValueLabel={scenario.roleValueLabel} />
                       </div>

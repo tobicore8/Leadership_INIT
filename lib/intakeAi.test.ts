@@ -28,12 +28,12 @@ describe("normalizeModelOutput", () => {
 describe("classifyWithGemini", () => {
   it("parses the JSON text of the first candidate and sends the key as a header", async () => {
     const fetchImpl = geminiResponse({ candidates: [{ content: { parts: [{ text: JSON.stringify(good) }] } }] });
-    const r = await classifyWithGemini("job", "de", { apiKey: "k", model: "m", fetchImpl });
+    const r = await classifyWithGemini("job", "en", { apiKey: "k", model: "m", fetchImpl });
     expect(r.role).toBe("senior");
     const [url, init] = (fetchImpl as unknown as ReturnType<typeof vi.fn>).mock.calls[0]!;
     expect(String(url)).toContain("/models/m:generateContent");
     expect((init as RequestInit).headers).toMatchObject({ "x-goog-api-key": "k" });
-    expect(String((init as RequestInit).body)).toContain("German");
+    expect(String((init as RequestInit).body)).toContain("English");
   });
   it("throws on HTTP errors and empty candidates so the route falls back", async () => {
     await expect(classifyWithGemini("job", "en", { apiKey: "k", fetchImpl: geminiResponse({}, 403) })).rejects.toThrow();

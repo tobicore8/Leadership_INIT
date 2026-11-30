@@ -1,5 +1,6 @@
 // Intake types, schema (KONZEPT.md section 6) and the offline keyword classifier.
 import { z } from "zod";
+import { getStrings, type Locale } from "./i18n";
 import type { Role } from "./types";
 
 export const intakeSchema = z.object({
@@ -24,31 +25,51 @@ interface Signal {
   role: Role;
   pattern: RegExp;
   weight: number;
-  reason: string;
+  reason: ReasonKey;
 }
+
+export type ReasonKey =
+  | "projectTitle"
+  | "noAuthority"
+  | "crossFunctional"
+  | "stakeholders"
+  | "steering"
+  | "milestones"
+  | "lateral"
+  | "teamLeadTitle"
+  | "disciplinary"
+  | "directReports"
+  | "leadsTeamOf"
+  | "reviews"
+  | "supervisor"
+  | "headTitle"
+  | "managersReport"
+  | "leadsLeaders"
+  | "succession"
+  | "developsManagers";
 
 const SIGNALS: Signal[] = [
   // Project lead (lateral leadership)
-  { role: "project_lead", pattern: /\bproject (manager|lead|leader)\b/i, weight: 3, reason: "Title is a project role" },
-  { role: "project_lead", pattern: /\b(without|no) (disciplinary|formal|line) (responsibility|authority)\b/i, weight: 4, reason: "No disciplinary authority" },
-  { role: "project_lead", pattern: /\bcross[- ]functional\b/i, weight: 2, reason: "Cross-functional coordination" },
-  { role: "project_lead", pattern: /\bstakeholders?\b/i, weight: 1, reason: "Works through stakeholders" },
-  { role: "project_lead", pattern: /\bsteering (committee|board)\b/i, weight: 1, reason: "Reports to a steering committee" },
-  { role: "project_lead", pattern: /\bmilestones?\b/i, weight: 1, reason: "Milestone-driven work" },
-  { role: "project_lead", pattern: /\blateral(ly)?\b/i, weight: 2, reason: "Lateral leadership" },
+  { role: "project_lead", pattern: /\bproject (manager|lead|leader)\b/i, weight: 3, reason: "projectTitle" },
+  { role: "project_lead", pattern: /\b(without|no) (disciplinary|formal|line) (responsibility|authority)\b/i, weight: 4, reason: "noAuthority" },
+  { role: "project_lead", pattern: /\bcross[- ]functional\b/i, weight: 2, reason: "crossFunctional" },
+  { role: "project_lead", pattern: /\bstakeholders?\b/i, weight: 1, reason: "stakeholders" },
+  { role: "project_lead", pattern: /\bsteering (committee|board)\b/i, weight: 1, reason: "steering" },
+  { role: "project_lead", pattern: /\bmilestones?\b/i, weight: 1, reason: "milestones" },
+  { role: "project_lead", pattern: /\blateral(ly)?\b/i, weight: 2, reason: "lateral" },
   // First-line team lead
-  { role: "first_line", pattern: /\bteam lead(er)?\b(?!s)/i, weight: 3, reason: "Title is team lead" },
-  { role: "first_line", pattern: /(?<!(without|no) )\bdisciplinary (responsibility|authority)\b/i, weight: 2, reason: "Has disciplinary responsibility" },
-  { role: "first_line", pattern: /\bdirect reports?\b/i, weight: 2, reason: "Has direct reports" },
-  { role: "first_line", pattern: /\blead a team of \d+/i, weight: 2, reason: "Leads a team of individual contributors" },
-  { role: "first_line", pattern: /\b(performance|annual) reviews?\b/i, weight: 1, reason: "Conducts performance reviews" },
-  { role: "first_line", pattern: /\b(supervisor|first[- ]line)\b/i, weight: 2, reason: "First-line supervision" },
+  { role: "first_line", pattern: /\bteam lead(er)?\b(?!s)/i, weight: 3, reason: "teamLeadTitle" },
+  { role: "first_line", pattern: /(?<!(without|no) )\bdisciplinary (responsibility|authority)\b/i, weight: 2, reason: "disciplinary" },
+  { role: "first_line", pattern: /\bdirect reports?\b/i, weight: 2, reason: "directReports" },
+  { role: "first_line", pattern: /\blead a team of \d+/i, weight: 2, reason: "leadsTeamOf" },
+  { role: "first_line", pattern: /\b(performance|annual) reviews?\b/i, weight: 1, reason: "reviews" },
+  { role: "first_line", pattern: /\b(supervisor|first[- ]line)\b/i, weight: 2, reason: "supervisor" },
   // Senior manager (leads leaders)
-  { role: "senior", pattern: /\bhead of (department|division)\b|\bdepartment head\b/i, weight: 3, reason: "Title is head of department" },
-  { role: "senior", pattern: /\b(team leaders|managers|team leads)\b(?= (report|who report)|.{0,40}\breport)/i, weight: 3, reason: "Managers report to this role" },
-  { role: "senior", pattern: /\blead(s|ing)? (\w+ )?(team leaders|managers|team leads|leaders)\b/i, weight: 4, reason: "Leads other leaders" },
-  { role: "senior", pattern: /\bsuccession\b/i, weight: 2, reason: "Succession planning" },
-  { role: "senior", pattern: /\bdevelop(ing)? (your |the )?(managers|leaders|team leaders)\b/i, weight: 2, reason: "Develops managers" },
+  { role: "senior", pattern: /\bhead of (department|division)\b|\bdepartment head\b/i, weight: 3, reason: "headTitle" },
+  { role: "senior", pattern: /\b(team leaders|managers|team leads)\b(?= (report|who report)|.{0,40}\breport)/i, weight: 3, reason: "managersReport" },
+  { role: "senior", pattern: /\blead(s|ing)? (\w+ )?(team leaders|managers|team leads|leaders)\b/i, weight: 4, reason: "leadsLeaders" },
+  { role: "senior", pattern: /\bsuccession\b/i, weight: 2, reason: "succession" },
+  { role: "senior", pattern: /\bdevelop(ing)? (your |the )?(managers|leaders|team leaders)\b/i, weight: 2, reason: "developsManagers" },
 ];
 
 const STAKEHOLDER_TERMS = [
@@ -86,13 +107,15 @@ export function extractStakeholders(text: string): string[] {
 }
 
 /** Deterministic offline classifier. Used when the AI is unavailable or fails. */
-export function classifyByKeywords(text: string): IntakeResult {
+export function classifyByKeywords(text: string, locale: Locale = "en"): IntakeResult {
+  const t = getStrings(locale);
   const scores: Record<Role, number> = { project_lead: 0, first_line: 0, senior: 0 };
-  const reasons: Record<Role, string[]> = { project_lead: [], first_line: [], senior: [] };
+  const reasons: Record<Role, Set<ReasonKey>> = { project_lead: new Set(), first_line: new Set(), senior: new Set() };
   for (const s of SIGNALS) {
-    if (s.pattern.test(text)) {
+    // Signals in several languages can share a reason; each reason counts once.
+    if (!reasons[s.role].has(s.reason) && s.pattern.test(text)) {
       scores[s.role] += s.weight;
-      reasons[s.role].push(s.reason);
+      reasons[s.role].add(s.reason);
     }
   }
 
@@ -105,7 +128,7 @@ export function classifyByKeywords(text: string): IntakeResult {
   return {
     role,
     confidence,
-    reasons: total === 0 ? ["No clear signals found; please choose the role yourself."] : reasons[role].slice(0, 4),
+    reasons: total === 0 ? [t.noSignals] : [...reasons[role]].slice(0, 4).map((k) => t.keywordReasons[k]),
     context: {
       domain: extractDomain(text),
       team_size: extractTeamSize(text),

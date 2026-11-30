@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { advanceTo, applyChoice, initialState, nextWeek, stepForWeek, stepText } from "@/lib/engine";
 import { fillText, type FillContext } from "@/lib/fill";
-import { t } from "@/lib/strings";
+import { findOption } from "@/lib/scenarios";
+import { useLocale } from "./LocaleProvider";
 import type { Choice, Echo, GameState, Scenario } from "@/lib/types";
 import { involvedCast, stepTexts } from "@/lib/cast";
 import { Boat } from "./Boat";
@@ -26,7 +27,11 @@ export function PlayScreen({
   const [state, setState] = useState<GameState>(() => initialState(scenario));
   const [phase, setPhase] = useState<Phase>({ kind: "decide" });
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const fill = (s: string) => fillText(s, scenario.role, context);
+  const { t, locale } = useLocale();
+  const fill = (s: string) => fillText(s, scenario.role, context, locale);
+  // Look texts up in the current-language scenario, so switching language mid-game works.
+  const labelOf = (c: Choice) => findOption(scenario, c.week, c.optionId).option?.label ?? c.label;
+  const echoOf = (e: Echo) => findOption(scenario, e.sourceWeek, e.sourceOptionId).option?.delayed?.echo ?? e.echo;
 
   // Move keyboard/screen-reader focus to the new content on every phase change.
   useEffect(() => {
@@ -41,9 +46,9 @@ export function PlayScreen({
     phase.kind === "decide" && step
       ? stepTexts(step, stepText(step, state.flags))
       : phase.kind === "result"
-        ? [phase.choice.label]
+        ? [labelOf(phase.choice)]
         : phase.kind === "echo"
-          ? phase.echoes.map((e) => e.echo)
+          ? phase.echoes.map(echoOf)
           : [];
   const involved = involvedCast(scenario.cast, visibleTexts.map(fill));
 
@@ -120,7 +125,7 @@ export function PlayScreen({
             <h2 ref={headingRef} tabIndex={-1} className="text-sm font-semibold uppercase tracking-wide text-accent outline-none">
               {t.yourChoice} · {t.week(phase.choice.week)}
             </h2>
-            <p className="mt-2 text-xl font-semibold">{fill(phase.choice.label)}</p>
+            <p className="mt-2 text-xl font-semibold">{fill(labelOf(phase.choice))}</p>
             <p className="mt-4 text-sm font-medium text-muted">{t.immediateEffects}</p>
             <div className="mt-2">
               {Object.keys(phase.choice.immediate).length > 0 ? (
@@ -147,7 +152,7 @@ export function PlayScreen({
               <ul className="mt-3 flex flex-col gap-3">
                 {phase.echoes.map((e, i) => (
                   <li key={i} className="border-l-4 border-water pl-3">
-                    <p className="italic">{fill(e.echo)}</p>
+                    <p className="italic">{fill(echoOf(e))}</p>
                     <div className="mt-1.5">
                       <EffectChips effects={e.effects} roleValueLabel={scenario.roleValueLabel} />
                     </div>
@@ -177,6 +182,7 @@ export function PlayScreen({
 }
 
 function CapsizeNote() {
+  const { t } = useLocale();
   return (
     <div role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-down">
       <p className="font-bold">{t.capsizedTitle}</p>

@@ -1,14 +1,15 @@
 // Server-only: AI classification of a job description (Gemini or Claude).
 // The model only classifies and extracts context; it never computes consequences.
 import { z } from "zod";
+import type { Locale } from "./i18n";
 import { intakeSchema, type IntakeResult } from "./intake";
 
 export const AI_TIMEOUT_MS = 8000;
 export const DEFAULT_GEMINI_MODEL = "gemini-flash-latest";
 export const DEFAULT_ANTHROPIC_MODEL = "claude-haiku-5-5";
 
-export const LANGUAGE_NAMES = { en: "English", de: "German", cs: "Czech" } as const;
-export type ReasonLanguage = keyof typeof LANGUAGE_NAMES;
+const LANGUAGE_NAMES: Record<string, string> = { en: "English", de: "German", cs: "Czech" };
+export type ReasonLanguage = Locale;
 
 // Shape requested from the model; validated again against the stricter intakeSchema.
 export const modelOutputSchema = z.object({
@@ -33,7 +34,7 @@ Choose exactly one role:
 - "senior": manages other managers or team leads (leader of leaders).
 Return:
 - confidence between 0 and 1,
-- up to 4 short reasons written in ${LANGUAGE_NAMES[lang]}, each quoting or paraphrasing evidence from the text,
+- up to 4 short reasons written in ${LANGUAGE_NAMES[lang] ?? "English"}, each quoting or paraphrasing evidence from the text,
 - context: domain (the field or department as written in the text, a short phrase, or null), team_size (number of people led, or null),
   reports_are_managers (true if direct reports lead people themselves), stakeholders (up to 6 key interfaces).
 Do not evaluate the person. Do not invent facts that are not in the text.`;

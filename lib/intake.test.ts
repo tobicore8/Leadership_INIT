@@ -7,7 +7,7 @@ const samples = loadSamples();
 
 describe("keyword classifier", () => {
   it.each(ROLES)("classifies the %s sample correctly", (role) => {
-    const r = classifyByKeywords(samples[role]);
+    const r = classifyByKeywords(samples.en[role]);
     expect(r.role).toBe(role);
     expect(r.confidence).toBeGreaterThan(0.5);
     expect(r.reasons.length).toBeGreaterThan(0);
@@ -15,9 +15,9 @@ describe("keyword classifier", () => {
   });
 
   it("extracts context from the samples", () => {
-    expect(classifyByKeywords(samples.project_lead).context.domain).toBe("Exterior Design");
-    expect(classifyByKeywords(samples.first_line).context.team_size).toBe(8);
-    expect(classifyByKeywords(samples.senior).context.reports_are_managers).toBe(true);
+    expect(classifyByKeywords(samples.en.project_lead).context.domain).toBe("Exterior Design");
+    expect(classifyByKeywords(samples.en.first_line).context.team_size).toBe(8);
+    expect(classifyByKeywords(samples.en.senior).context.reports_are_managers).toBe(true);
   });
 
   it("returns low confidence for text without signals", () => {

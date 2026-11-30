@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { t } from "@/lib/strings";
+import { useLocale } from "./LocaleProvider";
 import type { CastMember } from "@/lib/types";
 
 // White text on each of these meets WCAG AA contrast.
@@ -37,6 +37,7 @@ export function CastPanel({
   /** Ids of people mentioned in the current decision; omit to highlight nobody. */
   involved?: ReadonlySet<string>;
 }) {
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const titleId = useId();
   const moreId = useId();

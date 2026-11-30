@@ -65,7 +65,7 @@ lib/engine.ts              pure, deterministic game engine
 lib/intake.ts              intake schema (zod) + keyword classifier
 lib/scenarios.ts           loads and validates scenario JSON
 lib/fill.ts                {domain} placeholder filling
-lib/strings.ts             all UI strings (add cs/de here later)
+lib/i18n/                  UI strings per language (en, de, cs)
 app/api/intake/route.ts    AI intake (Gemini or Claude) with zod validation and fallback
 lib/intakeAi.ts            AI prompt, Gemini REST call, output normalisation
 components/                screens, boat visual, value panel

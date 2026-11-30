@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Locale } from "./i18n";
 import type { Role, Scenario } from "./types";
 import projectLead from "@/content/scenarios/project_lead.json";
 import firstLine from "@/content/scenarios/first_line.json";
@@ -60,8 +61,143 @@ export const scenarioSchema = z.object({
   }),
 });
 
+/** English base scenarios: structure, numbers and English text. */
 export const SCENARIOS: Record<Role, Scenario> = {
   project_lead: scenarioSchema.parse(projectLead),
   first_line: scenarioSchema.parse(firstLine),
   senior: scenarioSchema.parse(senior),
 };
+
+// ---- Localisation ----------------------------------------------------------
+// Numbers and structure exist only in the base JSON. A locale overlay
+// (content/scenarios/i18n/<locale>/<role>.json) holds only the texts, keyed by id.
+
+const castTextSchema = z
+  .object({ name: z.string(), position: z.string(), details: z.string().optional(), aliases: z.array(z.string()).optional() })
+  .strict();
+
+export const overlaySchema = z
+  .object({
+    title: z.string(),
+    setup: z.string(),
+    roleValueLabel: z.string(),
+    cast: z.record(z.string(), castTextSchema),
+    steps: z.record(
+      z.string(),
+      z
+        .object({
+          title: z.string(),
+          text: z.string(),
+          variants: z.record(z.string(), z.string()).optional(),
+          options: z.record(z.string(), z.object({ label: z.string(), echo: z.string().optional() }).strict()),
+        })
+        .strict(),
+    ),
+    debrief: z
+      .object({ research: z.string(), counterPerspective: z.string(), question: z.string(), groupEssential: z.string() })
+      .strict(),
+  })
+  .strict();
+
+export type ScenarioTexts = z.infer<typeof overlaySchema>;
+
+/** All translatable texts of a scenario, in overlay shape (used as translation template and for tests). */
+export function extractTexts(sc: Scenario): ScenarioTexts {
+  return {
+    title: sc.title,
+    setup: sc.setup,
+    roleValueLabel: sc.roleValueLabel,
+    cast: Object.fromEntries(
+      sc.cast.map((m) => [
+        m.id,
+        {
+          name: m.name,
+          position: m.position,
+          ...(m.details !== undefined && { details: m.details }),
+          ...(m.aliases !== undefined && { aliases: m.aliases }),
+        },
+      ]),
+    ),
+    steps: Object.fromEntries(
+      sc.steps.map((st) => [
+        String(st.week),
+        {
+          title: st.title,
+          text: st.text,
+          ...(st.variants && { variants: Object.fromEntries(st.variants.map((v) => [v.flag, v.text])) }),
+          options: Object.fromEntries(
+            st.options.map((o) => [o.id, { label: o.label, ...(o.delayed && { echo: o.delayed.echo }) }]),
+          ),
+        },
+      ]),
+    ),
+    debrief: {
+      research: sc.debrief.research,
+      counterPerspective: sc.debrief.counterPerspective,
+      question: sc.debrief.question,
+      groupEssential: sc.debrief.groupEssential,
+    },
+  };
+}
+
+function need<T>(value: T | undefined, where: string): T {
+  if (value === undefined) throw new Error(`Missing translation: ${where}`);
+  return value;
+}
+
+/** Applies a text overlay to a base scenario. Throws if any text is missing. */
+export function localizeScenario(base: Scenario, texts: ScenarioTexts, label = base.id): Scenario {
+  return {
+    ...base,
+    title: texts.title,
+    setup: texts.setup,
+    roleValueLabel: texts.roleValueLabel,
+    cast: base.cast.map((m) => {
+      const c = need(texts.cast[m.id], `${label} cast.${m.id}`);
+      return { ...m, name: c.name, position: c.position, details: c.details, aliases: c.aliases };
+    }),
+    steps: base.steps.map((st) => {
+      const s = need(texts.steps[String(st.week)], `${label} steps.${st.week}`);
+      return {
+        ...st,
+        title: s.title,
+        text: s.text,
+        variants: st.variants?.map((v) => ({ ...v, text: need(s.variants?.[v.flag], `${label} steps.${st.week}.variants.${v.flag}`) })),
+        options: st.options.map((o) => {
+          const ot = need(s.options[o.id], `${label} steps.${st.week}.options.${o.id}`);
+          return {
+            ...o,
+            label: ot.label,
+            delayed: o.delayed && {
+              ...o.delayed,
+              echo: need(ot.echo, `${label} steps.${st.week}.options.${o.id}.echo`),
+            },
+          };
+        }),
+      };
+    }),
+    debrief: { ...base.debrief, ...texts.debrief },
+  };
+}
+
+const OVERLAYS: Partial<Record<Locale, Record<Role, unknown>>> = {};
+
+const cache = new Map<string, Scenario>();
+
+/** The scenario for a role in the given locale (English base if no overlay). */
+export function getScenario(role: Role, locale: Locale): Scenario {
+  const key = `${locale}:${role}`;
+  let sc = cache.get(key);
+  if (!sc) {
+    const overlay = OVERLAYS[locale]?.[role];
+    sc = overlay ? localizeScenario(SCENARIOS[role], overlaySchema.parse(overlay), key) : SCENARIOS[role];
+    cache.set(key, sc);
+  }
+  return sc;
+}
+
+/** Looks up an option by week and id (to show history in the current language). */
+export function findOption(sc: Scenario, week: number, optionId: string) {
+  const step = sc.steps.find((s) => s.week === week);
+  return { step, option: step?.options.find((o) => o.id === optionId) };
+}
