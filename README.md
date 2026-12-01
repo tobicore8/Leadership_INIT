@@ -148,3 +148,6 @@ Alternative short route (capsizing): **Office → Project manager**, choose A, A
 ## Ethics constraints
 
 Results are never used to assess, select or promote people. No emotion, voice or face analysis. No Škoda logos or brand assets.
+
+## Online version (GitHub Pages)
+Every push to `claude/relaxed-allen-4lu2lb` builds a static copy and publishes it at https://tobicore8.github.io/Leadership_INIT/ (`.github/workflows/pages.yml`). It runs entirely in the browser like the local version. One-time setup: repo Settings → Pages → Source: "GitHub Actions".

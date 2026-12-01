@@ -247,7 +247,7 @@ function IntroVideo({ video, onEnded }: { video: VideoInfo; onEnded: () => void 
       >
         <source src={video.src} type="video/mp4" />
         {video.subtitles.map((l) => (
-          <track key={l} kind="subtitles" srcLang={l} src={`/video/intro.${l}.vtt`} label={l.toUpperCase()} default={l === locale} />
+          <track key={l} kind="subtitles" srcLang={l} src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/video/intro.${l}.vtt`} label={l.toUpperCase()} default={l === locale} />
         ))}
       </video>
     </figure>
