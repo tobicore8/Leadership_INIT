@@ -18,7 +18,8 @@
   "options": {
     "A": {
       "label": "Aussitzen",
-      "description": "Geh davon aus, dass sie ein paar Monate braucht."
+      "description": "Geh davon aus, dass sie ein paar Monate braucht.",
+      "outcome": "Wochen vergehen, und die Kommentare gehören bald zu jedem Meeting; zwei weitere Ingenieure übernehmen ihren Ton. Hannahs Arbeitspaket kommt zu spät, und dein Chef fragt, was in deinem Team los ist."
     },
     "B": {
       "label": "Direkt ansprechen, unter vier Augen",

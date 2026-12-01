@@ -26,11 +26,13 @@
   "options": {
     "A": {
       "label": "Jít se starým týmem",
-      "description": "Zůstaň jedním z party, ať si nikdo nemyslí, že ti povýšení stouplo do hlavy."
+      "description": "Zůstaň jedním z party, ať si nikdo nemyslí, že ti povýšení stouplo do hlavy.",
+      "outcome": "Oběd je jako za starých časů a směješ se s nimi drbům o novém vedoucím oddělení. Claire tě už znovu nepozve a pro tým pořád patříš hlavně k nim."
     },
     "B": {
       "label": "Natrvalo přejít k vedoucím",
-      "description": "Zdvořile odmítni a od teď chodí na oběd s ostatními vedoucími týmů."
+      "description": "Zdvořile odmítni a od teď chodí na oběd s ostatními vedoucími týmů.",
+      "outcome": "Claire tě představí ostatním vedoucím a do týdne máš přehled o rozpočtech i reorganizacích. Sam a Maya se u tvého stolu přestanou zastavovat."
     },
     "C": {
       "label": "Rozdělit a nastavit znovu",
@@ -39,7 +41,8 @@
     },
     "D": {
       "label": "Najíst se u stolu",
-      "description": "Řekni, že máš „moc práce“, a rozhodnutí se vyhni."
+      "description": "Řekni, že máš „moc práce“, a rozhodnutí se vyhni.",
+      "outcome": "U sendviče vyřídíš poštu. Sam a Maya jdou do jídelny bez tebe, vedoucí obědvají taky bez tebe a ani jedna strana neví, na čem s tebou je."
     }
   },
   "callbacks": {}

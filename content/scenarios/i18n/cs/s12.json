@@ -34,7 +34,8 @@
     },
     "B": {
       "label": "Firemní spin",
-      "description": "Prezentuj zrušení jako „skvělou příležitost se soustředit“."
+      "description": "Prezentuj zrušení jako „skvělou příležitost se soustředit“.",
+      "outcome": "Představenstvu se líbí, jak hladce zpráva projde. V sále tomu nikdo nevěří a inženýři, kteří na variantě pracovali 14 měsíců, ti přestanou věřit."
     },
     "C": {
       "label": "Otevřeně se k tomu postavit",
@@ -82,6 +83,9 @@
         }
       },
       "options": {
+        "B": {
+          "outcome": "Představenstvu se líbí, jak hladce zpráva projde. Na směnových poradách tomu nikdo nevěří a operátoři, kteří počítali se směnovými příplatky, ti přestanou věřit."
+        },
         "C": {
           "outcome": "Lidé jsou pořád zklamaní, ale respektují upřímnost. Dva zkušení operátoři přesto dají výpověď; trvá měsíc, než se tempo vrátí."
         },

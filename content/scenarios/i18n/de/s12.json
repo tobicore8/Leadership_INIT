@@ -29,7 +29,8 @@
     },
     "B": {
       "label": "Konzern-Spin",
-      "description": "Präsentiere die Streichung als „große Chance zur Fokussierung“."
+      "description": "Präsentiere die Streichung als „große Chance zur Fokussierung“.",
+      "outcome": "Dem Vorstand gefällt, wie glatt die Botschaft ankommt. Im Raum nimmt dir das niemand ab, und die Ingenieure, die 14 Monate an der Variante gearbeitet haben, hören auf, dir zu glauben."
     },
     "C": {
       "label": "Offen dazu stehen",
@@ -72,6 +73,9 @@
         }
       },
       "options": {
+        "B": {
+          "outcome": "Dem Vorstand gefällt, wie glatt die Botschaft ankommt. In den Schichtbesprechungen nimmt dir das niemand ab, und die Werker, die mit den Schichtzulagen gerechnet hatten, hören auf, dir zu glauben."
+        },
         "C": {
           "outcome": "Die Leute sind trotzdem enttäuscht, respektieren aber die Ehrlichkeit. Zwei erfahrene Werker kündigen trotzdem; es dauert einen Monat, bis der Schwung zurück ist."
         },

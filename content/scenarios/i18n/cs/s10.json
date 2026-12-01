@@ -34,7 +34,8 @@
       "outcome": "Dva inženýři měsíc udržují oba systémy a stěžují si. Ve 3. týdnu se závislost na controllingu ukáže dřív, než něco rozbije."
     },
     "D": {
-      "label": "Nechat to šest měsíců být"
+      "label": "Nechat to šest měsíců být",
+      "outcome": "Tým si oddechne, že se nic nepřevrací naruby. Tvůj šéf, který tě přivedl zvenku kvůli novým nápadům, se začíná ptát, kdy přijdou – a tabulka dál spolkne tři hodiny týdně."
     }
   },
   "callbacks": {}

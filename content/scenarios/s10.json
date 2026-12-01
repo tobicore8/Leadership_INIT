@@ -79,7 +79,8 @@
         "standing": -2,
         "result": -1
       },
-      "energy": 0
+      "energy": 0,
+      "outcome": "The team is relieved that the new lead isn't changing everything. Your boss, who hired you from outside for fresh ideas, starts asking when they'll come, and the spreadsheet keeps eating three hours a week."
     }
   ],
   "callbacks": []

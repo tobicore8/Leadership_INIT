@@ -42,6 +42,7 @@
         "result": 0
       },
       "energy": 0,
+      "outcome": "Lunch feels like old times, and you laugh along at the rumours about the new department head. Claire doesn't invite you again, and to the team you're still mostly one of them.",
       "flag": "BLURRED_BOUNDARY"
     },
     {
@@ -54,6 +55,7 @@
         "result": 0
       },
       "energy": 0,
+      "outcome": "Claire introduces you to the other leads, and within a week you're in their loop on budgets and reorganisations. Sam and Maya stop dropping by your desk.",
       "flag": "DISTANT"
     },
     {
@@ -77,7 +79,8 @@
         "standing": -1,
         "result": 1
       },
-      "energy": 1
+      "energy": 1,
+      "outcome": "You clear your inbox over a sandwich. Sam and Maya go to the canteen without you, the leads eat without you too, and neither side knows where you stand."
     }
   ],
   "callbacks": []

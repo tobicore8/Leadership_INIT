@@ -26,6 +26,12 @@ New or changed Czech texts from update v2.1. All other Czech texts were also tra
 - s13 variants.shopfloor: all texts
 - s15 variants.shopfloor: all texts
 - s16 variants.shopfloor: all texts
+- s04 option A: outcome
+- s04 option B: outcome
+- s04 option D: outcome
+- s06 option A: outcome
+- s10 option D: outcome
+- s12 option B: outcome; variants.shopfloor option B: outcome
 
 ## UI strings (lib/i18n/cs.ts)
 

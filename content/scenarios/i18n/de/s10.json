@@ -32,7 +32,8 @@
       "outcome": "Zwei Ingenieure pflegen einen Monat lang beide Systeme und beschweren sich. In Woche 3 zeigt sich die Abhängigkeit zum Controlling, bevor sie etwas kaputt macht."
     },
     "D": {
-      "label": "Sechs Monate in Ruhe lassen"
+      "label": "Sechs Monate in Ruhe lassen",
+      "outcome": "Das Team ist erleichtert, dass die neue Leitung nicht alles umkrempelt. Dein Chef, der dich wegen frischer Ideen von außen geholt hat, fragt langsam, wann sie kommen – und die Tabelle frisst weiter drei Stunden pro Woche."
     }
   },
   "callbacks": {}

@@ -278,11 +278,13 @@ Second week in the role. At 12:00 Sam and Maya come by: *"Canteen? We've heard s
 **A — Go with the old team**
 Stay one of the group so nobody thinks the promotion went to your head.
 `Team +1 · Standing −2 · Result 0 · Energy 0`
+*Outcome:* Lunch feels like old times, and you laugh along at the rumours about the new department head. Claire doesn't invite you again, and to the team you're still mostly one of them.
 *Sets flag:* `BLURRED_BOUNDARY`
 
 **B — Switch to the managers for good**
 Decline politely and eat with the other team leads from now on.
 `Team −2 · Standing +2 · Result 0 · Energy 0`
+*Outcome:* Claire introduces you to the other leads, and within a week you're in their loop on budgets and reorganisations. Sam and Maya stop dropping by your desk.
 *Sets flag:* `DISTANT`
 
 **C — Split and reset**
@@ -293,6 +295,7 @@ Join Claire today and set up a regular team lunch on Fridays. When the gossip st
 **D — Eat at your desk**
 Say you're "too busy" and avoid the choice.
 `Team −1 · Standing −1 · Result +1 · Energy 1`
+*Outcome:* You clear your inbox over a sandwich. Sam and Maya go to the canteen without you, the leads eat without you too, and neither side knows where you stand.
 
 ### Debrief
 Hill (2003) describes how new managers hold on to their old peer identity for emotional security, and how they underestimate the importance of a network among their new peers. There is no cost-free option, because the role change itself costs something. The real question is which price you pay and when.
@@ -349,6 +352,7 @@ Three weeks after your promotion, Hannah does the minimum. In meetings she cross
 **A — Wait it out**
 Assume she needs a few months.
 `Team −1 · Standing −1 · Result −1 · Energy 0`
+*Outcome:* Weeks pass, and the comments become part of every meeting; two more engineers pick up her tone. Hannah's work package arrives late, and your boss asks what's going on in your team.
 *Sets flag:* `HANNAH_CYNIC`
 
 **B — Address it directly, one-on-one**
@@ -500,6 +504,7 @@ The spreadsheet wastes about three hours a week. At your previous employer you b
 
 **D — Leave it alone for six months**
 `Team +1 · Standing −2 · Result −1 · Energy 0`
+*Outcome:* The team is relieved that the new lead isn't changing everything. Your boss, who hired you from outside for fresh ideas, starts asking when they'll come, and the spreadsheet keeps eating three hours a week.
 
 ### Debrief
 Watkins (2013) warns against the action imperative: changing things before understanding why they exist. Note that the cost of Option A appears only later. This is exactly why the trap works in real life.
@@ -569,6 +574,7 @@ Behind closed doors you argued against the cancellation and lost. The Board expe
 **B — Corporate spin**
 Present the cancellation as a "great chance to focus".
 `Team −3 · Standing +1 · Result 0 · Energy 0`
+*Outcome:* The Board likes how smoothly the message lands. In the room nobody buys it, and the engineers who spent 14 months on the variant stop believing what you tell them.
 
 **C — Own it openly**
 Admit your own disappointment without blaming the Board, explain the business reasons, and ask the leads to plan where people go next.

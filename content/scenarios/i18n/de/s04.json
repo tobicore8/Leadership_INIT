@@ -26,11 +26,13 @@
   "options": {
     "A": {
       "label": "Mit dem alten Team gehen",
-      "description": "Bleib Teil der Gruppe, damit niemand denkt, die Beförderung sei dir zu Kopf gestiegen."
+      "description": "Bleib Teil der Gruppe, damit niemand denkt, die Beförderung sei dir zu Kopf gestiegen.",
+      "outcome": "Das Mittagessen fühlt sich an wie früher, und du lachst über die Gerüchte zum neuen Abteilungsleiter mit. Claire lädt dich nicht noch einmal ein, und für das Team gehörst du immer noch vor allem dazu."
     },
     "B": {
       "label": "Endgültig zu den Führungskräften wechseln",
-      "description": "Sag höflich ab und iss ab jetzt mit den anderen Teamleitern."
+      "description": "Sag höflich ab und iss ab jetzt mit den anderen Teamleitern.",
+      "outcome": "Claire stellt dich den anderen Teamleitungen vor, und nach einer Woche bist du bei Budgets und Umstrukturierungen im Bild. Sam und Maya kommen nicht mehr an deinem Schreibtisch vorbei."
     },
     "C": {
       "label": "Aufteilen und neu sortieren",
@@ -39,7 +41,8 @@
     },
     "D": {
       "label": "Am Schreibtisch essen",
-      "description": "Sag, du hättest „zu viel zu tun“, und weich der Entscheidung aus."
+      "description": "Sag, du hättest „zu viel zu tun“, und weich der Entscheidung aus.",
+      "outcome": "Du arbeitest beim Sandwich dein Postfach ab. Sam und Maya gehen ohne dich in die Kantine, die Teamleitungen essen auch ohne dich, und keine Seite weiß, wo du stehst."
     }
   },
   "callbacks": {}

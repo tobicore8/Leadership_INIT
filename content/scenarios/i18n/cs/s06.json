@@ -20,7 +20,8 @@
   "options": {
     "A": {
       "label": "Přečkat to",
-      "description": "Počítej s tím, že potřebuje pár měsíců."
+      "description": "Počítej s tím, že potřebuje pár měsíců.",
+      "outcome": "Týdny plynou a komentáře se stanou součástí každé porady; další dva inženýři převezmou její tón. Hannahin balík práce přijde pozdě a tvůj šéf se ptá, co se v tvém týmu děje."
     },
     "B": {
       "label": "Říct to napřímo, mezi čtyřma očima",

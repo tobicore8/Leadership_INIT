@@ -50,7 +50,8 @@
         "standing": 1,
         "result": 0
       },
-      "energy": 0
+      "energy": 0,
+      "outcome": "The Board likes how smoothly the message lands. In the room nobody buys it, and the engineers who spent 14 months on the variant stop believing what you tell them."
     },
     {
       "id": "C",
@@ -122,6 +123,9 @@
         }
       ],
       "options": {
+        "B": {
+          "outcome": "The Board likes how smoothly the message lands. At the shift meetings nobody buys it, and the operators who had counted on the shift allowances stop believing what you tell them."
+        },
         "C": {
           "outcome": "People are still disappointed but respect the honesty. Two experienced operators resign anyway; momentum takes a month to return."
         },

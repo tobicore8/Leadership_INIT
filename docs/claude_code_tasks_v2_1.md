@@ -89,6 +89,7 @@ Add an environment variant (`office` / `shop`) for these scenarios. Use the vari
   - **Josef:** One of your Meister.
   - **The Board:** Has cancelled the planned third shift for the plug-in hybrid ramp-up. Many operators had counted on the shift allowances and the extra overtime.
 - Situation: *Behind closed doors you argued against the cancellation and lost. The Board expects you to announce it at tomorrow's shift meetings. Until then, the decision is confidential.*
+- Option B outcome: *"The Board likes how smoothly the message lands. At the shift meetings nobody buys it, and the operators who had counted on the shift allowances stop believing what you tell them."*
 - Option D text: *"Brief your Meister the evening before."* Outcome: *"The Meister feel trusted and prepare their shifts. Someone leaks the news to the canteen before the official announcement, and the Board notices."*
 - On the shop path, the `HANNAH_*` callbacks do not fire (no change to the engine is needed if unset flags already mean "no modifier").
 
