@@ -155,4 +155,4 @@ Results are never used to assess, select or promote people. No emotion, voice or
 
 Work happens on `dev`; merge `dev` into `main` (via pull request) when a version is ready. A push to either branch rebuilds both sites (`.github/workflows/pages.yml`). Both run entirely in the browser; the dev copy stores its data under separate keys (`dev-…`), so the two never share progress.
 
-One-time setup: Settings → Pages → Source "GitHub Actions"; Settings → Environments → `github-pages` → allow `main` and `dev`.
+One-time setup: Settings → Pages → Source "GitHub Actions"; Settings → Environments → `github-pages` → allow `main` and `dev`. If the site still shows the README after switching the source, click "Unpublish site" once and run the workflow again.
