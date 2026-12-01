@@ -49,8 +49,6 @@ function GameScreens({ video }: { video: VideoInfo }) {
   const [screen, setScreen] = useState<Screen>({ kind: "start" });
   const [profile, setProfile] = useState<Profile>(EMPTY_PROFILE);
   const [environment, setEnvironment] = useState<Environment>("office");
-  // The intro opens only on request (button on the start page); it never autoplays.
-  const [introOpen, setIntroOpen] = useState(false);
 
   // Load the on-device profile after hydration.
   useEffect(() => {
@@ -78,7 +76,6 @@ function GameScreens({ video }: { video: VideoInfo }) {
   }, [screen]);
 
   function startPlay(chapterId: string, initial?: GameState) {
-    setIntroOpen(false);
     setScreen({ kind: "play", chapterId, run: Date.now(), initial });
   }
 
@@ -89,11 +86,14 @@ function GameScreens({ video }: { video: VideoInfo }) {
   const current = profile.current;
 
   return (
-    <main className="px-4 sm:px-6">
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 pt-3">
-        <span className="text-base font-bold tracking-tight">{t.appTitle}</span>
-        <LanguageSwitch />
-      </header>
+    <main className={screen.kind === "start" ? "" : "px-4 sm:px-6"}>
+      {/* The start page draws its own full-width header; play and debrief keep the compact bar. */}
+      {screen.kind !== "start" && (
+        <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 pt-3">
+          <span className="text-base font-bold tracking-tight">{t.appTitle}</span>
+          <LanguageSwitch />
+        </header>
+      )}
       {screen.kind === "start" && (
         <StartPage
           profile={profile}
@@ -103,8 +103,6 @@ function GameScreens({ video }: { video: VideoInfo }) {
             setEnvironment(e);
             update((p) => withEnvironment(p, e));
           }}
-          showIntro={introOpen}
-          onToggleIntro={() => setIntroOpen((o) => !o)}
           onIntroEnded={() => update(withIntroSeen)}
           onChooseRole={(env, level) => startPlay(chapterFor(env, level).id)}
           onContinue={() => current && startPlay(current.chapterId, current.state)}
@@ -112,7 +110,6 @@ function GameScreens({ video }: { video: VideoInfo }) {
           onDeleteData={() => {
             deleteAllData();
             setProfile(EMPTY_PROFILE);
-            setIntroOpen(false);
           }}
         />
       )}

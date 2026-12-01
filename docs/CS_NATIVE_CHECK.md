@@ -48,3 +48,20 @@ New or changed strings, marked `// TODO: native check`:
 - `whereNow`: "Kde pracuješ?"
 - `proverbGloss`: "Tým je voda. Ty jsi loď."
 - `playTime` / `playTimeLabel`: "~10 min" / "asi 10 minut"
+
+## Start page "Horizon" (lib/i18n/cs.ts)
+
+Block marked `// TODO: native check (start page, design "Horizon")`, plus `close`:
+
+- `proverbGloss`: "Tým je voda. / Ty jsi loď."
+- `heroEyebrow`: "Simulátor vedení lidí"
+- `heroTitle` / `heroTitleEm`: "Tvoje první měsíce ve vedoucí roli." / "Vyzkoušej si je předem."
+- `heroText`: "Krátké, realistické situace ze skutečných projektů a skutečných směn. Udělej těžká rozhodnutí tady, dřív než na ně dojde v práci, a uvidíš, co stojí tvůj tým."
+- `chooseRole`: "Vyber si roli"
+- `continueButton`: "Pokračovat · <role>, situace X z Y"
+- `watchIntro`: "Přehrát úvod"
+- `metaLine`: "Žádné známky · Bez přihlášení · 10–20 minut na roli"
+- `step1` / `step2`: "Krok 1" / "Krok 2 · Vyber situaci, ve které jsi"
+- `roleNumber`: "Č. 1"
+- `situations`: "4 situace", "9 situací" (2–4 vs. 5+)
+- `close`: "Zavřít"

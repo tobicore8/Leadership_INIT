@@ -9,6 +9,7 @@
   --color-water: #1f5f8b;
   --color-water-deep: #143f5e;
   --color-accent: #b4532a;
+  --color-accent-text: #b05129; /* accent for small text on paper: 4.6:1 (accent itself is 4.4997:1) */
   --color-ink-soft: #3d4753;
   --color-accent-light: #e9a27f;
   --color-water-light: #9fb8c9;
@@ -42,4 +43,36 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Focus outlines on the dark roles section */
+.on-dark :focus-visible {
+  outline-color: var(--color-accent-light);
+}
+
+/* Start page ("Horizon") vertical rhythm. Defaults follow the design reference; short
+   desktop windows (e.g. 1024 × 768) get a compact version so the role cards start above the fold. */
+.hero-pad { padding-top: 40px; }
+.hero-title { font-size: clamp(40px, 5.6vw, 72px); }
+.hero-text { margin-top: 22px; font-size: 19px; line-height: 1.55; }
+.hero-buttons { margin-top: 30px; }
+.hero-meta { margin-top: 22px; }
+.waves-band { height: 180px; }
+.roles-pad { padding-top: 28px; }
+.roles-step2 { margin-top: 30px; }
+
+@media (min-width: 640px) {
+  .hero-pad { padding-top: 56px; }
+  .waves-band { height: 220px; }
+}
+
+@media (min-width: 640px) and (max-height: 860px) {
+  .hero-pad { padding-top: 28px; }
+  .hero-title { font-size: clamp(38px, 4.6vw, 64px); }
+  .hero-text { margin-top: 14px; font-size: 17px; line-height: 1.5; }
+  .hero-buttons { margin-top: 20px; }
+  .hero-meta { margin-top: 14px; }
+  .waves-band { height: 128px; margin-top: 4px; }
+  .roles-pad { padding-top: 10px; }
+  .roles-step2 { margin-top: 18px; }
 }

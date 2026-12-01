@@ -7,14 +7,24 @@ export const cs: Strings = {
   appTitle: "Leadership INIT",
   proverbOriginal: "水能载舟，亦能覆舟",
   proverb: "Voda může loď nést, ale také ji může převrhnout.",
-  proverbGloss: "Tým je voda. Ty jsi loď.", // TODO: native check
   heroLabel: "Čínské přísloví",
+  quote: (s: string) => `„${s}“`,
 
-  // TODO: native check (new start page)
-  heroTitle: "Tvoje první měsíce ve vedoucí roli. Vyzkoušej si je předem.",
-  heroText: "Krátké, realistické scénáře. Udělej těžká rozhodnutí dřív, než na ně dojde v práci.",
-  heroFacts: "Žádné známky · Bez přihlášení · cca 15 min",
-  watchIntro: (duration: string) => `Přehrát úvod (${duration})`,
+  // TODO: native check (start page, design "Horizon")
+  proverbGloss: "Tým je voda.\nTy jsi loď.",
+  heroEyebrow: "Simulátor vedení lidí",
+  heroTitle: "Tvoje první měsíce ve vedoucí roli.",
+  heroTitleEm: "Vyzkoušej si je předem.",
+  heroText:
+    "Krátké, realistické situace ze skutečných projektů a skutečných směn. Udělej těžká rozhodnutí tady, dřív než na ně dojde v práci, a uvidíš, co stojí tvůj tým.",
+  chooseRole: "Vyber si roli",
+  continueButton: (title: string, i: number, n: number) => `Pokračovat · ${title}, situace ${i} z ${n}`,
+  watchIntro: "Přehrát úvod",
+  metaLine: (min: number, max: number) => `Žádné známky · Bez přihlášení · ${min}–${max} minut na roli`,
+  step1: "Krok 1",
+  step2: "Krok 2 · Vyber situaci, ve které jsi",
+  roleNumber: (n: number) => `Č. ${n}`,
+  situations: (n: number) => (n === 1 ? "1 situace" : n < 5 ? `${n} situace` : `${n} situací`),
   whereNow: "Kde pracuješ?",
   // end TODO: native check
   environments: {
@@ -55,17 +65,13 @@ export const cs: Strings = {
   playTime: (min: number) => `~${min} min`, // TODO: native check
   playTimeLabel: (min: number) => `asi ${min} minut`, // TODO: native check
   settingNote: "Nordwerk Automotive a program Kestrel jsou smyšlené.",
-  continueWhereLeft: "Pokračuj tam, kde jsi skončil/a",
-  continueScenario: (title: string, i: number, n: number) => `${title} · scénář ${i} z ${n}`,
-  watchIntroAgain: "Přehrát úvod znovu",
-  hideIntro: "Skrýt úvod",
-  welcomeBack: (name?: string) => (name ? `Vítej zpět, ${name}!` : "Vítej zpět!"),
   privacyNote: "Tvůj postup se ukládá jen v tomto prohlížeči na tomto zařízení. Nic se nikam neodesílá.",
   pastRuns: "Tvoje předchozí hry",
   runOutcome: { afloat: "Loď zůstala na hladině", capsized: "Loď se převrhla" },
   openDebrief: "Otevřít shrnutí",
   deleteData: "Smazat moje data",
   deleteConfirm: "Smazat tvoje jméno a všechny uložené hry z tohoto prohlížeče?",
+  close: "Zavřít", // TODO: native check
   videoTitle: "Úvodní video",
 
   scenarioOf: (i: number, n: number) => `Scénář ${i} z ${n}`,
