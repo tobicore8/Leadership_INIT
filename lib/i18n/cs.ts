@@ -7,11 +7,16 @@ export const cs: Strings = {
   appTitle: "Leadership INIT",
   proverbOriginal: "水能载舟，亦能覆舟",
   proverb: "Voda může loď nést, ale také ji může převrhnout.",
-  proverbGloss: "Tým je voda, vedoucí je loď.",
+  proverbGloss: "Tým je voda. Ty jsi loď.", // TODO: native check
   heroLabel: "Čínské přísloví",
 
-  whereNow: "Kde právě stojíš?",
-  environmentLabel: "Kde pracuješ?",
+  // TODO: native check (new start page)
+  heroTitle: "Tvoje první měsíce ve vedoucí roli. Vyzkoušej si je předem.",
+  heroText: "Krátké, realistické scénáře. Udělej těžká rozhodnutí dřív, než na ně dojde v práci.",
+  heroFacts: "Žádné známky · Bez přihlášení · cca 15 min",
+  watchIntro: (duration: string) => `Přehrát úvod (${duration})`,
+  whereNow: "Kde pracuješ?",
+  // end TODO: native check
   environments: {
     office: "Kancelář a hybrid",
     shopfloor: "Výroba a dílna",
@@ -47,12 +52,8 @@ export const cs: Strings = {
     },
   } satisfies Record<Environment, Record<Level, { title: string; conflict: string }>>,
   shopfloorTitlesNote: "Názvy pozic ve výrobě se v jednotlivých závodech liší.",
-  scenarioCount: (n: number) => `${n} scénářů`,
-  noGradeLine: "Žádná známka, žádná jediná správná odpověď. Chyby jsou dovolené.",
-  statLine: "58 % nových vedoucích neprojde žádným školením.",
-  sourcesLabel: "Zdroj",
-  statSource:
-    "Gentry, W. A., Logan, P., & Tonidandel, S. (2014). Understanding the leadership challenges of first-time managers. Center for Creative Leadership.",
+  playTime: (min: number) => `~${min} min`, // TODO: native check
+  playTimeLabel: (min: number) => `asi ${min} minut`, // TODO: native check
   settingNote: "Nordwerk Automotive a program Kestrel jsou smyšlené.",
   continueWhereLeft: "Pokračuj tam, kde jsi skončil/a",
   continueScenario: (title: string, i: number, n: number) => `${title} · scénář ${i} z ${n}`,

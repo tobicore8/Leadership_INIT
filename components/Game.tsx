@@ -8,7 +8,6 @@ import { isOver } from "@/lib/engine";
 import {
   deleteAllData,
   EMPTY_PROFILE,
-  hasProgress,
   loadProfile,
   saveProfile,
   withCurrent,
@@ -50,8 +49,8 @@ function GameScreens({ video }: { video: VideoInfo }) {
   const [screen, setScreen] = useState<Screen>({ kind: "start" });
   const [profile, setProfile] = useState<Profile>(EMPTY_PROFILE);
   const [environment, setEnvironment] = useState<Environment>("office");
-  // The intro is open for first-time visitors; returning players open it via a link.
-  const [introOpen, setIntroOpen] = useState(true);
+  // The intro opens only on request (button on the start page); it never autoplays.
+  const [introOpen, setIntroOpen] = useState(false);
 
   // Load the on-device profile after hydration.
   useEffect(() => {
@@ -63,7 +62,6 @@ function GameScreens({ video }: { video: VideoInfo }) {
     saveProfile(p);
     setProfile(p);
     if (p.environment) setEnvironment(p.environment);
-    setIntroOpen(!hasProgress(p));
   }, []);
 
   const update = useCallback((change: (p: Profile) => Profile) => {
@@ -105,7 +103,6 @@ function GameScreens({ video }: { video: VideoInfo }) {
             setEnvironment(e);
             update((p) => withEnvironment(p, e));
           }}
-          returning={hasProgress(profile)}
           showIntro={introOpen}
           onToggleIntro={() => setIntroOpen((o) => !o)}
           onIntroEnded={() => update(withIntroSeen)}
@@ -115,7 +112,7 @@ function GameScreens({ video }: { video: VideoInfo }) {
           onDeleteData={() => {
             deleteAllData();
             setProfile(EMPTY_PROFILE);
-            setIntroOpen(true);
+            setIntroOpen(false);
           }}
         />
       )}

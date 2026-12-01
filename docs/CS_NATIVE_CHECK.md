@@ -30,3 +30,15 @@ New or changed Czech texts from update v2.1. All other Czech texts were also tra
 ## UI strings (lib/i18n/cs.ts)
 
 - The block marked `// TODO: native check (new in v2.1)`: back link, leave confirmation, energy note, chart labels.
+
+## Start page redesign (lib/i18n/cs.ts)
+
+New or changed strings, marked `// TODO: native check`:
+
+- `heroTitle`: "Tvoje první měsíce ve vedoucí roli. Vyzkoušej si je předem."
+- `heroText`: "Krátké, realistické scénáře. Udělej těžká rozhodnutí dřív, než na ně dojde v práci."
+- `heroFacts`: "Žádné známky · Bez přihlášení · cca 15 min"
+- `watchIntro`: "Přehrát úvod (0:32)"
+- `whereNow`: "Kde pracuješ?"
+- `proverbGloss`: "Tým je voda. Ty jsi loď."
+- `playTime` / `playTimeLabel`: "~10 min" / "asi 10 minut"
