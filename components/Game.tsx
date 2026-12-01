@@ -92,9 +92,10 @@ function GameScreens({ video }: { video: VideoInfo }) {
 
   return (
     <main className="px-4 sm:px-6">
-      <div className="mx-auto flex max-w-5xl justify-end pt-3">
+      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 pt-3">
+        <span className="text-base font-bold tracking-tight">{t.appTitle}</span>
         <LanguageSwitch />
-      </div>
+      </header>
       {screen.kind === "start" && (
         <StartPage
           profile={profile}

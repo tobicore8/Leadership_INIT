@@ -3,7 +3,7 @@ import type { Environment, Level, MetricKey } from "../types";
 
 export const en = {
   languageNav: "Language",
-  appTitle: "Boot & Wasser",
+  appTitle: "Leadership INIT",
   proverbOriginal: "水能载舟，亦能覆舟",
   proverb: "Water can carry the boat, but it can also capsize it.",
   proverbGloss: "The team is the water. The leader is the boat.",

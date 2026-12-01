@@ -4,7 +4,7 @@ import type { Strings } from "./en";
 
 export const de: Strings = {
   languageNav: "Sprache",
-  appTitle: "Boot & Wasser",
+  appTitle: "Leadership INIT",
   proverbOriginal: "水能载舟，亦能覆舟",
   proverb: "Wasser kann das Boot tragen, aber es auch zum Kentern bringen.",
   proverbGloss: "Das Team ist das Wasser, die Führungskraft das Boot.",
