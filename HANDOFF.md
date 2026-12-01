@@ -1,6 +1,6 @@
 # HANDOFF – Boot & Wasser
 
-**Ziel:** Hackathon-MVP (Škoda × 42 Prague, 3.–4.12.2026): Dilemma-Simulator für neue Führungskräfte, offline-fähig auf dem Laptop, EN/CS/DE. Spielsystem und Inhalte: `docs/leadership_init_v2*.md`, überschrieben durch `docs/claude_code_tasks_v2_1.md`. Regeln für Folgesessions: `CLAUDE.md`. Branch: `claude/relaxed-allen-4lu2lb`.
+**Ziel:** Hackathon-MVP (Škoda × 42 Prague, 3.–4.12.2026): Dilemma-Simulator für neue Führungskräfte, offline-fähig auf dem Laptop, EN/CS/DE. Spielsystem und Inhalte: `docs/leadership_init_v2*.md`, überschrieben durch `docs/claude_code_tasks_v2_1.md`. Regeln für Folgesessions: `CLAUDE.md`. Branches: `dev` (Arbeit), `main` (stabil); beide online, siehe README.
 
 ## Erledigt
 - v2-Spielsystem (Team/Standing/Result, Energy, Flags/Callbacks, verzögerte Effekte, Kentern bei 0), 25 Szenarien in 6 Kapiteln (Büro + Shopfloor) – `d92b481`, Engine `lib/engine.ts`, Inhalte `content/`

@@ -1,10 +1,14 @@
-# Builds the app as a static site and publishes it on GitHub Pages.
-# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+# Publishes two versions on one GitHub Pages site:
+#   main → https://<owner>.github.io/<repo>/
+#   dev  → https://<owner>.github.io/<repo>/dev/
+# A push to either branch rebuilds both.
+# One-time setup: Settings → Pages → Source "GitHub Actions";
+# Settings → Environments → github-pages → allow branches main and dev.
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [claude/relaxed-allen-4lu2lb]
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions:
@@ -19,21 +23,46 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      REPO: ${{ github.event.repository.name }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main, path: main }
+      - uses: actions/checkout@v4
+        with: { ref: dev, path: dev }
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-        env:
-          PAGES_BASE_PATH: /${{ github.event.repository.name }}
-      - run: touch out/.nojekyll
+          cache-dependency-path: |
+            main/package-lock.json
+            dev/package-lock.json
+
+      - name: Build main
+        working-directory: main
+        run: |
+          npm ci
+          npm test
+          PAGES_BASE_PATH=/$REPO npm run build
+
+      - name: Build dev
+        working-directory: dev
+        run: |
+          npm ci
+          npm test
+          PAGES_BASE_PATH=/$REPO/dev NEXT_PUBLIC_STORAGE_PREFIX=dev- npm run build
+
+      - name: Combine
+        run: |
+          mkdir site
+          cp -r main/out/. site/
+          mkdir site/dev
+          cp -r dev/out/. site/dev/
+          touch site/.nojekyll
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: out
+          path: site
 
   deploy:
     needs: build

@@ -1,9 +1,10 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { LOCALE_KEY } from "@/lib/profile";
 import { DEFAULT_LOCALE, detectLocale, getStrings, isLocale, type Locale, type Strings } from "@/lib/i18n";
 
-const STORAGE_KEY = "bw-locale";
+const STORAGE_KEY = LOCALE_KEY;
 
 interface LocaleValue {
   locale: Locale;

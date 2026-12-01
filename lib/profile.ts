@@ -5,8 +5,11 @@ import { z } from "zod";
 import type { Environment, GameState } from "./types";
 
 // v2: chapters of the leadership_init_v2 game system. Older saved data is ignored.
-export const PROFILE_KEY = "bw-profile-v2";
-const OLD_KEYS = ["bw-profile-v1"];
+// Separate prefix per hosted copy (e.g. "dev-"), so the main and dev builds on GitHub Pages never share saved data.
+export const STORAGE_PREFIX = process.env.NEXT_PUBLIC_STORAGE_PREFIX ?? "";
+export const PROFILE_KEY = `${STORAGE_PREFIX}bw-profile-v2`;
+export const LOCALE_KEY = `${STORAGE_PREFIX}bw-locale`;
+const OLD_KEYS = [`${STORAGE_PREFIX}bw-profile-v1`];
 export const MAX_RUNS = 20;
 
 const metrics = z.object({ team: z.number(), standing: z.number(), result: z.number() });
@@ -143,7 +146,7 @@ export function deleteAllData(): void {
   try {
     window.localStorage.removeItem(PROFILE_KEY);
     for (const k of OLD_KEYS) window.localStorage.removeItem(k);
-    window.localStorage.removeItem("bw-locale");
+    window.localStorage.removeItem(LOCALE_KEY);
   } catch {
     // ignore
   }

@@ -149,5 +149,10 @@ Alternative short route (capsizing): **Office → Project manager**, choose A, A
 
 Results are never used to assess, select or promote people. No emotion, voice or face analysis. No Škoda logos or brand assets.
 
-## Online version (GitHub Pages)
-Every push to `claude/relaxed-allen-4lu2lb` builds a static copy and publishes it at https://tobicore8.github.io/Leadership_INIT/ (`.github/workflows/pages.yml`). It runs entirely in the browser like the local version. One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+## Branches and online versions
+- `main`: stable, demo-ready version → https://tobicore8.github.io/Leadership_INIT/
+- `dev`: work in progress → https://tobicore8.github.io/Leadership_INIT/dev/
+
+Work happens on `dev`; merge `dev` into `main` (via pull request) when a version is ready. A push to either branch rebuilds both sites (`.github/workflows/pages.yml`). Both run entirely in the browser; the dev copy stores its data under separate keys (`dev-…`), so the two never share progress.
+
+One-time setup: Settings → Pages → Source "GitHub Actions"; Settings → Environments → `github-pages` → allow `main` and `dev`.
