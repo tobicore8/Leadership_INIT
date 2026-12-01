@@ -17,3 +17,10 @@ describe("outcome texts", () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe("plain text", () => {
+  it("scenario texts contain no markdown emphasis (the UI shows text as is)", () => {
+    const hits = Object.values(SCENARIOS).filter((sc) => JSON.stringify(sc).includes("*")).map((sc) => sc.id);
+    expect(hits).toEqual([]);
+  });
+});
