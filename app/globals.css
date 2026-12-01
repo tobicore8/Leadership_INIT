@@ -9,9 +9,18 @@
   --color-water: #1f5f8b;
   --color-water-deep: #143f5e;
   --color-accent: #b4532a;
+  --color-ink-soft: #3d4753;
+  --color-accent-light: #e9a27f;
+  --color-water-light: #9fb8c9;
+  --color-water-text: #b9cfdf;
   --color-up: #1d6b3a;
   --color-down: #a3261d;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Font families come from next/font/local (app/fonts.ts) as CSS variables on <html>. */
+@theme inline {
+  --font-display: var(--font-fraunces), Charter, "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 html,

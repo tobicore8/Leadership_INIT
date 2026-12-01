@@ -32,7 +32,7 @@ export function ChapterSummary({
       <div className="flex flex-col gap-5">
         <header>
           <p className="text-sm font-semibold uppercase tracking-wide text-muted">{title}</p>
-          <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-bold outline-none">
+          <h1 ref={headingRef} tabIndex={-1} className="font-display text-3xl font-semibold outline-none">
             {state.capsized ? t.leadershipFailure : t.summaryTitle}
           </h1>
           {state.capsized && (

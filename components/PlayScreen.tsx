@@ -152,7 +152,7 @@ export function PlayScreen({
 
         {phase.kind === "decide" && (
           <Card>
-            <h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold outline-none">
+            <h2 ref={headingRef} tabIndex={-1} className="font-display text-xl font-semibold outline-none">
               {sc.title}
             </h2>
             <p className="mt-3 text-sm">
