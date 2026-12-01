@@ -25,7 +25,7 @@ export interface BalanceReport {
   strategies: Record<StrategyName, StrategyResult>;
 }
 
-export type StrategyName = "cheapest" | "mostExpensive" | "bestTotal";
+export type StrategyName = "cheapest" | "mostExpensive" | "bestTotal" | "optionB";
 export interface StrategyResult {
   path: string;
   metrics: Metrics;
@@ -57,6 +57,8 @@ const STRATEGIES: Record<StrategyName, (state: GameState, chapter: Chapter, opti
   cheapest: (s, c, os) => pick(os, (o) => [-cost(s, c, o), totalEffect(s, c, o)]),
   mostExpensive: (s, c, os) => pick(os, (o) => [cost(s, c, o), totalEffect(s, c, o)]),
   bestTotal: (s, c, os) => pick(os, (o) => [totalEffect(s, c, o), -cost(s, c, o)]),
+  /** The option the research usually favours (the design target for the hard-parts chapters); cheapest if B is not affordable. */
+  optionB: (s, c, os) => os.find((o) => o.id === "B") ?? pick(os, (o) => [-cost(s, c, o), totalEffect(s, c, o)]),
 };
 
 function pick(options: Option[], score: (o: Option) => number[]): Option {
@@ -154,6 +156,7 @@ export function analyseChapter(chapter: Chapter): BalanceReport {
       cheapest: playStrategy(chapter, "cheapest"),
       mostExpensive: playStrategy(chapter, "mostExpensive"),
       bestTotal: playStrategy(chapter, "bestTotal"),
+      optionB: playStrategy(chapter, "optionB"),
     },
   };
 }
