@@ -4,8 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { chapterMinutes } from "@/lib/playtime";
 import type { Profile, Run } from "@/lib/profile";
-import { CHAPTERS, chapterFor } from "@/lib/scenarios";
-import type { Environment, Level } from "@/lib/types";
+import { chapterLabel } from "@/lib/chapterTitle";
+import { CHAPTERS, chaptersFor } from "@/lib/scenarios";
+import type { ChapterDef, Environment, Level } from "@/lib/types";
 import { ENVIRONMENTS, LEVELS } from "@/lib/types";
 import { HeroWaves } from "./HeroWaves";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -66,7 +67,7 @@ export function StartPage({
   environment,
   onEnvironment,
   onIntroEnded,
-  onChooseRole,
+  onChooseChapter,
   onContinue,
   onOpenRun,
   onDeleteData,
@@ -76,7 +77,7 @@ export function StartPage({
   environment: Environment;
   onEnvironment: (e: Environment) => void;
   onIntroEnded: () => void;
-  onChooseRole: (environment: Environment, level: Level) => void;
+  onChooseChapter: (chapterId: string) => void;
   onContinue: () => void;
   onOpenRun: (run: Run) => void;
   onDeleteData: () => void;
@@ -85,14 +86,35 @@ export function StartPage({
   const current = profile.current;
   const dateFmt = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" });
   const hasStoredData = Boolean(profile.name || profile.introSeen || current || profile.runs.length);
-  const chapterTitle = (chapterId: string) => {
-    const def = CHAPTERS.find((c) => c.id === chapterId);
-    return def ? t.roleCards[def.environment][def.level].title : chapterId;
-  };
+  const chapterTitle = (chapterId: string) => chapterLabel(t, chapterId);
   const chapterLength = (chapterId: string) => {
     const def = CHAPTERS.find((c) => c.id === chapterId);
     return def ? def.scenarios.length + def.floating.length : 0;
   };
+
+  // A role with several chapters opens a chapter list in place of the cards.
+  const [openRole, setOpenRole] = useState<Level | null>(null);
+  const roleCardRefs = useRef<Partial<Record<Level, HTMLButtonElement | null>>>({});
+  const chapterListHeading = useRef<HTMLHeadingElement>(null);
+  const returnFocusTo = useRef<Level | null>(null);
+  useEffect(() => setOpenRole(null), [environment]);
+  useEffect(() => {
+    if (openRole) chapterListHeading.current?.focus();
+    else if (returnFocusTo.current) {
+      roleCardRefs.current[returnFocusTo.current]?.focus();
+      returnFocusTo.current = null;
+    }
+  }, [openRole]);
+  function chooseRole(level: Level) {
+    const defs = chaptersFor(environment, level);
+    if (defs.length === 1) onChooseChapter(defs[0]!.id);
+    else setOpenRole(level);
+  }
+  function closeChapterList() {
+    returnFocusTo.current = openRole;
+    setOpenRole(null);
+  }
+  const playedChapters = new Set(profile.runs.map((r) => r.chapterId));
 
   // "Choose your role": scroll to the roles and move focus to their heading.
   const rolesHeading = useRef<HTMLHeadingElement>(null);
@@ -239,26 +261,48 @@ export function StartPage({
           </div>
 
           <p className="roles-step2 mb-3.5 text-[13px] font-semibold uppercase tracking-[.14em] text-accent-light">{t.step2}</p>
+          {openRole ? (
+            <ChapterList
+              environment={environment}
+              level={openRole}
+              played={playedChapters}
+              headingRef={chapterListHeading}
+              onChoose={onChooseChapter}
+              onBack={closeChapterList}
+            />
+          ) : (
           <ul className="grid gap-[18px] [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
             {LEVELS.map((level, i) => {
               const card = t.roleCards[environment][level];
-              const def = chapterFor(environment, level);
+              const defs = chaptersFor(environment, level);
+              const def = defs[0]!;
               const minutes = chapterMinutes(def);
+              const range = defs.map(chapterMinutes);
               return (
                 <li key={`${environment}-${level}`} className="flex">
                   <button
+                    ref={(el) => {
+                      roleCardRefs.current[level] = el;
+                    }}
                     type="button"
-                    onClick={() => onChooseRole(environment, level)}
+                    aria-haspopup={defs.length > 1 ? "true" : undefined}
+                    onClick={() => chooseRole(level)}
                     className="flex min-h-[250px] w-full flex-col gap-3 rounded-[18px] bg-paper px-[26px] pb-[22px] pt-[26px] text-left text-ink shadow-[0_6px_18px_rgba(8,30,48,.25)] transition-[transform,box-shadow] duration-200 hover:-translate-y-[3px] hover:shadow-[0_14px_30px_rgba(8,30,48,.35)]"
                   >
                     <span className="font-display text-[15px] italic text-accent-text">{t.roleNumber(i + 1)}</span>
                     <span className="font-display text-2xl font-semibold leading-[1.15] tracking-[-0.01em] [overflow-wrap:anywhere]">{card.title}</span>
                     <span className="text-base leading-[1.55] text-ink-soft">{card.conflict}</span>
                     <span className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-3.5 text-sm text-muted">
-                      <span>
-                        {t.situations(def.scenarios.length + def.floating.length)} · <span aria-hidden="true">{t.playTime(minutes)}</span>
-                        <span className="sr-only">{t.playTimeLabel(minutes)}</span>
-                      </span>
+                      {defs.length > 1 ? (
+                        <span>
+                          {t.chapterCount(defs.length)} · {t.minutesEach(Math.min(...range), Math.max(...range))}
+                        </span>
+                      ) : (
+                        <span>
+                          {t.situations(def.scenarios.length + def.floating.length)} · <span aria-hidden="true">{t.playTime(minutes)}</span>
+                          <span className="sr-only">{t.playTimeLabel(minutes)}</span>
+                        </span>
+                      )}
                       <span aria-hidden="true" className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-water">
                         <ArrowRight color="#fff" />
                       </span>
@@ -268,6 +312,7 @@ export function StartPage({
               );
             })}
           </ul>
+          )}
           {environment === "shopfloor" && <p className="mt-3 text-sm text-water-text">{t.shopfloorTitlesNote}</p>}
 
           {profile.runs.length > 0 && (
@@ -340,6 +385,90 @@ export function StartPage({
         </dialog>
       )}
     </div>
+  );
+}
+
+/** The chapters of one role, in order, on the dark roles section. Esc or "Back" returns to the role cards. */
+function ChapterList({
+  environment,
+  level,
+  played,
+  headingRef,
+  onChoose,
+  onBack,
+}: {
+  environment: Environment;
+  level: Level;
+  played: Set<string>;
+  headingRef: React.RefObject<HTMLHeadingElement | null>;
+  onChoose: (chapterId: string) => void;
+  onBack: () => void;
+}) {
+  const { t } = useLocale();
+  const defs: ChapterDef[] = chaptersFor(environment, level);
+  const next = defs.find((d) => !played.has(d.id));
+  return (
+    <section
+      aria-labelledby="chapter-list-title"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          e.stopPropagation();
+          onBack();
+        }
+      }}
+    >
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button
+          type="button"
+          onClick={onBack}
+          className="min-h-10 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-white/10"
+        >
+          {t.backToRoles}
+        </button>
+        <h3 id="chapter-list-title" ref={headingRef} tabIndex={-1} className="font-display text-2xl font-semibold text-paper">
+          {t.roleCards[environment][level].title}
+          <span className="sr-only"> · {t.pickChapter}</span>
+        </h3>
+      </div>
+      <ol className="mt-4 grid gap-[18px] [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
+        {defs.map((def, i) => {
+          const minutes = chapterMinutes(def);
+          const isPlayed = played.has(def.id);
+          const isNext = def === next;
+          return (
+            <li key={def.id} className="flex">
+              <button
+                type="button"
+                onClick={() => onChoose(def.id)}
+                className={`flex min-h-[190px] w-full flex-col gap-2.5 rounded-[18px] bg-paper px-[26px] pb-[22px] pt-[22px] text-left text-ink shadow-[0_6px_18px_rgba(8,30,48,.25)] transition-[transform,box-shadow] duration-200 hover:-translate-y-[3px] hover:shadow-[0_14px_30px_rgba(8,30,48,.35)]`}
+              >
+                <span className="flex items-center justify-between gap-2">
+                  <span className="font-display text-[15px] italic text-accent-text">{t.chapterNumber(i + 1)}</span>
+                  {isPlayed && (
+                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-up">
+                      <span aria-hidden="true">✓</span> {t.played}
+                    </span>
+                  )}
+                  {isNext && (
+                    <span className="rounded-full bg-water px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">{t.nextChapter}</span>
+                  )}
+                </span>
+                <span className="font-display text-2xl font-semibold leading-[1.15] tracking-[-0.01em]">{t.chapterTitles[def.id] ?? def.id}</span>
+                <span className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-3.5 text-sm text-muted">
+                  <span>
+                    {t.situations(def.scenarios.length + def.floating.length)} · <span aria-hidden="true">{t.playTime(minutes)}</span>
+                    <span className="sr-only">{t.playTimeLabel(minutes)}</span>
+                  </span>
+                  <span aria-hidden="true" className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-water">
+                    <ArrowRight color="#fff" />
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 

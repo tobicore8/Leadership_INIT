@@ -94,6 +94,8 @@ export interface ChapterDef {
   id: string;
   environment: Environment;
   level: Level;
+  /** Position within its role (1 = first). A role can have several chapters. */
+  order: number;
   scenarios: string[];
   floating: string[];
 }

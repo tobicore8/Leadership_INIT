@@ -65,3 +65,8 @@ Block marked `// TODO: native check (start page, design "Horizon")`, plus `close
 - `roleNumber`: "Č. 1"
 - `situations`: "4 situace", "9 situací" (2–4 vs. 5+)
 - `close`: "Zavřít"
+
+## Chapters per role and result screen (lib/i18n/cs.ts)
+
+- Block `// TODO: native check (chapters per role)`: chapter titles, "3 kapitoly", "každá ~10–20 min", "Kapitola 1", "Vyber si kapitolu", "Odehráno", "Další na řadě".
+- `askYourself`: "Zeptej se sám/sama sebe"; `tryThisMonday`: "Vyzkoušej v pondělí".

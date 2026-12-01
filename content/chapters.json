@@ -3,6 +3,7 @@
     "id": "office_project",
     "environment": "office",
     "level": "no_authority",
+    "order": 1,
     "scenarios": [
       "s01",
       "s02",
@@ -16,6 +17,7 @@
     "id": "office_first",
     "environment": "office",
     "level": "first_line",
+    "order": 1,
     "scenarios": [
       "s04",
       "s05",
@@ -31,14 +33,47 @@
     ]
   },
   {
+    "id": "office_first_2",
+    "environment": "office",
+    "level": "first_line",
+    "order": 2,
+    "scenarios": [
+      "s26",
+      "s27",
+      "s28",
+      "s32"
+    ],
+    "floating": [
+      "s33"
+    ]
+  },
+  {
+    "id": "office_first_3",
+    "environment": "office",
+    "level": "first_line",
+    "order": 3,
+    "scenarios": [
+      "s29",
+      "s30",
+      "s31",
+      "s34",
+      "s35"
+    ],
+    "floating": [
+      "s33"
+    ]
+  },
+  {
     "id": "office_senior",
     "environment": "office",
     "level": "senior",
+    "order": 1,
     "scenarios": [
       "s11",
       "s12",
       "s13",
-      "s14"
+      "s14",
+      "s36"
     ],
     "floating": [
       "s15",
@@ -49,6 +84,7 @@
     "id": "shop_coordinator",
     "environment": "shopfloor",
     "level": "no_authority",
+    "order": 1,
     "scenarios": [
       "s17",
       "s18",
@@ -62,6 +98,7 @@
     "id": "shop_meister",
     "environment": "shopfloor",
     "level": "first_line",
+    "order": 1,
     "scenarios": [
       "s20",
       "s21",
@@ -78,6 +115,7 @@
     "id": "shop_senior",
     "environment": "shopfloor",
     "level": "senior",
+    "order": 1,
     "scenarios": [
       "s25",
       "s12",

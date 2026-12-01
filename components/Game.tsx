@@ -17,7 +17,8 @@ import {
   type Profile,
   type Run,
 } from "@/lib/profile";
-import { CHAPTERS, chapterFor, getChapter } from "@/lib/scenarios";
+import { chapterLabel } from "@/lib/chapterTitle";
+import { CHAPTERS, getChapter } from "@/lib/scenarios";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { LocaleProvider, useLocale } from "./LocaleProvider";
 import type { Environment, GameState } from "@/lib/types";
@@ -79,10 +80,7 @@ function GameScreens({ video }: { video: VideoInfo }) {
     setScreen({ kind: "play", chapterId, run: Date.now(), initial });
   }
 
-  const titleOf = (chapterId: string) => {
-    const def = CHAPTERS.find((c) => c.id === chapterId);
-    return def ? t.roleCards[def.environment][def.level].title : chapterId;
-  };
+  const titleOf = (chapterId: string) => chapterLabel(t, chapterId);
   const current = profile.current;
 
   return (
@@ -104,7 +102,7 @@ function GameScreens({ video }: { video: VideoInfo }) {
             update((p) => withEnvironment(p, e));
           }}
           onIntroEnded={() => update(withIntroSeen)}
-          onChooseRole={(env, level) => startPlay(chapterFor(env, level).id)}
+          onChooseChapter={(chapterId) => startPlay(chapterId)}
           onContinue={() => current && startPlay(current.chapterId, current.state)}
           onOpenRun={(run: Run) => setScreen({ kind: "summary", chapterId: run.chapterId, state: run.state })}
           onDeleteData={() => {

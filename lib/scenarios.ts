@@ -93,6 +93,7 @@ const chapterSchema = z.array(
       id: z.string(),
       environment: z.enum(["office", "shopfloor"]),
       level: z.enum(["no_authority", "first_line", "senior"]),
+      order: z.number().int().min(1),
       scenarios: z.array(z.string()).min(1),
       floating: z.array(z.string()),
     })
@@ -352,8 +353,9 @@ export function getChapter(id: string, locale: Locale): Chapter {
   return ch;
 }
 
-export function chapterFor(environment: Environment, level: Level): ChapterDef {
-  const def = CHAPTERS.find((c) => c.environment === environment && c.level === level);
-  if (!def) throw new Error(`No chapter for ${environment}/${level}`);
-  return def;
+/** The chapters of a role, in playing order. Every role has at least one. */
+export function chaptersFor(environment: Environment, level: Level): ChapterDef[] {
+  const defs = CHAPTERS.filter((c) => c.environment === environment && c.level === level).sort((a, b) => a.order - b.order);
+  if (defs.length === 0) throw new Error(`No chapter for ${environment}/${level}`);
+  return defs;
 }

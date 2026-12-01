@@ -61,6 +61,24 @@ export const cs: Strings = {
       },
     },
   } satisfies Record<Environment, Record<Level, { title: string; conflict: string }>>,
+  // TODO: native check (chapters per role)
+  chapterTitles: {
+    office_project: "Vliv bez pravomoci",
+    office_first: "Z týmu do vedení",
+    office_first_2: "Hodnocení a výsledky",
+    office_first_3: "Lidé a personální případy",
+    office_senior: "Vedení vedoucích",
+    shop_coordinator: "Na lince",
+    shop_meister: "Vedení směny",
+    shop_senior: "Vedení mistrů",
+  } as Record<string, string>,
+  chapterCount: (n: number) => (n < 5 ? `${n} kapitoly` : `${n} kapitol`),
+  minutesEach: (min: number, max: number) => (min === max ? `každá ~${min} min` : `každá ~${min}–${max} min`),
+  chapterNumber: (n: number) => `Kapitola ${n}`,
+  pickChapter: "Vyber si kapitolu",
+  played: "Odehráno",
+  nextChapter: "Další na řadě",
+  // end TODO: native check
   shopfloorTitlesNote: "Názvy pozic ve výrobě se v jednotlivých závodech liší.",
   playTime: (min: number) => `~${min} min`, // TODO: native check
   playTimeLabel: (min: number) => `asi ${min} minut`, // TODO: native check
