@@ -82,6 +82,10 @@ export interface Scenario {
   options: Option[];
   callbacks: Callback[];
   debrief: string;
+  /** A question for the player's own job, shown after the debrief ("Ask yourself"). */
+  reflection?: string;
+  /** One practical tool in two or three lines ("Try this on Monday"). */
+  tryThis?: string;
   floating: boolean;
   variants?: Partial<Record<Environment, ScenarioVariant>>;
 }

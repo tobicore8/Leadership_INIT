@@ -86,6 +86,8 @@ export const en = {
   whatHappens: "What happens",
   earlierDecision: "Because of an earlier decision",
   research: "What research says",
+  askYourself: "Ask yourself",
+  tryThisMonday: "Try this on Monday",
   sources: "Sources",
   continue: "Continue",
   toSummary: "Chapter debrief",

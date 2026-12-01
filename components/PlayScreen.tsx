@@ -249,6 +249,22 @@ export function PlayScreen({
                 </ul>
               </details>
             </Card>
+            {(sc.reflection || sc.tryThis) && (
+              <Card className="flex flex-col gap-4">
+                {sc.reflection && (
+                  <div>
+                    <h3 className="text-lg font-semibold">{t.askYourself}</h3>
+                    <p className="mt-1 font-display text-lg italic">{sc.reflection}</p>
+                  </div>
+                )}
+                {sc.tryThis && (
+                  <div>
+                    <h3 className="text-lg font-semibold">{t.tryThisMonday}</h3>
+                    <p className="mt-1">{sc.tryThis}</p>
+                  </div>
+                )}
+              </Card>
+            )}
             <div>
               <Button onClick={next}>{state.capsized || state.index + 1 >= n ? t.toSummary : t.continue}</Button>
             </div>

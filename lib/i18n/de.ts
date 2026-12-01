@@ -85,6 +85,8 @@ export const de: Strings = {
   whatHappens: "Was passiert",
   earlierDecision: "Wegen einer früheren Entscheidung",
   research: "Was die Forschung sagt",
+  askYourself: "Frag dich selbst",
+  tryThisMonday: "Probier das am Montag",
   sources: "Quellen",
   continue: "Weiter",
   toSummary: "Kapitel-Debriefing",

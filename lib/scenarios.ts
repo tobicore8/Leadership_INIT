@@ -80,6 +80,8 @@ export const scenarioSchema = z
         .strict(),
     ),
     debrief: z.string(),
+    reflection: z.string().min(1).optional(),
+    tryThis: z.string().min(1).optional(),
     floating: z.boolean(),
     variants: z.object({ office: variantSchema.optional(), shopfloor: variantSchema.optional() }).strict().optional(),
   })
@@ -130,6 +132,8 @@ export const textsSchema = z
     you: z.string(),
     situation: z.string(),
     debrief: z.string(),
+    reflection: z.string().optional(),
+    tryThis: z.string().optional(),
     cast: z.record(z.string(), castTextSchema),
     options: z.record(
       z.string(),
@@ -185,6 +189,8 @@ export function extractTexts(sc: Scenario): ScenarioTexts {
     you: sc.you,
     situation: sc.situation,
     debrief: sc.debrief,
+    ...(sc.reflection !== undefined && { reflection: sc.reflection }),
+    ...(sc.tryThis !== undefined && { tryThis: sc.tryThis }),
     cast: castToTexts(sc.cast),
     options: Object.fromEntries(
       sc.options.map((o) => [
@@ -246,6 +252,8 @@ export function localizeScenario(base: Scenario, t: ScenarioTexts, label = base.
     you: t.you,
     situation: t.situation,
     debrief: t.debrief,
+    reflection: base.reflection !== undefined ? need(t.reflection, `${label} reflection`) : undefined,
+    tryThis: base.tryThis !== undefined ? need(t.tryThis, `${label} tryThis`) : undefined,
     cast: base.cast.map((m) => {
       const c = need(t.cast[m.id], `${label} cast.${m.id}`);
       return { ...m, name: c.name, position: c.position, details: c.details, aliases: c.aliases };

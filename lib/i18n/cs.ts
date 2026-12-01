@@ -87,6 +87,8 @@ export const cs: Strings = {
   whatHappens: "Co se stane",
   earlierDecision: "Kvůli dřívějšímu rozhodnutí",
   research: "Co říká výzkum",
+  askYourself: "Zeptej se sám/sama sebe", // TODO: native check
+  tryThisMonday: "Vyzkoušej v pondělí", // TODO: native check
   sources: "Zdroje",
   continue: "Pokračovat",
   toSummary: "Shrnutí kapitoly",
