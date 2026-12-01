@@ -25,6 +25,17 @@ import s22 from "@/content/scenarios/s22.json";
 import s23 from "@/content/scenarios/s23.json";
 import s24 from "@/content/scenarios/s24.json";
 import s25 from "@/content/scenarios/s25.json";
+import s26 from "@/content/scenarios/s26.json";
+import s27 from "@/content/scenarios/s27.json";
+import s28 from "@/content/scenarios/s28.json";
+import s29 from "@/content/scenarios/s29.json";
+import s30 from "@/content/scenarios/s30.json";
+import s31 from "@/content/scenarios/s31.json";
+import s32 from "@/content/scenarios/s32.json";
+import s33 from "@/content/scenarios/s33.json";
+import s34 from "@/content/scenarios/s34.json";
+import s35 from "@/content/scenarios/s35.json";
+import s36 from "@/content/scenarios/s36.json";
 import cs_s01 from "@/content/scenarios/i18n/cs/s01.json";
 import cs_s02 from "@/content/scenarios/i18n/cs/s02.json";
 import cs_s03 from "@/content/scenarios/i18n/cs/s03.json";
@@ -76,7 +87,7 @@ import de_s23 from "@/content/scenarios/i18n/de/s23.json";
 import de_s24 from "@/content/scenarios/i18n/de/s24.json";
 import de_s25 from "@/content/scenarios/i18n/de/s25.json";
 
-export const BASE: unknown[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25];
+export const BASE: unknown[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36];
 
 export const TEXTS: Record<string, Record<string, unknown>> = {
   cs: { s01: cs_s01, s02: cs_s02, s03: cs_s03, s04: cs_s04, s05: cs_s05, s06: cs_s06, s07: cs_s07, s08: cs_s08, s09: cs_s09, s10: cs_s10, s11: cs_s11, s12: cs_s12, s13: cs_s13, s14: cs_s14, s15: cs_s15, s16: cs_s16, s17: cs_s17, s18: cs_s18, s19: cs_s19, s20: cs_s20, s21: cs_s21, s22: cs_s22, s23: cs_s23, s24: cs_s24, s25: cs_s25 },

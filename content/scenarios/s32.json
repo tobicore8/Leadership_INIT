@@ -1,0 +1,123 @@
+{
+  "id": "s32",
+  "number": 32,
+  "title": "Four Weeks Left",
+  "competency": "Correcting your own hiring decision, setting expectations early.",
+  "anchors": [
+    "staw_1976",
+    "manzoni_barsoux_1998"
+  ],
+  "you": "Team Lead.",
+  "situation": "Nikola's probation ends in four weeks. His output is clearly below what the role needs: his CAD data needs heavy rework, and he misses about half his deadlines. You have mentioned it in passing, but never as \"this decides your probation\". Petra asks: \"Are we confirming him?\"",
+  "debrief": "People who made a decision tend to invest more in it when it starts failing, to prove it was right: escalation of commitment (Staw, 1976). Your first hire is exactly that trap. The probation period is the cheapest moment to correct a hiring mistake, but only if the person knew early what was expected. Option B is the fair version and still hurts, because the honesty came late. Option C is formally simple and costs trust: the team saw no warning, so it feels arbitrary.",
+  "reflection": "Which of your own decisions are you defending mainly because it was yours?",
+  "tryThis": "For every new hire, write down in week one what \"passed probation\" means, and review it with them in month two and month four.",
+  "floating": false,
+  "cast": [
+    {
+      "id": "nikola",
+      "name": "Nikola",
+      "position": "Your first hire",
+      "details": "Friendly, helpful, the team likes him.",
+      "aliases": [
+        "Nikola"
+      ]
+    },
+    {
+      "id": "petra",
+      "name": "Petra Lang",
+      "position": "Your boss",
+      "details": "She had doubts in the interview; you convinced her.",
+      "aliases": [
+        "Petra"
+      ]
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "position": "Has been reworking Nikola's surface data for two months without complaining",
+      "aliases": [
+        "Leo"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "Confirm him; he'll grow into it",
+      "effects": {
+        "team": 1,
+        "standing": 0,
+        "result": -1
+      },
+      "energy": 0,
+      "delayed": {
+        "effects": {
+          "result": -2
+        },
+        "when": "Six months later",
+        "outcome": "Nothing has changed except that letting him go is now much harder. Leo asks to move to another team."
+      },
+      "outcome": "Nikola is relieved. Petra raises an eyebrow and signs."
+    },
+    {
+      "id": "B",
+      "label": "Four honest weeks",
+      "description": "Tell Nikola today, in writing too, that his probation is at risk, and name three things that have to change in four weeks. Weekly check-ins. Decide on the evidence.",
+      "effects": {
+        "team": -1,
+        "standing": 1,
+        "result": 1
+      },
+      "energy": 3,
+      "outcome": "Nikola is shocked: \"Why are you only telling me now?\" He improves on two of the three points. You end the probation with a clear decision and he hears every reason for it."
+    },
+    {
+      "id": "C",
+      "label": "End it now",
+      "description": "Ask HR to end the probation without further conversation, while it is still simple.",
+      "effects": {
+        "team": -2,
+        "standing": 1,
+        "result": 1
+      },
+      "energy": 1,
+      "outcome": "Nikola leaves within two weeks. The team didn't see it coming and starts wondering who is next."
+    },
+    {
+      "id": "D",
+      "label": "Ask HR to extend the probation",
+      "effects": {
+        "team": 1,
+        "standing": -1,
+        "result": -1
+      },
+      "energy": 1,
+      "delayed": {
+        "effects": {
+          "result": -1
+        },
+        "when": "Three months later",
+        "outcome": "You face the same decision with less time and the same evidence."
+      },
+      "outcome": "HR explains what the guidelines allow: no simple extension, only a new arrangement that needs his agreement. Two weeks pass."
+    }
+  ],
+  "callbacks": [
+    {
+      "flag": "LEO_DEPENDENT",
+      "options": [
+        "A"
+      ],
+      "note": "Because Leo still waits for your approval on everything, he doesn't flag the rework, and the problem will arrive without warning."
+    },
+    {
+      "flag": "LEO_GROWING",
+      "options": [
+        "B"
+      ],
+      "energy": 2,
+      "note": "Because Leo has documented the rework, you already have the evidence."
+    }
+  ]
+}

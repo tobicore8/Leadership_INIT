@@ -1,0 +1,117 @@
+{
+  "id": "s28",
+  "number": 28,
+  "title": "The Third Conversation",
+  "competency": "Being clear and kind at the same time, knowing when to involve HR.",
+  "anchors": [
+    "green_mitchell_1979",
+    "manzoni_barsoux_1998",
+    "kluger_denisi_1996"
+  ],
+  "you": "Team Lead.",
+  "situation": "Four months later, two more of Sofia's drawings went to the supplier with wrong tolerances. You have had two conversations about it. In the second one she told you she is going through a divorce and sleeps badly. Martin from HR says the next step would be a formal improvement plan: written goals, eight weeks, documented check-ins.",
+  "debrief": "Leaders tend to explain poor performance by the person rather than the situation, and then respond with more control (Green & Mitchell, 1979). Once someone is labelled weak, they get less trust and less autonomy, and performance drops further: the set-up-to-fail syndrome (Manzoni & Barsoux, 1998). Option C is the quiet version of that. Support and a clear standard are not opposites: the formal plan is often the fairest option, because it says exactly what \"good enough\" means and gives a date. You are not her therapist; the assistance programme is.",
+  "reflection": "Is there someone in your team you are protecting from a conversation, and who pays for that?",
+  "tryThis": "Say the two parts separately. \"I'm sorry about what's going on at home, and here is what I can offer.\" Then: \"The standard for the work stays the same, and here is what it is.\"",
+  "floating": false,
+  "cast": [
+    {
+      "id": "sofia",
+      "name": "Sofia",
+      "position": "Former peer",
+      "details": "After your talk in Scenario 8 her work improved for two months. Since then the errors are back.",
+      "aliases": [
+        "Sofia"
+      ]
+    },
+    {
+      "id": "martin",
+      "name": "Martin Weber",
+      "position": "HR business partner for your department",
+      "aliases": [
+        "Martin",
+        "HR"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "More time, and you check her work",
+      "description": "Hold off on anything formal. You check her drawings yourself before release until things calm down at home.",
+      "effects": {
+        "team": 1,
+        "standing": -1,
+        "result": -1
+      },
+      "energy": 2,
+      "delayed": {
+        "effects": {
+          "team": -1
+        },
+        "when": "Two months later",
+        "outcome": "Others notice their drawings get normal reviews and Sofia's get yours. Someone asks whether \"going through something\" is now how you get a pass."
+      },
+      "outcome": "Sofia is grateful. Your own work slides into the evenings."
+    },
+    {
+      "id": "B",
+      "label": "Formal plan, with support",
+      "description": "Start the improvement plan with Martin, but write it with Sofia: two clear goals, a weekly check-in, and the employee assistance programme for the divorce.",
+      "effects": {
+        "team": -2,
+        "standing": 1,
+        "result": 1
+      },
+      "energy": 3,
+      "delayed": {
+        "effects": {
+          "result": 1
+        },
+        "when": "After eight weeks",
+        "outcome": "She meets both goals. In the last check-in she says the clear standard helped more than the patience did."
+      },
+      "outcome": "Sofia cries in the meeting and calls it a warning. Sam asks you at lunch whether everyone is now one mistake away from HR."
+    },
+    {
+      "id": "C",
+      "label": "Move her quietly",
+      "description": "Give her less critical work, such as documentation and change requests, without a formal process and without saying why.",
+      "effects": {
+        "team": -1,
+        "standing": 0,
+        "result": 1
+      },
+      "energy": 1,
+      "outcome": "The errors stop. Sofia works out that she has been sidelined and starts doing the minimum."
+    },
+    {
+      "id": "D",
+      "label": "Hand it to HR",
+      "description": "Ask Martin to take it from here; HR knows the process better than you do.",
+      "effects": {
+        "team": -2,
+        "standing": -1,
+        "result": 0
+      },
+      "energy": 0,
+      "outcome": "Martin sends Sofia an invitation she doesn't understand. She tells you, \"You just handed me over.\" Martin reminds you that the plan needs her manager in the room."
+    }
+  ],
+  "callbacks": [
+    {
+      "flag": "BLURRED_BOUNDARY",
+      "options": [
+        "B"
+      ],
+      "addDelayed": {
+        "effects": {
+          "result": -1
+        },
+        "when": "After eight weeks",
+        "outcome": "Sofia didn't take the plan seriously in the first weeks, so the improvement comes later than it could have."
+      },
+      "note": "Because you stayed one of the group at the lunch table, Sofia still sees you as a friend first."
+    }
+  ]
+}

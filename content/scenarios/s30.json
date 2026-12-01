@@ -1,0 +1,122 @@
+{
+  "id": "s30",
+  "number": 30,
+  "title": "Two People, One Team",
+  "competency": "Mediating early, keeping a conflict about the work, not taking sides by friendship.",
+  "anchors": [
+    "jehn_1995",
+    "de_dreu_weingart_2003"
+  ],
+  "you": "Team Lead.",
+  "situation": "In last week's design review Jana called Maya's door-seal concept \"amateur work\" in front of the supplier. Since then they only talk by email, with you in copy. Today there are eleven emails between them about one bracket. Two engineers have started eating lunch with one or the other. The seal design is due in three weeks.",
+  "debrief": "Teams have two kinds of conflict. Task conflict is disagreement about the work; relationship conflict is personal. Relationship conflict clearly hurts team performance, and task conflict often turns into it when nobody steps in (Jehn, 1995; De Dreu & Weingart, 2003). Option B separates the two: it keeps the useful technical disagreement and stops the personal part. Separating people (A) removes the symptom and moves the conflict to the interface. Backing the expert (D) can be right on the facts and still turn a review into a verdict on a person.",
+  "reflection": "Which disagreement in your team is still about the work, and which has become about the people?",
+  "tryThis": "When two people copy you into their argument, reply to both with one line: \"Let's take 30 minutes together tomorrow,\" and stop answering the emails.",
+  "floating": false,
+  "cast": [
+    {
+      "id": "jana",
+      "name": "Jana",
+      "position": "Strongest engineer technically",
+      "details": "Blunt.",
+      "aliases": [
+        "Jana"
+      ]
+    },
+    {
+      "id": "maya",
+      "name": "Maya",
+      "position": "Your close colleague for years",
+      "details": "Fast, pragmatic, well liked.",
+      "aliases": [
+        "Maya"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "Separate them",
+      "description": "Give Jana the bracket and Maya the seal, so they don't have to work together.",
+      "effects": {
+        "team": 1,
+        "standing": 0,
+        "result": -1
+      },
+      "energy": 1,
+      "delayed": {
+        "effects": {
+          "result": -1
+        },
+        "when": "Six weeks later",
+        "outcome": "The bracket and the seal meet at one interface. Neither checked the other's side, and the first prototype leaks."
+      },
+      "outcome": "The email storm stops."
+    },
+    {
+      "id": "B",
+      "label": "One meeting, two rules",
+      "description": "Sit down with both. First the technical question: which seal concept and why. Then the working rules: disagreement in reviews is welcome, judging the person is not.",
+      "effects": {
+        "team": 2,
+        "standing": 0,
+        "result": -1
+      },
+      "energy": 3,
+      "outcome": "Two hours that feel like ten. Jana apologises for \"amateur\" but not for the critique. Maya admits the critique was partly right. The seal slips a week."
+    },
+    {
+      "id": "C",
+      "label": "\"Be professional\"",
+      "description": "Tell both separately that you expect them to behave like professionals, or it goes to Petra.",
+      "effects": {
+        "team": -1,
+        "standing": 1,
+        "result": 1
+      },
+      "energy": 0,
+      "delayed": {
+        "effects": {
+          "result": -1
+        },
+        "when": "Three weeks later",
+        "outcome": "A tolerance question between them falls into the gap; each assumed the other had checked."
+      },
+      "outcome": "The tone in emails becomes polite. The copies to you continue."
+    },
+    {
+      "id": "D",
+      "label": "Back the one who is right",
+      "description": "On the facts, Jana's critique of the seal is correct. Say so in the next review and move on.",
+      "effects": {
+        "team": -1,
+        "standing": 1,
+        "result": 1
+      },
+      "energy": 1,
+      "outcome": "The design improves. Maya feels publicly corrected by her old friend; the lunch groups become camps."
+    }
+  ],
+  "callbacks": [
+    {
+      "flag": "BLURRED_BOUNDARY",
+      "options": [
+        "D"
+      ],
+      "set": {
+        "team": -2
+      },
+      "note": "Because you stayed one of the group at the lunch table, Maya expects you on her side."
+    },
+    {
+      "flag": "JANA_PASSED_OVER",
+      "options": [
+        "B"
+      ],
+      "set": {
+        "team": 1
+      },
+      "note": "Because you passed Jana over in the ratings, she reads the meeting as you protecting Maya again."
+    }
+  ]
+}

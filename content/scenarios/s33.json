@@ -1,0 +1,109 @@
+{
+  "id": "s33",
+  "number": 33,
+  "title": "\"Please Don't Tell Anyone\"",
+  "competency": "Knowing what you can and can't promise, protecting the person who speaks up.",
+  "anchors": [
+    "cortina_magley_2003",
+    "edmondson_1999"
+  ],
+  "you": "Leader (any level).",
+  "situation": "After a meeting Maya closes the door. She tells you that Richard Hahn has commented on her looks several times in project meetings and last week stood far too close to her at the coffee machine and put his hand on her back. \"Please don't tell anyone. I just wanted someone to know. I don't want to be the one who makes trouble.\"",
+  "debrief": "Many people who experience mistreatment at work don't report it, because speaking up often brings retaliation, especially when the other person has more power (Cortina & Magley, 2003). That is why the first person they tell matters so much. In most companies' guidelines, a manager who learns of harassment has to act, whatever the person asks. You can promise discretion, not secrecy. Option A feels loyal and leaves Maya, and the next person, unprotected. Option C protects nobody: it warns the accused and identifies the person who spoke up.",
+  "reflection": "Do you know exactly whom you would have to inform, and what your company requires of you, before someone closes the door?",
+  "tryThis": "Learn one sentence: \"Thank you for telling me. I'll handle this as discreetly as I can, but I can't promise to keep it secret, because I have to protect you and others. Here is what happens next.\" Then look up your company's complaint process, before you need it.",
+  "floating": true,
+  "cast": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "position": "Member of your team",
+      "aliases": [
+        "Maya"
+      ]
+    },
+    {
+      "id": "richard",
+      "name": "Richard Hahn",
+      "position": "Senior programme manager in another department",
+      "details": "Influential, well connected.",
+      "aliases": [
+        "Hahn",
+        "Richard"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "Promise to keep it to yourself",
+      "description": "\"Of course. It stays between us. Tell me if anything else happens.\"",
+      "effects": {
+        "team": 1,
+        "standing": 0,
+        "result": 0
+      },
+      "energy": 0,
+      "delayed": {
+        "effects": {
+          "team": -1,
+          "standing": -2
+        },
+        "when": "Two months later",
+        "outcome": "A trainee in another team files a complaint about Hahn. In the investigation it comes out that you knew two months earlier and did nothing."
+      },
+      "outcome": "Maya is relieved."
+    },
+    {
+      "id": "B",
+      "label": "Discretion yes, secrecy no",
+      "description": "Thank her. Tell her honestly that you can't keep this to yourself, because the company's guidelines require you to act. Explain what happens next: who you will inform, that she will be involved in every step, and that retaliation is not allowed. Ask what she needs right now, for example not being in meetings with Hahn.",
+      "effects": {
+        "team": -1,
+        "standing": 1,
+        "result": -1
+      },
+      "energy": 3,
+      "outcome": "Maya is angry at first: \"I told you so you'd listen, not so you'd report it.\" The next day she comes to the meeting with HR. You rearrange the project meetings so she doesn't sit with Hahn, which costs a week of coordination."
+    },
+    {
+      "id": "C",
+      "label": "Deal with Hahn yourself",
+      "description": "Have a quiet word with Hahn and tell him to stop.",
+      "effects": {
+        "team": 0,
+        "standing": -2,
+        "result": 0
+      },
+      "energy": 2,
+      "delayed": {
+        "effects": {
+          "team": -1
+        },
+        "when": "Three weeks later",
+        "outcome": "Hahn works out it was Maya. She is dropped from a programme review she was due to present. There is no record that anything was reported."
+      },
+      "outcome": "Hahn denies everything and asks who said it."
+    },
+    {
+      "id": "D",
+      "label": "Point her to HR",
+      "description": "Tell her she should report it herself and send her the link to the complaints process.",
+      "effects": {
+        "team": 0,
+        "standing": 0,
+        "result": 0
+      },
+      "energy": 0,
+      "delayed": {
+        "effects": {
+          "standing": -1
+        },
+        "when": "Two months later",
+        "outcome": "As in Option A, it comes out that her manager knew. Sending a link didn't count as acting."
+      },
+      "outcome": "Maya says \"OK\" and doesn't report it."
+    }
+  ],
+  "callbacks": []
+}

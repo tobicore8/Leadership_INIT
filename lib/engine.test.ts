@@ -16,8 +16,8 @@ function at(chapter: Chapter, scenarioId: string, patch: Partial<GameState> = {}
 
 describe("content rules (docs/leadership_init_v2.md)", () => {
   const all = Object.values(SCENARIOS);
-  it("has 25 scenarios and six chapters that reference existing scenarios", () => {
-    expect(all).toHaveLength(25);
+  it("has 36 scenarios and six chapters that reference existing scenarios", () => {
+    expect(all).toHaveLength(36);
     expect(CHAPTERS.map((c) => c.id)).toEqual(["office_project", "office_first", "office_senior", "shop_coordinator", "shop_meister", "shop_senior"]);
     for (const c of CHAPTERS) for (const id of [...c.scenarios, ...c.floating]) expect(SCENARIOS[id], id).toBeDefined();
   });

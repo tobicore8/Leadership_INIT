@@ -1,0 +1,94 @@
+{
+  "id": "s34",
+  "number": 34,
+  "title": "The Disclosure",
+  "competency": "Responding to a disclosure, adjusting the work without becoming the therapist, confidentiality.",
+  "anchors": [
+    "brohan_2012",
+    "ragins_2008"
+  ],
+  "you": "Team Lead.",
+  "situation": "In your one-on-one Sam tells you he has been diagnosed with depression. He is in treatment and has started medication. Concentrating is hard, and some mornings he can barely get going. He wants to keep working and asks you not to tell the team. His part of the crash-load analysis is due in three weeks.",
+  "debrief": "The main reason people don't disclose a mental health problem at work is fear of being treated differently, and how the first conversation goes decides whether they ask for help again (Brohan et al., 2012; Ragins, 2008). The person disclosing already decided to keep working; your job is to make that workable, not to decide for them (A) or behind their back (D). You don't need details about the diagnosis, and you shouldn't share any. Adjusting the work is your job; treatment is not.",
+  "reflection": "If someone told you this tomorrow, do you know what support your company offers and how to reach it?",
+  "tryThis": "Three questions for any disclosure: \"What would help at work?\", \"What should the team know, if anything?\", \"When shall we check in again?\"",
+  "floating": false,
+  "cast": [
+    {
+      "id": "sam",
+      "name": "Sam",
+      "position": "Your close colleague for years, now in your team",
+      "details": "Usually the one who makes the team laugh.",
+      "aliases": [
+        "Sam"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "\"Take time off until you're better\"",
+      "effects": {
+        "team": -2,
+        "standing": 0,
+        "result": -1
+      },
+      "energy": 0,
+      "outcome": "You mean it kindly. Sam hears that he is a problem to be removed. He says he's fine, goes back to his desk and doesn't raise it again."
+    },
+    {
+      "id": "B",
+      "label": "Listen, then adjust the work together",
+      "description": "Thank him for telling you. Ask what would help at work: flexible start times, fewer parallel tasks, a clear priority list. Agree together what, if anything, the team hears (\"Sam is focusing on the crash loads\"). Point him to occupational health and the assistance programme, and agree a short weekly check-in.",
+      "effects": {
+        "team": 2,
+        "standing": 0,
+        "result": -1
+      },
+      "energy": 3,
+      "outcome": "Sam starts at ten and drops two side tasks. The analysis is a week late. Petra asks why; you tell her it's a capacity issue and nothing more."
+    },
+    {
+      "id": "C",
+      "label": "Respect his privacy and change nothing",
+      "description": "Thank him and leave everything as it is, so he doesn't feel singled out.",
+      "effects": {
+        "team": 0,
+        "standing": 0,
+        "result": 0
+      },
+      "energy": 0,
+      "delayed": {
+        "effects": {
+          "team": -1,
+          "result": -1
+        },
+        "when": "Three weeks later",
+        "outcome": "He misses the deadline by two weeks and is ashamed. He says, \"I told you, and nothing changed.\""
+      },
+      "outcome": "Sam seems relieved."
+    },
+    {
+      "id": "D",
+      "label": "Quietly take work off him",
+      "description": "Redistribute half his tasks to others without discussing it with him.",
+      "effects": {
+        "team": -1,
+        "standing": 0,
+        "result": 1
+      },
+      "energy": 1,
+      "outcome": "The analysis is on time. Sam notices he has been taken off things without being asked. Two colleagues ask why their workload went up and Sam's went down."
+    }
+  ],
+  "callbacks": [
+    {
+      "flag": "BLURRED_BOUNDARY",
+      "options": [
+        "B"
+      ],
+      "energy": 2,
+      "note": "Because Sam talks to you as a friend, the conversation is easier; you also tell him you'll handle it as his team lead, not only as his friend."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "id": "s36",
+  "number": 36,
+  "title": "The Name on the List",
+  "competency": "Fair process in a decision nobody likes, being present instead of distancing yourself.",
+  "anchors": [
+    "brockner_1994",
+    "folger_skarlicki_1998",
+    "colquitt_2001"
+  ],
+  "you": "Senior Manager, three team leads, 25 engineers.",
+  "situation": "After the hybrid cancellation (Scenario 12), the department has to cut two of its 25 positions. You have to send HR two names by Friday, and the people affected will be told the following week. The legal side (selection rules, notice periods, works council involvement) is HR's; which roles the department can lose is your call.",
+  "debrief": "People who lose their jobs, and the colleagues who stay, react much less negatively when they see the process as fair (Brockner et al., 1994). Yet managers who feel responsible for a layoff tend to distance themselves from the people affected, exactly when presence matters most (Folger & Skarlicki, 1998). Option C is that distancing. Option D feels loyal, but a fight you will lose takes preparation time from the people you are fighting for.",
+  "reflection": "If you had to deliver this news tomorrow, could you explain the criteria in two sentences?",
+  "tryThis": "Write down, now, which skills your area needs most in the next two years. That list is your criteria if the day comes, and a development plan if it doesn't.",
+  "floating": false,
+  "cast": [
+    {
+      "id": "hannah",
+      "name": "Hannah",
+      "position": "One of your team leads",
+      "aliases": [
+        "Hannah"
+      ]
+    },
+    {
+      "id": "martin",
+      "name": "Martin Weber",
+      "position": "HR business partner",
+      "aliases": [
+        "Martin",
+        "HR"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "Each team lead proposes one name",
+      "effects": {
+        "team": -1,
+        "standing": 0,
+        "result": 0
+      },
+      "energy": 1,
+      "delayed": {
+        "effects": {
+          "result": -2
+        },
+        "when": "Three months later",
+        "outcome": "One of the two was the only engineer who knew the new crash-simulation tool."
+      },
+      "outcome": "The decision is spread out, and your leads hate you for it. Two of them pick the newest person in their team, not the least critical role."
+    },
+    {
+      "id": "B",
+      "label": "Clear criteria, said to people's faces",
+      "description": "Agree criteria with HR based on the skills the next phase of Kestrel needs. Choose the two roles yourself and document why. Tell both people personally with HR in the room, then tell the whole department the same day what happened and why.",
+      "effects": {
+        "team": -1,
+        "standing": 1,
+        "result": 0
+      },
+      "energy": 3,
+      "delayed": {
+        "effects": {
+          "team": 1
+        },
+        "when": "One month later",
+        "outcome": "The others don't like the outcome but understand how it was made. Nobody updates their CV in a panic."
+      },
+      "outcome": "Two of the hardest conversations of your career. One of the two thanks you for telling him yourself."
+    },
+    {
+      "id": "C",
+      "label": "Let HR handle the conversations",
+      "description": "You choose the names but stay out of the meetings, to protect your relationship with the team.",
+      "effects": {
+        "team": -2,
+        "standing": -1,
+        "result": 0
+      },
+      "energy": 0,
+      "outcome": "Both hear it from someone they have never met. The department hears it from the two of them, before you say anything."
+    },
+    {
+      "id": "D",
+      "label": "Fight the cut",
+      "description": "Propose to save the money by cutting the contractor budget instead, and take it to the board.",
+      "effects": {
+        "team": 2,
+        "standing": -2,
+        "result": -1
+      },
+      "energy": 2,
+      "delayed": {
+        "effects": {
+          "team": -1,
+          "standing": -1
+        },
+        "when": "One month later",
+        "outcome": "The board says no. The cut goes ahead three weeks later, with less time to prepare the people affected."
+      },
+      "outcome": "Your team hears you are fighting for them."
+    }
+  ],
+  "callbacks": [
+    {
+      "flag": "HANNAH_ALLY",
+      "options": [
+        "B"
+      ],
+      "set": {
+        "standing": 2
+      },
+      "note": "Because you once addressed Hannah's disappointment directly, she backs your criteria in front of the other leads."
+    },
+    {
+      "flag": "HANNAH_CYNIC",
+      "options": "all",
+      "add": {
+        "team": -1
+      },
+      "note": "Because Hannah's cynicism was never addressed, she tells her team the criteria were made to fit names already chosen."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "s31",
+  "number": 31,
+  "title": "The Raise You Can't Give",
+  "competency": "Not promising what you don't control, explaining a \"no\", retention without money.",
+  "anchors": [
+    "adams_1965",
+    "greenberg_1990",
+    "colquitt_2001"
+  ],
+  "you": "Team Lead. You can propose pay changes; Petra and HR decide.",
+  "situation": "Jana asks for a 12% raise. A supplier has offered her a senior role, and she says she would rather stay. Last week Petra announced a freeze: no salary changes outside the annual round, which is eight months away. Jana wants an answer by Friday.",
+  "debrief": "People judge pay by comparison, with colleagues and with the market (Adams, 1965). That is why exceptions rarely stay private (C). How a \"no\" is delivered matters almost as much as the \"no\" itself: in Greenberg's (1990) study, a pay cut that was explained thoroughly and respectfully led to far less retaliation than one that wasn't. Option A is the most common mistake of new leaders: a promise about something you don't control turns a disappointment into a betrayal.",
+  "reflection": "What have you promised your team recently that someone else has to approve?",
+  "tryThis": "When you can't say yes, say three things: what you can't do, why, and what you can do instead, with a date.",
+  "floating": false,
+  "cast": [
+    {
+      "id": "jana",
+      "name": "Jana",
+      "position": "Strongest engineer technically",
+      "details": "At the bottom of her salary band.",
+      "aliases": [
+        "Jana"
+      ]
+    },
+    {
+      "id": "petra",
+      "name": "Petra Lang",
+      "position": "Your boss",
+      "aliases": [
+        "Petra"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "\"Leave it with me\"",
+      "description": "Tell her you'll make sure it happens in the next round.",
+      "effects": {
+        "team": 1,
+        "standing": 0,
+        "result": 0
+      },
+      "energy": 0,
+      "delayed": {
+        "effects": {
+          "team": -2,
+          "standing": -1
+        },
+        "when": "Next salary round",
+        "outcome": "The round brings 3% for everyone. Jana resigns and tells the team you promised her twelve."
+      },
+      "outcome": "Jana turns down the offer."
+    },
+    {
+      "id": "B",
+      "label": "An honest \"not now\", and what you can do",
+      "description": "Tell her clearly that no raise is possible before the round, and why. Then offer what you control: the lead on the next facelift package, a training budget, and a written case from you to Petra for the round.",
+      "effects": {
+        "team": 1,
+        "standing": -1,
+        "result": 0
+      },
+      "energy": 2,
+      "outcome": "Jana is disappointed and says she'll give it six months. Petra is not pleased to receive a pay case in a freeze, but takes it."
+    },
+    {
+      "id": "C",
+      "label": "Push for an exception now",
+      "description": "Take it to Petra and HR as a retention case and ask for a counter-offer.",
+      "effects": {
+        "team": 0,
+        "standing": -1,
+        "result": 1
+      },
+      "energy": 3,
+      "delayed": {
+        "effects": {
+          "team": -1
+        },
+        "when": "Two months later",
+        "outcome": "Pay is not as secret as people think. Two others learn that resigning gets you a raise in a freeze, and one of them tries it."
+      },
+      "outcome": "After two weeks of meetings, Petra approves 6% as an exception. Jana stays."
+    },
+    {
+      "id": "D",
+      "label": "\"If it's about money, take the offer\"",
+      "effects": {
+        "team": -1,
+        "standing": 1,
+        "result": -1
+      },
+      "energy": 0,
+      "outcome": "Jana takes the offer. Petra appreciates that you held the line on the freeze. Her last day is in five weeks, in the middle of the Kestrel tooling freeze."
+    }
+  ],
+  "callbacks": [
+    {
+      "flag": "JANA_PASSED_OVER",
+      "options": [
+        "B"
+      ],
+      "set": {
+        "team": 0
+      },
+      "note": "Because you rated Jana only \"Meets\", the rating is part of why she is looking, and your written case for her is less credible."
+    },
+    {
+      "flag": "RATED_ON_EVIDENCE",
+      "options": [
+        "C"
+      ],
+      "set": {
+        "standing": 0
+      },
+      "note": "Because you rated Jana on documented results, her rating backs your case."
+    }
+  ]
+}

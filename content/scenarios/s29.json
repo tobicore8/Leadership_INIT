@@ -1,0 +1,99 @@
+{
+  "id": "s29",
+  "number": 29,
+  "title": "Mondays",
+  "competency": "Raising a pattern without diagnosing, fairness to the people who cover.",
+  "anchors": [
+    "harrison_martocchio_1998",
+    "johns_2010"
+  ],
+  "you": "Team Lead.",
+  "situation": "Tomasz has called in sick on five of the last eight Mondays, always for one day, and always within the company's absence rules. In the team chat someone posted a calendar emoji next to \"Tomasz's long weekend\". Maya asks you, half joking, whether the Monday rule also applies to her.",
+  "debrief": "Absence has many causes at once: health, caring duties, attitudes to the job, and the absence norms of the group (Harrison & Martocchio, 1998). The opposite problem, people coming to work sick, costs just as much and is harder to see (Johns, 2010). Your job is to notice a pattern and ask about work, never to diagnose. Option D shows why: what a manager may ask about sickness is set by the company's guidelines, and HR knows the limits. Ignoring the pattern (A) is not neutral; the people who cover pay for it.",
+  "reflection": "Who in your team quietly covers for someone else, and do you know it?",
+  "tryThis": "After any absence, a two-minute check-in: \"Welcome back. Are you OK to work? Is there anything you need from me?\" Do it for everyone, every time, so it is never a signal.",
+  "floating": false,
+  "cast": [
+    {
+      "id": "tomasz",
+      "name": "Tomasz",
+      "position": "Engineer, based at the plant, joins remotely",
+      "details": "Good work when he is there.",
+      "aliases": [
+        "Tomasz"
+      ]
+    },
+    {
+      "id": "maya",
+      "name": "Maya",
+      "position": "Has covered Tomasz's plant meetings four times this quarter",
+      "aliases": [
+        "Maya"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "Leave it; sick leave is private",
+      "effects": {
+        "team": 0,
+        "standing": 0,
+        "result": -1
+      },
+      "energy": 0,
+      "delayed": {
+        "effects": {
+          "team": -1
+        },
+        "when": "Next month",
+        "outcome": "Maya stops covering without being asked. Two plant meetings happen without Exterior, and a tooling change goes through without your input."
+      },
+      "outcome": "Nothing changes on Mondays."
+    },
+    {
+      "id": "B",
+      "label": "A return-to-work talk",
+      "description": "After his next absence, a short private talk: \"I've noticed a pattern on Mondays. How are you? Is there anything at work that makes Mondays hard?\" No questions about diagnosis.",
+      "effects": {
+        "team": 1,
+        "standing": 0,
+        "result": -1
+      },
+      "energy": 2,
+      "outcome": "Tomasz is defensive at first. Then he says he drives four hours every weekend to care for his father, and Mondays are when it catches up with him. You agree that he works from home on Mondays and moves the plant meetings to Tuesdays. The re-planning costs the team a week."
+    },
+    {
+      "id": "C",
+      "label": "Ask HR for a note from day one",
+      "description": "Ask HR to require a doctor's note from Tomasz's first day of absence.",
+      "effects": {
+        "team": -1,
+        "standing": 1,
+        "result": 1
+      },
+      "energy": 1,
+      "outcome": "The Monday absences stop. Tomasz comes in, does exactly his hours and no longer joins anything optional. The team reads it as a warning to everyone."
+    },
+    {
+      "id": "D",
+      "label": "Make it a team rule",
+      "description": "Announce in the team meeting that absences have to be reported to you by 8 am with a reason.",
+      "effects": {
+        "team": -2,
+        "standing": 0,
+        "result": 0
+      },
+      "energy": 1,
+      "delayed": {
+        "effects": {
+          "standing": -1
+        },
+        "when": "Two weeks later",
+        "outcome": "HR tells you the rule goes beyond the company's absence guidelines and has to be withdrawn."
+      },
+      "outcome": "Everyone knows who the rule is for."
+    }
+  ],
+  "callbacks": []
+}

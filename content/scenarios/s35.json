@@ -1,0 +1,112 @@
+{
+  "id": "s35",
+  "number": 35,
+  "title": "The Expense Report",
+  "competency": "Same rules for everyone, not investigating yourself, not covering up.",
+  "anchors": [
+    "trevino_1992",
+    "colquitt_2001"
+  ],
+  "you": "Team Lead. You approve your team's expenses.",
+  "situation": "Hannah's expense report lists a supplier visit in Brno with a hotel night and dinner for two, €340. Yesterday the supplier's engineer mentioned in passing that they haven't seen anyone from Nordwerk since spring. The code of conduct says managers must report suspected misconduct. Your approval is due today.",
+  "debrief": "How misconduct is handled shapes everyone's sense of justice, not only the person's: colleagues watch whether the rules apply to stars too (Treviño, 1992). Your job is neither to judge nor to investigate; it is to make sure the right people look at it. Asking for an explanation first (B) is fair, because many cases are honest mistakes. Deciding privately (D) is the trap for decent managers: it feels kind and makes you part of the problem. With a former rival, watch both ways: being harder to prove you're not biased, or softer to prove the same.",
+  "reflection": "Is there a rule in your team that applies to everyone except the person you can't do without?",
+  "tryThis": "Find out who your compliance contact is and what \"suspected misconduct\" means in your company's code, before you need it.",
+  "floating": false,
+  "cast": [
+    {
+      "id": "hannah",
+      "name": "Hannah",
+      "position": "Senior engineer",
+      "details": "Applied for your job (Scenario 6). Indispensable for the Kestrel crash-structure milestone in five weeks.",
+      "aliases": [
+        "Hannah"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "Approve it; it's small",
+      "effects": {
+        "team": 0,
+        "standing": 0,
+        "result": 1
+      },
+      "energy": 0,
+      "delayed": {
+        "effects": {
+          "standing": -2
+        },
+        "when": "Quarterly audit",
+        "outcome": "An audit finds three similar reports, all approved by you. The question is no longer about Hannah but about your approvals."
+      },
+      "outcome": "The milestone stays on track."
+    },
+    {
+      "id": "B",
+      "label": "Ask, then report if it doesn't add up",
+      "description": "Don't approve yet. Ask Hannah neutrally for the receipts and the meeting notes. If the explanation doesn't hold, pass it to Compliance and let them investigate.",
+      "effects": {
+        "team": -1,
+        "standing": 1,
+        "result": -1
+      },
+      "energy": 2,
+      "outcome": "Hannah says she combined the visit with a private trip and \"mixed up the dates\". The receipts don't match. You report it. Compliance takes over, and Hannah is off the project for two weeks during the review."
+    },
+    {
+      "id": "C",
+      "label": "Report straight to Compliance",
+      "description": "Pass it on without asking Hannah anything.",
+      "effects": {
+        "team": -2,
+        "standing": 2,
+        "result": -1
+      },
+      "energy": 1,
+      "outcome": "Half of it turns out to be a booking error by the travel office; half doesn't. Hannah learns you reported her without a word and assumes it is about the job you both applied for."
+    },
+    {
+      "id": "D",
+      "label": "Settle it between you",
+      "description": "Tell Hannah you noticed, ask her to pay back the €340, and leave it there.",
+      "effects": {
+        "team": 1,
+        "standing": -1,
+        "result": 0
+      },
+      "energy": 1,
+      "delayed": {
+        "effects": {
+          "standing": -1
+        },
+        "when": "Quarterly audit",
+        "outcome": "The audit finds the earlier reports. You knew and decided privately what counts as misconduct; that is now your problem too."
+      },
+      "outcome": "Hannah pays it back and is visibly relieved."
+    }
+  ],
+  "callbacks": [
+    {
+      "flag": "HANNAH_CYNIC",
+      "options": [
+        "B"
+      ],
+      "set": {
+        "team": -2
+      },
+      "note": "Because Hannah's cynicism was never addressed, she already believes you are against her."
+    },
+    {
+      "flag": "HANNAH_ALLY",
+      "options": [
+        "B"
+      ],
+      "set": {
+        "result": 0
+      },
+      "note": "Because you once addressed Hannah's disappointment directly, she tells you the truth when you ask, and Compliance closes it faster."
+    }
+  ]
+}

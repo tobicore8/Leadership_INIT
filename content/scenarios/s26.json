@@ -1,0 +1,141 @@
+{
+  "id": "s26",
+  "number": 26,
+  "title": "The Curve",
+  "competency": "Rating on evidence, separating friendship from assessment, explaining a rating.",
+  "anchors": [
+    "scullen_2005",
+    "grote_2005",
+    "colquitt_2001"
+  ],
+  "you": "Team Lead, Exterior Engineering, eight engineers. Your first review round.",
+  "situation": "HR's rule for this round: at most two \"Exceeds\" per team of eight. You have three candidates: Jana, Tomasz, and Ben. Ben has mentioned twice that \"this year should finally be my year\". Calibration with Petra and the other leads is on Thursday. Ratings decide the bonus.",
+  "debrief": "Forced distribution makes managers differentiate, but its benefits shrink quickly after the first years and it damages collaboration when people see it as unfair (Scullen, Bergey & Aiman-Smith, 2005; Grote, 2005). What makes a hard rating acceptable is the process: clear criteria, evidence, and an explanation given in person (Colquitt, 2001). Option C feels loyal but spends your credibility on a rule you can't change. Option A is the friendship test from Scenario 7, with a bonus attached.",
+  "reflection": "Which of your ratings would you be comfortable explaining to the whole team, with your evidence?",
+  "tryThis": "Keep one line per person per month: what they delivered and one example. At review time you rate the year, not the last six weeks.",
+  "floating": false,
+  "cast": [
+    {
+      "id": "ben",
+      "name": "Ben",
+      "position": "Your friend for years",
+      "details": "Solid, well liked, keeps the team's mood up. Did a good, unremarkable year.",
+      "aliases": [
+        "Ben"
+      ]
+    },
+    {
+      "id": "jana",
+      "name": "Jana",
+      "position": "The strongest engineer technically",
+      "details": "Blunt, not popular. Delivered the B-pillar redesign that saved the Kestrel crash test.",
+      "aliases": [
+        "Jana"
+      ]
+    },
+    {
+      "id": "petra",
+      "name": "Petra Lang",
+      "position": "Head of Exterior Engineering, your boss",
+      "details": "Runs the calibration meeting.",
+      "aliases": [
+        "Petra"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "Ben and Tomasz get the slots",
+      "description": "Ben holds the team together, and Jana gets enough recognition anyway.",
+      "effects": {
+        "team": 1,
+        "standing": -1,
+        "result": -1
+      },
+      "energy": 0,
+      "delayed": {
+        "effects": {
+          "team": -1
+        },
+        "when": "When ratings are published",
+        "outcome": "Jana reads her rating, asks for the criteria in writing and stops volunteering for anything."
+      },
+      "outcome": "Ben is happy. In calibration Claire asks why the B-pillar engineer is only \"Meets\"; you don't have a good answer.",
+      "flag": "JANA_PASSED_OVER"
+    },
+    {
+      "id": "B",
+      "label": "Rate on documented results, tell Ben yourself",
+      "description": "Jana and Tomasz get \"Exceeds\". You tell Ben before the letter arrives, with three concrete examples of what would get him there next year.",
+      "effects": {
+        "team": -1,
+        "standing": 1,
+        "result": 1
+      },
+      "energy": 2,
+      "outcome": "Ben goes quiet and asks whether your friendship counted against him. A week later he asks for one of the examples as a project.",
+      "flag": "RATED_ON_EVIDENCE"
+    },
+    {
+      "id": "C",
+      "label": "Fight the curve",
+      "description": "Argue in calibration that your team deserves three \"Exceeds\", with a slide of evidence for each.",
+      "effects": {
+        "team": 2,
+        "standing": -2,
+        "result": 0
+      },
+      "energy": 3,
+      "delayed": {
+        "effects": {
+          "standing": -1
+        },
+        "when": "After calibration",
+        "outcome": "Petra holds the line, and the other leads now see you as the one who inflates. You still have to choose, three days later, under more pressure."
+      },
+      "outcome": "Your team hears you fought for them."
+    },
+    {
+      "id": "D",
+      "label": "Everyone \"Meets\"",
+      "description": "No \"Exceeds\" at all, so nobody feels passed over.",
+      "effects": {
+        "team": 0,
+        "standing": -1,
+        "result": 0
+      },
+      "energy": 0,
+      "delayed": {
+        "effects": {
+          "result": -1
+        },
+        "when": "Next quarter",
+        "outcome": "Jana and Tomasz conclude that effort makes no difference here. Their pace drops to the team average."
+      },
+      "outcome": "Petra asks whether you are avoiding the decision."
+    }
+  ],
+  "callbacks": [
+    {
+      "flag": "FAVOURITISM",
+      "options": [
+        "A"
+      ],
+      "set": {
+        "team": -1
+      },
+      "note": "Because you once nominated your friend Ben over your strongest engineer, the team already sees Ben as your favourite."
+    },
+    {
+      "flag": "BLURRED_BOUNDARY",
+      "options": [
+        "B"
+      ],
+      "set": {
+        "team": -2
+      },
+      "note": "Because you stayed one of the group at the lunch table, Ben expected the slot as a friend."
+    }
+  ]
+}

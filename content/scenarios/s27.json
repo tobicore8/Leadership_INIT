@@ -1,0 +1,115 @@
+{
+  "id": "s27",
+  "number": 27,
+  "title": "The Target Set Before the Cut",
+  "competency": "Honest reporting, renegotiating a target, protecting the team from impossible goals.",
+  "anchors": [
+    "locke_latham_2002",
+    "ordonez_2009"
+  ],
+  "you": "Team Lead.",
+  "situation": "In January your team got its target: 120 released drawings for the Kestrel tooling freeze by the end of June. In March, Purchasing cut your two contractors. Your honest forecast is now about 95. The dashboard still shows green, because it counts drawings *started*, not *released*. The next board report is on Monday.",
+  "debrief": "Specific, hard goals raise performance, but only while people believe they can reach them (Locke & Latham, 2002). Once a target is clearly out of reach, it stops motivating and starts pushing people to cut corners and report what looks good (Ordóñez et al., 2009). Option A turns a planning problem into a trust problem. Option C is strong for the team, but a forecast you keep to yourself still leaves your boss surprised.",
+  "reflection": "Which of your KPIs measures activity rather than the result someone actually needs?",
+  "tryThis": "Report every target with three numbers: target, current forecast, and what would close the gap. Green means the forecast, not the effort.",
+  "floating": false,
+  "cast": [
+    {
+      "id": "petra",
+      "name": "Petra Lang",
+      "position": "Your boss",
+      "details": "Reports the department's KPIs to the programme board every month.",
+      "aliases": [
+        "Petra"
+      ]
+    },
+    {
+      "id": "team",
+      "name": "The team",
+      "position": "Eight engineers, already doing some overtime",
+      "aliases": [
+        "team"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": "A",
+      "label": "Keep it green and push",
+      "description": "Say nothing yet, ask for Saturday shifts and hope the gap closes.",
+      "effects": {
+        "team": -1,
+        "standing": 1,
+        "result": 1
+      },
+      "energy": 0,
+      "delayed": {
+        "effects": {
+          "standing": -2
+        },
+        "when": "End of June",
+        "outcome": "You land at 104. The gap surfaces two weeks before the freeze, when nobody can do anything about it. Petra has to correct three months of green reports."
+      },
+      "outcome": "Petra's report stays clean. Two engineers start asking about holiday they can't take."
+    },
+    {
+      "id": "B",
+      "label": "Tell Petra now, with options",
+      "description": "Bring the forecast of 95, the 25 drawings that are critical for tooling, and three ways out: drop non-critical scope, buy capacity back, or move the freeze.",
+      "effects": {
+        "team": 1,
+        "standing": -1,
+        "result": 1
+      },
+      "energy": 2,
+      "outcome": "Petra is irritated that she has to change her board slide. She picks the scope option, and the team stops working Saturdays."
+    },
+    {
+      "id": "C",
+      "label": "Let the team find the way",
+      "description": "Put the gap in front of the team and ask them how to get as close to 120 as possible.",
+      "effects": {
+        "team": 2,
+        "standing": -1,
+        "result": -1
+      },
+      "energy": 3,
+      "delayed": {
+        "effects": {
+          "result": 1
+        },
+        "when": "End of June",
+        "outcome": "You release 108. Petra hears about the gap only from the final number."
+      },
+      "outcome": "Two afternoons of planning instead of drawing. The team suggests reusing carry-over parts from the previous model."
+    },
+    {
+      "id": "D",
+      "label": "Go above Petra",
+      "description": "Raise the contractor cut directly with the programme manager, so the board hears it from the source.",
+      "effects": {
+        "team": 1,
+        "standing": -2,
+        "result": 1
+      },
+      "energy": 1,
+      "outcome": "The programme manager restores one contractor. Petra finds out from him, not from you."
+    }
+  ],
+  "callbacks": [
+    {
+      "flag": "CONTROLLING_BURNED",
+      "options": [
+        "A"
+      ],
+      "addDelayed": {
+        "effects": {
+          "standing": -1
+        },
+        "when": "End of June",
+        "outcome": "Controlling already distrusted your team's numbers after the dashboard roll-out. Now they check every report you send."
+      },
+      "note": "Because Controlling was burned by your dashboard roll-out, it already distrusts your team's numbers."
+    }
+  ]
+}
