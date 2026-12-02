@@ -1,0 +1,50 @@
+{
+  "title": "Vyúčtování cesty",
+  "competency": "Stejná pravidla pro všechny, nevyšetřovat sám/sama, nic nezametat pod koberec.",
+  "you": "Vedoucí týmu. Schvaluješ výdaje svého týmu.",
+  "situation": "Hannah má ve vyúčtování cesty návštěvu dodavatele v Brně s jednou nocí v hotelu a večeří pro dva, 340 €. Včera se inženýr dodavatele mimochodem zmínil, že od jara nikoho z Nordwerku neviděli. Etický kodex říká, že vedoucí musí nahlásit podezření na pochybení. Schválit to máš dnes.",
+  "debrief": "To, jak se řeší pochybení, utváří pocit spravedlnosti u všech, nejen u dotyčného člověka: kolegové sledují, jestli pravidla platí i pro hvězdy (Treviño, 1992). Tvým úkolem není soudit ani vyšetřovat, ale zajistit, aby se na to podívali ti správní lidé. Nejdřív požádat o vysvětlení (B) je férové, protože spousta případů jsou poctivé chyby. Vyřešit to soukromě (D) je past pro slušné vedoucí: působí to laskavě a udělá to z tebe součást problému. U bývalé rivalky si hlídej obě strany: být přísnější, abys dokázal/a, že nejsi zaujatý/á, nebo mírnější, abys dokázal/a totéž.",
+  "reflection": "Platí ve tvém týmu nějaké pravidlo pro všechny kromě člověka, bez kterého se neobejdeš?",
+  "tryThis": "Zjisti, kdo je tvůj kontakt pro compliance a co v etickém kodexu tvé firmy znamená „podezření na pochybení“, dřív než to budeš potřebovat.",
+  "cast": {
+    "hannah": {
+      "name": "Hannah",
+      "position": "Seniorní inženýrka",
+      "details": "Hlásila se na tvoje místo (scénář 6). Pro milník crashové struktury Kestrelu za pět týdnů je nepostradatelná.",
+      "aliases": ["Hannah", "Hannin", "Hannina", "Hanninu"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Schválit; je to drobnost",
+      "outcome": "Milník zůstává v plánu.",
+      "when": "Čtvrtletní audit",
+      "later": "Audit najde tři podobná vyúčtování, všechna schválená tebou. Už nejde o Hannah, ale o tvoje schvalování."
+    },
+    "B": {
+      "label": "Zeptat se, a když to nesedí, nahlásit",
+      "description": "Zatím neschvaluj. Požádej Hannah věcně o doklady a zápis ze schůzky. Když vysvětlení neobstojí, předej to compliance a nech je to prošetřit.",
+      "outcome": "Hannah řekne, že návštěvu spojila se soukromou cestou a „spletla si data“. Doklady nesedí. Nahlásíš to. Případ převezme compliance a Hannah je během prověrky na dva týdny mimo projekt."
+    },
+    "C": {
+      "label": "Nahlásit to rovnou compliance",
+      "description": "Předej to dál, aniž by ses Hannah na cokoli zeptal/a.",
+      "outcome": "Polovina se ukáže jako chyba v rezervaci cestovního oddělení, polovina ne. Hannah zjistí, že jsi ji bez jediného slova nahlásil/a, a myslí si, že jde o místo, o které se ucházela i ona."
+    },
+    "D": {
+      "label": "Vyřešit to mezi sebou",
+      "description": "Řekni Hannah, že sis toho všiml/a, požádej ji, ať těch 340 € vrátí, a nech to tak.",
+      "outcome": "Hannah peníze vrátí a viditelně se jí uleví.",
+      "when": "Čtvrtletní audit",
+      "later": "Audit najde dřívější vyúčtování. Věděl/a jsi o tom a soukromě jsi rozhodl/a, co se počítá jako pochybení; teď je to i tvůj problém."
+    }
+  },
+  "callbacks": {
+    "HANNAH_CYNIC": {
+      "note": "Protože Hannin cynismus nikdo nikdy neřešil, už teď si myslí, že jsi proti ní."
+    },
+    "HANNAH_ALLY": {
+      "note": "Protože jsi kdysi Hannino zklamání otevřeně řešil/a, na tvou otázku ti řekne pravdu a compliance případ uzavře rychleji."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Das Ziel von vor der Kürzung",
+  "competency": "Ehrlich berichten, ein Ziel neu verhandeln, das Team vor unerreichbaren Zielen schützen.",
+  "you": "Teamleitung.",
+  "situation": "Im Januar hat dein Team sein Ziel bekommen: 120 freigegebene Zeichnungen für den Tooling-Freeze von Kestrel bis Ende Juni. Im März hat der Einkauf deine beiden Externen gestrichen. Deine ehrliche Prognose liegt jetzt bei etwa 95. Das Dashboard zeigt trotzdem Grün, weil es begonnene Zeichnungen zählt, nicht freigegebene. Der nächste Bericht an das Programm-Board ist am Montag.",
+  "debrief": "Konkrete, anspruchsvolle Ziele steigern die Leistung, aber nur, solange die Leute glauben, dass sie sie erreichen können (Locke & Latham, 2002). Sobald ein Ziel klar außer Reichweite ist, motiviert es nicht mehr, sondern verleitet dazu, Abkürzungen zu nehmen und zu berichten, was gut aussieht (Ordóñez et al., 2009). Option A macht aus einem Planungsproblem ein Vertrauensproblem. Option C ist stark für das Team, aber eine Prognose, die du für dich behältst, überrascht deine Chefin trotzdem.",
+  "reflection": "Welche deiner Kennzahlen misst Aktivität statt des Ergebnisses, das jemand tatsächlich braucht?",
+  "tryThis": "Berichte jedes Ziel mit drei Zahlen: Ziel, aktuelle Prognose und was die Lücke schließen würde. Grün heißt: die Prognose passt, nicht: alle strengen sich an.",
+  "cast": {
+    "petra": {
+      "name": "Petra Lang",
+      "position": "Deine Chefin",
+      "details": "Berichtet die Kennzahlen der Abteilung jeden Monat an das Programm-Board.",
+      "aliases": ["Petra", "Petras"]
+    },
+    "team": {
+      "name": "Das Team",
+      "position": "Acht Ingenieur/innen, die schon Überstunden machen",
+      "aliases": ["Team"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Grün lassen und Gas geben",
+      "description": "Sag vorerst nichts, bitte um Samstagsschichten und hoffe, dass sich die Lücke schließt.",
+      "outcome": "Petras Bericht bleibt sauber. Zwei Ingenieure fragen nach Urlaub, den sie nicht nehmen können.",
+      "when": "Ende Juni",
+      "later": "Du landest bei 104. Die Lücke kommt zwei Wochen vor dem Freeze ans Licht, wenn niemand mehr etwas tun kann. Petra muss drei Monate grüner Berichte korrigieren."
+    },
+    "B": {
+      "label": "Petra jetzt informieren, mit Optionen",
+      "description": "Bring die Prognose von 95 mit, die 25 Zeichnungen, die für das Tooling kritisch sind, und drei Auswege: nicht kritischen Umfang streichen, Kapazität zurückkaufen oder den Freeze verschieben.",
+      "outcome": "Petra ist genervt, dass sie ihre Board-Folie ändern muss. Sie wählt die Option mit dem Umfang, und das Team arbeitet samstags nicht mehr."
+    },
+    "C": {
+      "label": "Das Team den Weg finden lassen",
+      "description": "Leg dem Team die Lücke offen und frag, wie ihr so nah wie möglich an 120 herankommt.",
+      "outcome": "Zwei Nachmittage Planung statt Zeichnen. Das Team schlägt vor, Übernahmeteile aus dem Vorgängermodell wiederzuverwenden.",
+      "when": "Ende Juni",
+      "later": "Du gibst 108 frei. Petra erfährt von der Lücke erst durch die Endzahl."
+    },
+    "D": {
+      "label": "An Petra vorbeigehen",
+      "description": "Sprich die Streichung der Externen direkt bei der Programmleitung an, damit das Board es aus erster Hand hört.",
+      "outcome": "Die Programmleitung holt eine externe Kraft zurück. Petra erfährt es von ihr, nicht von dir."
+    }
+  },
+  "callbacks": {
+    "CONTROLLING_BURNED": {
+      "note": "Weil das Controlling bei deiner Dashboard-Einführung schon einmal Ärger hatte, misstraut es den Zahlen deines Teams bereits.",
+      "when": "Ende Juni",
+      "later": "Das Controlling hat den Zahlen deines Teams schon seit der Dashboard-Einführung misstraut. Jetzt prüft es jeden Bericht, den du schickst."
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "title": "Immer montags",
+  "competency": "Ein Muster ansprechen, ohne zu diagnostizieren, fair bleiben gegenüber denen, die einspringen.",
+  "you": "Teamleitung.",
+  "situation": "Tomasz hat sich an fünf der letzten acht Montage krankgemeldet, immer für einen Tag und immer im Rahmen der Abwesenheitsregeln des Unternehmens. Im Team-Chat hat jemand ein Kalender-Emoji neben „Tomasz' langes Wochenende“ gepostet. Maya fragt dich halb im Scherz, ob die Montagsregel auch für sie gilt.",
+  "debrief": "Fehlzeiten haben viele Ursachen gleichzeitig: Gesundheit, Pflegeaufgaben, die Einstellung zum Job und die Abwesenheitsnormen der Gruppe (Harrison & Martocchio, 1998). Das umgekehrte Problem, krank zur Arbeit zu kommen, kostet genauso viel und ist schwerer zu sehen (Johns, 2010). Deine Aufgabe ist, ein Muster zu bemerken und nach der Arbeit zu fragen, niemals zu diagnostizieren. Option D zeigt, warum: Was eine Führungskraft zu Krankheit fragen darf, regeln die Richtlinien des Unternehmens, und HR kennt die Grenzen. Das Muster zu ignorieren (A) ist nicht neutral; die, die einspringen, zahlen dafür.",
+  "reflection": "Wer in deinem Team springt still für jemand anderen ein, und weißt du davon?",
+  "tryThis": "Nach jeder Abwesenheit ein Zwei-Minuten-Gespräch: „Schön, dass du wieder da bist. Geht es mit der Arbeit? Brauchst du etwas von mir?“ Mach das mit allen, jedes Mal, damit es nie ein Signal ist.",
+  "cast": {
+    "tomasz": {
+      "name": "Tomasz",
+      "position": "Ingenieur, sitzt im Werk, ist remote dabei",
+      "details": "Gute Arbeit, wenn er da ist.",
+      "aliases": ["Tomasz"]
+    },
+    "maya": {
+      "name": "Maya",
+      "position": "Hat Tomasz' Werkstermine in diesem Quartal viermal übernommen",
+      "aliases": ["Maya", "Mayas"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Lass es; Krankmeldungen sind privat",
+      "outcome": "An den Montagen ändert sich nichts.",
+      "when": "Nächster Monat",
+      "later": "Maya springt nicht mehr ungefragt ein. Zwei Termine im Werk finden ohne Exterieur statt, und eine Werkzeugänderung geht ohne deine Stellungnahme durch."
+    },
+    "B": {
+      "label": "Ein Rückkehrgespräch",
+      "description": "Nach seiner nächsten Abwesenheit ein kurzes Gespräch unter vier Augen: „Mir ist bei den Montagen ein Muster aufgefallen. Wie geht es dir? Gibt es bei der Arbeit etwas, das Montage schwer macht?“ Keine Fragen zur Diagnose.",
+      "outcome": "Tomasz ist zuerst in der Defensive. Dann erzählt er, dass er jedes Wochenende vier Stunden fährt, um seinen Vater zu pflegen, und dass ihn das montags einholt. Ihr vereinbart, dass er montags im Homeoffice arbeitet und die Werkstermine auf Dienstag legt. Die Umplanung kostet das Team eine Woche."
+    },
+    "C": {
+      "label": "HR um ein Attest ab dem ersten Tag bitten",
+      "description": "Bitte HR, von Tomasz ab dem ersten Krankheitstag ein ärztliches Attest zu verlangen.",
+      "outcome": "Die Montagsfehlzeiten hören auf. Tomasz kommt, macht genau seine Stunden und ist bei nichts Freiwilligem mehr dabei. Das Team versteht es als Warnung an alle."
+    },
+    "D": {
+      "label": "Eine Teamregel daraus machen",
+      "description": "Verkünde im Teammeeting, dass Abwesenheiten bis 8 Uhr mit Grund bei dir gemeldet werden müssen.",
+      "outcome": "Alle wissen, wem die Regel gilt.",
+      "when": "Zwei Wochen später",
+      "later": "HR teilt dir mit, dass die Regel über die Abwesenheitsrichtlinien des Unternehmens hinausgeht und zurückgenommen werden muss."
+    }
+  },
+  "callbacks": {},
+  "variants": {
+    "shopfloor": {
+      "you": "Meister/in, Endmontage.",
+      "situation": "Tomasz hat sich an fünf der letzten acht Montage krankgemeldet, immer für einen Tag und immer im Rahmen der Abwesenheitsregeln des Unternehmens. Wenn er am Montagmorgen fehlt, übernimmt der Teamsprecher seine Station an Linie 3, und die Linie läuft mit einer Person zu wenig, bis der Springer kommt. Im Pausenraum hat jemand „Tomasz' langes Wochenende“ neben den Schichtplan geschrieben. Maya fragt dich halb im Scherz, ob die Montagsregel auch für sie gilt.",
+      "cast": {
+        "tomasz": {
+          "name": "Tomasz",
+          "position": "Werker an Linie 3 in deiner Schicht",
+          "details": "Gute Arbeit, wenn er da ist.",
+          "aliases": ["Tomasz"]
+        },
+        "maya": {
+          "name": "Maya",
+          "position": "Werkerin neben Tomasz an Linie 3",
+          "details": "Hat in diesem Quartal viermal Teile seiner Station übernommen.",
+          "aliases": ["Maya", "Mayas"]
+        }
+      },
+      "options": {
+        "A": {
+          "later": "Maya hilft an seiner Station nicht mehr ungefragt aus. Zweimal steht die Linie am Montagmorgen, bis der Springer kommt."
+        },
+        "B": {
+          "outcome": "Tomasz ist zuerst in der Defensive. Dann erzählt er, dass er jedes Wochenende vier Stunden fährt, um seinen Vater zu pflegen, und dass ihn das montags einholt. Ihr vereinbart, dass er montags in die Spätschicht wechselt. Die Umplanung des Schichtplans kostet eine Woche."
+        },
+        "D": {
+          "description": "Verkünde in der Besprechung zu Schichtbeginn, dass Abwesenheiten vor Schichtbeginn mit Grund bei dir gemeldet werden müssen."
+        }
+      }
+    }
+  }
+}

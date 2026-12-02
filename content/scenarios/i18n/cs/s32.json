@@ -1,0 +1,60 @@
+{
+  "title": "Zbývají čtyři týdny",
+  "competency": "Opravit vlastní rozhodnutí o přijetí, nastavit očekávání včas.",
+  "you": "Vedoucí týmu.",
+  "situation": "Nikolovi za čtyři týdny končí zkušební doba. Jeho výkon je jasně pod tím, co pozice potřebuje: jeho CAD data se musí výrazně přepracovávat a zhruba polovinu termínů nestihne. Mimochodem ses o tom zmínil/a, ale nikdy ne jako „tohle rozhodne o tvé zkušební době“. Petra se ptá: „Necháme si ho?“",
+  "debrief": "Kdo udělal rozhodnutí, má sklon do něj investovat ještě víc, když začne selhávat, aby dokázal, že bylo správné: eskalace závazku (Staw, 1976). Tvoje první přijetí je přesně tahle past. Zkušební doba je nejlevnější chvíle, kdy opravit chybné přijetí, ale jen pokud ten člověk včas věděl, co se od něj čeká. Možnost B je férová verze a stejně bolí, protože upřímnost přišla pozdě. Možnost C je formálně jednoduchá a stojí důvěru: tým žádné varování neviděl, takže to působí svévolně.",
+  "reflection": "Které ze svých rozhodnutí hájíš hlavně proto, že bylo tvoje?",
+  "tryThis": "U každého nového člověka si v prvním týdnu zapiš, co znamená „prošel zkušební dobou“, a projdi to s ním ve druhém a čtvrtém měsíci.",
+  "cast": {
+    "nikola": {
+      "name": "Nikola",
+      "position": "První člověk, kterého jsi přijal/a",
+      "details": "Přátelský, ochotný, tým ho má rád.",
+      "aliases": ["Nikola", "Nikoly", "Nikolovi", "Nikolu", "Nikolou", "Nikolův", "Nikolova", "Nikolovo", "Nikolovy"]
+    },
+    "petra": {
+      "name": "Petra Lang",
+      "position": "Tvoje šéfová",
+      "details": "Na pohovoru měla pochybnosti; přesvědčil/a jsi ji.",
+      "aliases": ["Petra", "Petry", "Petře", "Petru", "Petrou", "Petřin", "Petřina"]
+    },
+    "leo": {
+      "name": "Leo",
+      "position": "Už dva měsíce bez stížností přepracovává Nikolova plošná data",
+      "aliases": ["Leo", "Lea", "Leovi", "Leem", "Leův", "Leova", "Leově", "Leovo"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Potvrdit ho; vyroste do toho",
+      "outcome": "Nikolovi se uleví. Petra zvedne obočí a podepíše.",
+      "when": "O šest měsíců později",
+      "later": "Nic se nezměnilo, jen rozloučit se s ním je teď mnohem těžší. Leo požádá o přeložení do jiného týmu."
+    },
+    "B": {
+      "label": "Čtyři upřímné týdny",
+      "description": "Řekni Nikolovi ještě dnes, i písemně, že jeho zkušební doba je ohrožená, a jmenuj tři věci, které se musí za čtyři týdny změnit. Týdenní průběžné schůzky. Rozhodni podle důkazů.",
+      "outcome": "Nikola je v šoku: „Proč mi to říkáš až teď?“ Ve dvou ze tří bodů se zlepší. Zkušební dobu uzavřeš jasným rozhodnutím a on slyší všechny důvody."
+    },
+    "C": {
+      "label": "Ukončit to hned",
+      "description": "Požádej HR, ať zkušební dobu ukončí bez dalšího rozhovoru, dokud je to jednoduché.",
+      "outcome": "Nikola do dvou týdnů odejde. Tým to nečekal a začne se ptát, kdo bude další."
+    },
+    "D": {
+      "label": "Požádat HR o prodloužení zkušební doby",
+      "outcome": "HR vysvětlí, co pravidla dovolují: žádné jednoduché prodloužení, jen novou dohodu, se kterou musí souhlasit. Uplynou dva týdny.",
+      "when": "O tři měsíce později",
+      "later": "Stojíš před stejným rozhodnutím, s menším časem a se stejnými důkazy."
+    }
+  },
+  "callbacks": {
+    "LEO_DEPENDENT": {
+      "note": "Protože Leo pořád na všechno čeká na tvé schválení, přepracovávání nenahlásí a problém přijde bez varování."
+    },
+    "LEO_GROWING": {
+      "note": "Protože Leo přepracovávání zdokumentoval, důkazy už máš."
+    }
+  }
+}

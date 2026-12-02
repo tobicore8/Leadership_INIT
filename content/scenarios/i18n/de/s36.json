@@ -1,0 +1,96 @@
+{
+  "title": "Der Name auf der Liste",
+  "competency": "Ein fairer Prozess bei einer Entscheidung, die niemand mag, präsent sein, statt auf Abstand zu gehen.",
+  "you": "Senior Manager, drei Teamleitungen, 25 Ingenieur/innen.",
+  "situation": "Nach der Streichung der Hybrid-Variante (Szenario 12) muss die Abteilung zwei ihrer 25 Stellen abbauen. Du musst HR bis Freitag zwei Namen schicken, und die Betroffenen werden in der Woche darauf informiert. Die rechtliche Seite (Auswahlregeln, Kündigungsfristen, Beteiligung des Betriebsrats) liegt bei HR; welche Rollen die Abteilung verlieren kann, entscheidest du.",
+  "debrief": "Menschen, die ihren Job verlieren, und die Kolleg/innen, die bleiben, reagieren viel weniger negativ, wenn sie den Prozess als fair erleben (Brockner et al., 1994). Trotzdem gehen Führungskräfte, die sich für einen Stellenabbau verantwortlich fühlen, oft auf Abstand zu den Betroffenen, genau dann, wenn Präsenz am meisten zählt (Folger & Skarlicki, 1998). Option C ist dieser Abstand. Option D fühlt sich loyal an, aber ein Kampf, den du verlieren wirst, nimmt den Leuten, für die du kämpfst, Zeit zur Vorbereitung.",
+  "reflection": "Wenn du diese Nachricht morgen überbringen müsstest: Könntest du die Kriterien in zwei Sätzen erklären?",
+  "tryThis": "Schreib jetzt auf, welche Fähigkeiten dein Bereich in den nächsten zwei Jahren am dringendsten braucht. Diese Liste sind deine Kriterien, falls der Tag kommt, und ein Entwicklungsplan, falls nicht.",
+  "cast": {
+    "hannah": {
+      "name": "Hannah",
+      "position": "Eine deiner Teamleitungen",
+      "aliases": ["Hannah", "Hannahs"]
+    },
+    "martin": {
+      "name": "Martin Weber",
+      "position": "HR-Business-Partner",
+      "aliases": ["Martin", "Martins", "HR"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Jede Teamleitung schlägt einen Namen vor",
+      "outcome": "Die Entscheidung ist verteilt, und deine Teamleitungen hassen dich dafür. Zwei von ihnen nehmen die neueste Person in ihrem Team, nicht die am wenigsten kritische Rolle.",
+      "when": "Drei Monate später",
+      "later": "Einer der beiden war der einzige Ingenieur, der das neue Crash-Simulationstool beherrschte."
+    },
+    "B": {
+      "label": "Klare Kriterien, offen ins Gesicht gesagt",
+      "description": "Vereinbare mit HR Kriterien, die auf den Fähigkeiten beruhen, die die nächste Phase von Kestrel braucht. Wähl die beiden Rollen selbst aus und dokumentiere, warum. Sag es beiden persönlich, mit HR im Raum, und erzähl dann noch am selben Tag der ganzen Abteilung, was passiert ist und warum.",
+      "outcome": "Zwei der schwersten Gespräche deiner Laufbahn. Einer der beiden dankt dir, dass du es ihm selbst gesagt hast.",
+      "when": "Einen Monat später",
+      "later": "Die anderen mögen das Ergebnis nicht, verstehen aber, wie es zustande kam. Niemand aktualisiert panisch seinen Lebenslauf."
+    },
+    "C": {
+      "label": "HR die Gespräche führen lassen",
+      "description": "Du wählst die Namen aus, hältst dich aber aus den Gesprächen heraus, um deine Beziehung zum Team zu schützen.",
+      "outcome": "Beide hören es von jemandem, den sie nie getroffen haben. Die Abteilung hört es von den beiden, bevor du etwas sagst."
+    },
+    "D": {
+      "label": "Gegen den Abbau kämpfen",
+      "description": "Schlag vor, das Geld stattdessen beim Budget für Externe einzusparen, und bring es vor den Vorstand.",
+      "outcome": "Dein Team hört, dass du für es kämpfst.",
+      "when": "Einen Monat später",
+      "later": "Der Vorstand sagt Nein. Der Abbau kommt drei Wochen später trotzdem, mit weniger Zeit, die Betroffenen vorzubereiten."
+    }
+  },
+  "callbacks": {
+    "HANNAH_ALLY": {
+      "note": "Weil du Hannahs Enttäuschung damals direkt angesprochen hast, stellt sie sich vor den anderen Teamleitungen hinter deine Kriterien."
+    },
+    "HANNAH_CYNIC": {
+      "note": "Weil Hannahs Zynismus nie angesprochen wurde, erzählt sie ihrem Team, die Kriterien seien auf längst feststehende Namen zugeschnitten worden."
+    }
+  },
+  "variants": {
+    "shopfloor": {
+      "you": "Produktionsleitung Endmontage. Vier Meister und rund 180 Werker/innen berichten an dich.",
+      "situation": "Nach der Streichung der dritten Schicht (Szenario 12) werden die Verträge von 14 Zeitarbeitskräften nicht verlängert. Du musst HR bis Freitag die Namen schicken, und die Betroffenen werden in der Woche darauf informiert. Die rechtliche Seite (Auswahlregeln, Kündigungsfristen, Beteiligung des Betriebsrats) liegt bei HR; auf welche Zeitarbeitskräfte der Bereich verzichten kann, entscheidest du. Josef, einer deiner Meister, fragt, ob die Meister es ihren Leuten selbst sagen sollen.",
+      "cast": {
+        "josef": {
+          "name": "Josef",
+          "position": "Einer deiner Meister",
+          "aliases": ["Josef", "Meister"]
+        },
+        "martin": {
+          "name": "Martin Weber",
+          "position": "HR-Business-Partner",
+          "aliases": ["Martin", "Martins", "HR"]
+        }
+      },
+      "options": {
+        "A": {
+          "label": "Jeder Meister entscheidet, welche Zeitarbeitskräfte bleiben",
+          "outcome": "Die Entscheidung ist verteilt, und deine Meister hassen dich dafür. Zwei von ihnen behalten die Leute, mit denen sie am besten auskommen, nicht die, die die Linie am dringendsten braucht.",
+          "later": "Unter denen, die gehen mussten, war die einzige Zeitarbeitskraft, die an der neuen Roboterzelle geschult war."
+        },
+        "B": {
+          "label": "Klare Kriterien, und du sagst es in der Schichtbesprechung mit den Meistern",
+          "description": "Vereinbare mit HR Kriterien, die auf den Fähigkeiten beruhen, die die nächste Phase des Hochlaufs braucht. Wähl die Namen selbst aus und dokumentiere, warum. Sag es den Betroffenen persönlich in der Schichtbesprechung, mit ihren Meistern und HR dabei, und erzähl dann noch am selben Tag der ganzen Schicht, was passiert ist und warum.",
+          "outcome": "Vierzehn der schwersten Gespräche deiner Laufbahn. Eine der Betroffenen dankt dir, dass du es ihr selbst gesagt hast.",
+          "later": "Die anderen mögen das Ergebnis nicht, verstehen aber, wie es zustande kam. Niemand an der Linie sucht panisch nach einem anderen Job."
+        },
+        "C": {
+          "description": "Du wählst die Namen aus, hältst dich aber aus den Gesprächen heraus, um deine Beziehung zu den Schichten zu schützen.",
+          "outcome": "Sie hören es von jemandem, den sie nie getroffen haben. Die Linie hört es von ihnen, bevor du etwas sagst."
+        },
+        "D": {
+          "description": "Schlag vor, das Geld stattdessen an anderer Stelle im Werksbudget einzusparen, und bring es vor den Vorstand.",
+          "outcome": "Die Schichten hören, dass du für sie kämpfst.",
+          "later": "Der Vorstand sagt Nein. Die Verträge enden drei Wochen später trotzdem, mit weniger Zeit, die Betroffenen vorzubereiten."
+        }
+      }
+    }
+  }
+}

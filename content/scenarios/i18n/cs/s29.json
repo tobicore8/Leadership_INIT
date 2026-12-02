@@ -1,0 +1,79 @@
+{
+  "title": "Pondělky",
+  "competency": "Pojmenovat vzorec bez diagnostikování, férovost vůči těm, kdo zaskakují.",
+  "you": "Vedoucí týmu.",
+  "situation": "Tomasz se z posledních osmi pondělků pětkrát hlásil nemocný, vždy na jeden den a vždy v rámci firemních pravidel pro nepřítomnost. V týmovém chatu někdo přidal emoji kalendáře k „Tomaszovu prodlouženému víkendu“. Maya se tě napůl v žertu zeptá, jestli pondělní pravidlo platí i pro ni.",
+  "debrief": "Absence má vždycky víc příčin najednou: zdraví, péči o blízké, postoj k práci a normy skupiny ohledně absencí (Harrison & Martocchio, 1998). Opačný problém, kdy lidé chodí do práce nemocní, stojí stejně a je hůř vidět (Johns, 2010). Tvým úkolem je všimnout si vzorce a ptát se na práci, nikdy nestanovovat diagnózu. Možnost D ukazuje proč: na co se vedoucí smí ohledně nemoci ptát, určují firemní pravidla a HR zná hranice. Ignorovat vzorec (A) není neutrální; platí za to ti, kdo zaskakují.",
+  "reflection": "Kdo ve tvém týmu potichu zaskakuje za někoho jiného, a víš o tom?",
+  "tryThis": "Po každé absenci dvouminutový rozhovor: „Vítej zpátky. Můžeš normálně pracovat? Potřebuješ ode mě něco?“ Dělej to se všemi, pokaždé, aby to nikdy nebyl signál.",
+  "cast": {
+    "tomasz": {
+      "name": "Tomasz",
+      "position": "Inženýr, sedí v závodě, připojuje se na dálku",
+      "details": "Když je tu, odvádí dobrou práci.",
+      "aliases": ["Tomasz", "Tomasze", "Tomaszovi", "Tomaszem", "Tomaszův", "Tomaszova", "Tomaszovu", "Tomaszovy"]
+    },
+    "maya": {
+      "name": "Maya",
+      "position": "Tento kvartál za Tomasze čtyřikrát převzala porady v závodě",
+      "aliases": ["Maya", "Mayi", "Maye", "Mayu", "Mayou", "Mayin", "Mayina", "Mayinu"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Nechat to být; nemocenská je soukromá věc",
+      "outcome": "Na pondělcích se nic nezmění.",
+      "when": "Příští měsíc",
+      "later": "Maya přestane bez požádání zaskakovat. Dvě porady v závodě proběhnou bez exteriéru a změna nástroje projde bez tvého vyjádření."
+    },
+    "B": {
+      "label": "Rozhovor po návratu",
+      "description": "Po jeho další absenci krátký rozhovor mezi čtyřma očima: „Všiml/a jsem si, že se to opakuje v pondělí. Jak se máš? Je v práci něco, kvůli čemu jsou pondělky těžké?“ Žádné otázky na diagnózu.",
+      "outcome": "Tomasz se nejdřív brání. Pak řekne, že každý víkend jezdí čtyři hodiny pečovat o otce a v pondělí ho to dožene. Dohodnete se, že v pondělí bude pracovat z domu a porady v závodě přesune na úterý. Přeplánování stojí tým týden."
+    },
+    "C": {
+      "label": "Požádat HR o potvrzení od lékaře od prvního dne",
+      "description": "Požádej HR, aby od Tomasze vyžadovalo potvrzení od lékaře už od prvního dne nepřítomnosti.",
+      "outcome": "Pondělní absence přestanou. Tomasz chodí, odpracuje přesně svoje hodiny a do ničeho dobrovolného se už nezapojí. Tým to chápe jako varování pro všechny."
+    },
+    "D": {
+      "label": "Udělat z toho týmové pravidlo",
+      "description": "Oznam na týmové poradě, že nepřítomnost se ti musí nahlásit do 8:00 i s důvodem.",
+      "outcome": "Všichni vědí, na koho to pravidlo míří.",
+      "when": "O dva týdny později",
+      "later": "HR ti oznámí, že pravidlo jde nad rámec firemních pravidel pro nepřítomnost a musíš ho stáhnout."
+    }
+  },
+  "callbacks": {},
+  "variants": {
+    "shopfloor": {
+      "you": "Mistr, finální montáž.",
+      "situation": "Tomasz se z posledních osmi pondělků pětkrát hlásil nemocný, vždy na jeden den a vždy v rámci firemních pravidel pro nepřítomnost. Když v pondělí ráno chybí, převezme jeho stanoviště na lince 3 mluvčí týmu a linka jede o člověka slabší, dokud nepřijde skokan. V odpočívárně někdo připsal k plánu směn „Tomaszův prodloužený víkend“. Maya se tě napůl v žertu zeptá, jestli pondělní pravidlo platí i pro ni.",
+      "cast": {
+        "tomasz": {
+          "name": "Tomasz",
+          "position": "Operátor na lince 3 ve tvé směně",
+          "details": "Když je tu, odvádí dobrou práci.",
+          "aliases": ["Tomasz", "Tomasze", "Tomaszovi", "Tomaszem", "Tomaszův", "Tomaszova", "Tomaszovu", "Tomaszovy"]
+        },
+        "maya": {
+          "name": "Maya",
+          "position": "Operátorka vedle Tomasze na lince 3",
+          "details": "Tento kvartál čtyřikrát převzala část jeho stanoviště.",
+          "aliases": ["Maya", "Mayi", "Maye", "Mayu", "Mayou", "Mayin", "Mayina", "Mayinu"]
+        }
+      },
+      "options": {
+        "A": {
+          "later": "Maya mu přestane bez požádání vypomáhat na stanovišti. Dvakrát linka v pondělí ráno stojí, dokud nepřijde skokan."
+        },
+        "B": {
+          "outcome": "Tomasz se nejdřív brání. Pak řekne, že každý víkend jezdí čtyři hodiny pečovat o otce a v pondělí ho to dožene. Dohodnete se, že v pondělí bude chodit na odpolední směnu. Přeplánování rozpisu směn stojí týden."
+        },
+        "D": {
+          "description": "Oznam na poradě na začátku směny, že nepřítomnost se ti musí nahlásit před začátkem směny i s důvodem."
+        }
+      }
+    }
+  }
+}

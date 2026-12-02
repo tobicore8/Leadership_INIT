@@ -1,0 +1,60 @@
+{
+  "title": "Noch vier Wochen",
+  "competency": "Die eigene Einstellungsentscheidung korrigieren, Erwartungen früh klären.",
+  "you": "Teamleitung.",
+  "situation": "Nikolas Probezeit endet in vier Wochen. Seine Leistung liegt klar unter dem, was die Stelle braucht: Seine CAD-Daten müssen stark nachgearbeitet werden, und er verpasst etwa die Hälfte seiner Termine. Du hast es nebenbei erwähnt, aber nie als „davon hängt deine Probezeit ab“. Petra fragt: „Übernehmen wir ihn?“",
+  "debrief": "Wer eine Entscheidung getroffen hat, investiert oft noch mehr in sie, wenn sie zu scheitern beginnt, um zu beweisen, dass sie richtig war: Escalation of Commitment (Staw, 1976). Deine erste Einstellung ist genau diese Falle. Die Probezeit ist der günstigste Moment, eine Fehlbesetzung zu korrigieren, aber nur, wenn die Person früh wusste, was erwartet wird. Option B ist die faire Variante und tut trotzdem weh, weil die Ehrlichkeit spät kam. Option C ist formal einfach und kostet Vertrauen: Das Team hat keine Warnung gesehen, deshalb wirkt es willkürlich.",
+  "reflection": "Welche deiner eigenen Entscheidungen verteidigst du vor allem, weil sie deine war?",
+  "tryThis": "Schreib bei jeder Neueinstellung in der ersten Woche auf, was „Probezeit bestanden“ heißt, und geh es im zweiten und vierten Monat gemeinsam durch.",
+  "cast": {
+    "nikola": {
+      "name": "Nikola",
+      "position": "Deine erste Einstellung",
+      "details": "Freundlich, hilfsbereit, das Team mag ihn.",
+      "aliases": ["Nikola", "Nikolas"]
+    },
+    "petra": {
+      "name": "Petra Lang",
+      "position": "Deine Chefin",
+      "details": "Hatte im Vorstellungsgespräch Zweifel; du hast sie überzeugt.",
+      "aliases": ["Petra", "Petras"]
+    },
+    "leo": {
+      "name": "Leo",
+      "position": "Arbeitet seit zwei Monaten Nikolas Flächendaten nach, ohne sich zu beschweren",
+      "aliases": ["Leo", "Leos"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Übernehmen; er wächst da rein",
+      "outcome": "Nikola ist erleichtert. Petra zieht eine Augenbraue hoch und unterschreibt.",
+      "when": "Sechs Monate später",
+      "later": "Nichts hat sich geändert, außer dass eine Trennung jetzt viel schwieriger ist. Leo bittet darum, in ein anderes Team zu wechseln."
+    },
+    "B": {
+      "label": "Vier ehrliche Wochen",
+      "description": "Sag Nikola heute, auch schriftlich, dass seine Probezeit auf der Kippe steht, und nenne drei Dinge, die sich in vier Wochen ändern müssen. Wöchentliche Zwischengespräche. Entscheide nach den Belegen.",
+      "outcome": "Nikola ist geschockt: „Warum sagst du mir das erst jetzt?“ Bei zwei der drei Punkte wird er besser. Du beendest die Probezeit mit einer klaren Entscheidung, und er hört jeden Grund dafür."
+    },
+    "C": {
+      "label": "Jetzt beenden",
+      "description": "Bitte HR, die Probezeit ohne weiteres Gespräch zu beenden, solange es noch einfach ist.",
+      "outcome": "Nikola ist innerhalb von zwei Wochen weg. Das Team hat es nicht kommen sehen und fragt sich, wer als Nächstes dran ist."
+    },
+    "D": {
+      "label": "HR bitten, die Probezeit zu verlängern",
+      "outcome": "HR erklärt, was die Richtlinien erlauben: keine einfache Verlängerung, nur eine neue Vereinbarung, der er zustimmen muss. Zwei Wochen vergehen.",
+      "when": "Drei Monate später",
+      "later": "Du stehst vor derselben Entscheidung, mit weniger Zeit und denselben Belegen."
+    }
+  },
+  "callbacks": {
+    "LEO_DEPENDENT": {
+      "note": "Weil Leo immer noch bei allem auf deine Freigabe wartet, meldet er die Nacharbeit nicht, und das Problem kommt ohne Vorwarnung."
+    },
+    "LEO_GROWING": {
+      "note": "Weil Leo die Nacharbeit dokumentiert hat, hast du die Belege schon."
+    }
+  }
+}

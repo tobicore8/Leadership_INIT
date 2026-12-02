@@ -1,0 +1,55 @@
+{
+  "title": "Die Gehaltserhöhung, die du nicht geben kannst",
+  "competency": "Nichts versprechen, was du nicht in der Hand hast, ein „Nein“ erklären, Leute ohne Geld halten.",
+  "you": "Teamleitung. Du kannst Gehaltsänderungen vorschlagen; Petra und HR entscheiden.",
+  "situation": "Jana bittet um 12 % mehr Gehalt. Ein Lieferant hat ihr eine Senior-Stelle angeboten, und sie sagt, sie würde lieber bleiben. Letzte Woche hat Petra einen Gehaltsstopp verkündet: keine Gehaltsänderungen außerhalb der jährlichen Gehaltsrunde, und die ist erst in acht Monaten. Jana will bis Freitag eine Antwort.",
+  "debrief": "Menschen beurteilen ihr Gehalt im Vergleich, mit Kolleg/innen und mit dem Markt (Adams, 1965). Deshalb bleiben Ausnahmen selten geheim (C). Wie ein „Nein“ überbracht wird, zählt fast so viel wie das „Nein“ selbst: In Greenbergs (1990) Studie führte eine Gehaltskürzung, die gründlich und respektvoll erklärt wurde, zu weit weniger Vergeltung als eine ohne Erklärung. Option A ist der häufigste Fehler neuer Führungskräfte: Ein Versprechen über etwas, das du nicht in der Hand hast, macht aus einer Enttäuschung einen Verrat.",
+  "reflection": "Was hast du deinem Team in letzter Zeit versprochen, das jemand anderes genehmigen muss?",
+  "tryThis": "Wenn du nicht Ja sagen kannst, sag drei Dinge: was du nicht tun kannst, warum, und was du stattdessen tun kannst, mit Datum.",
+  "cast": {
+    "jana": {
+      "name": "Jana",
+      "position": "Technisch die stärkste Ingenieurin",
+      "details": "Am unteren Ende ihres Gehaltsbands.",
+      "aliases": ["Jana", "Janas"]
+    },
+    "petra": {
+      "name": "Petra Lang",
+      "position": "Deine Chefin",
+      "aliases": ["Petra", "Petras"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "„Lass mich das machen“",
+      "description": "Sag ihr, dass du dafür sorgst, dass es in der nächsten Runde klappt.",
+      "outcome": "Jana lehnt das Angebot ab.",
+      "when": "Nächste Gehaltsrunde",
+      "later": "Die Runde bringt 3 % für alle. Jana kündigt und erzählt dem Team, du hättest ihr zwölf versprochen."
+    },
+    "B": {
+      "label": "Ein ehrliches „Jetzt nicht“, und was du tun kannst",
+      "description": "Sag ihr klar, dass vor der Runde keine Erhöhung möglich ist, und warum. Dann biete an, was du in der Hand hast: die Leitung des nächsten Facelift-Pakets, ein Weiterbildungsbudget und eine schriftliche Begründung von dir an Petra für die Runde.",
+      "outcome": "Jana ist enttäuscht und sagt, sie gibt dem Ganzen sechs Monate. Petra ist nicht begeistert, mitten im Gehaltsstopp einen Gehaltsantrag zu bekommen, nimmt ihn aber an."
+    },
+    "C": {
+      "label": "Jetzt eine Ausnahme durchsetzen",
+      "description": "Bring es als Fall zur Mitarbeiterbindung zu Petra und HR und bitte um ein Gegenangebot.",
+      "outcome": "Nach zwei Wochen Meetings genehmigt Petra 6 % als Ausnahme. Jana bleibt.",
+      "when": "Zwei Monate später",
+      "later": "Gehälter sind nicht so geheim, wie man denkt. Zwei andere erfahren, dass man mit einer Kündigung mitten im Gehaltsstopp eine Erhöhung bekommt, und einer von ihnen versucht es."
+    },
+    "D": {
+      "label": "„Wenn es ums Geld geht, nimm das Angebot an“",
+      "outcome": "Jana nimmt das Angebot an. Petra schätzt, dass du beim Gehaltsstopp hart geblieben bist. Janas letzter Tag ist in fünf Wochen, mitten im Tooling-Freeze von Kestrel."
+    }
+  },
+  "callbacks": {
+    "JANA_PASSED_OVER": {
+      "note": "Weil du Jana nur mit „Erfüllt“ bewertet hast, ist die Bewertung ein Grund, warum sie sich umsieht, und deine schriftliche Begründung für sie ist weniger glaubwürdig."
+    },
+    "RATED_ON_EVIDENCE": {
+      "note": "Weil du Jana nach dokumentierten Ergebnissen bewertet hast, stützt ihre Bewertung deinen Antrag."
+    }
+  }
+}

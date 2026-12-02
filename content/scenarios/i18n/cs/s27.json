@@ -1,0 +1,55 @@
+{
+  "title": "Cíl z doby před škrty",
+  "competency": "Poctivě reportovat, znovu vyjednat cíl, chránit tým před nesplnitelnými cíli.",
+  "you": "Vedoucí týmu.",
+  "situation": "V lednu dostal tvůj tým cíl: do konce června 120 uvolněných výkresů pro zmrazení nástrojů Kestrelu. V březnu ti nákup zrušil oba externisty. Tvoje poctivá prognóza je teď asi 95. Dashboard přesto svítí zeleně, protože počítá rozpracované výkresy, ne uvolněné. Další report pro programovou radu je v pondělí.",
+  "debrief": "Konkrétní a náročné cíle zvyšují výkon, ale jen dokud lidé věří, že jsou dosažitelné (Locke & Latham, 2002). Jakmile je cíl jasně mimo dosah, přestane motivovat a začne lidi tlačit, aby si zkracovali cestu a hlásili, co dobře vypadá (Ordóñez et al., 2009). Možnost A dělá z problému s plánováním problém s důvěrou. Možnost C je pro tým silná, ale prognóza, kterou si necháš pro sebe, tvou šéfovou stejně zaskočí.",
+  "reflection": "Který z tvých KPI měří aktivitu, a ne výsledek, který někdo skutečně potřebuje?",
+  "tryThis": "Ke každému cíli hlas tři čísla: cíl, aktuální prognózu a co by mezeru zavřelo. Zelená znamená prognózu, ne snahu.",
+  "cast": {
+    "petra": {
+      "name": "Petra Lang",
+      "position": "Tvoje šéfová",
+      "details": "Každý měsíc hlásí KPI oddělení programové radě.",
+      "aliases": ["Petra", "Petry", "Petře", "Petru", "Petrou", "Petřin", "Petřina", "Petřinu"]
+    },
+    "team": {
+      "name": "Tým",
+      "position": "Osm inženýrů, kteří už teď dělají přesčasy",
+      "aliases": ["tým", "týmu", "týmem"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Nechat zelenou a tlačit",
+      "description": "Zatím nic neříkej, požádej o sobotní směny a doufej, že se mezera zavře.",
+      "outcome": "Petřin report zůstane čistý. Dva inženýři se začnou ptát na dovolenou, kterou si nemůžou vzít.",
+      "when": "Konec června",
+      "later": "Skončíš na 104. Mezera vyplave dva týdny před zmrazením, kdy už s tím nikdo nic nenadělá. Petra musí opravovat tři měsíce zelených reportů."
+    },
+    "B": {
+      "label": "Říct to Petře hned, i s možnostmi",
+      "description": "Přines prognózu 95, 25 výkresů kritických pro nástroje a tři cesty ven: škrtnout nekritický rozsah, dokoupit kapacitu, nebo posunout zmrazení.",
+      "outcome": "Petru štve, že musí předělat slide pro radu. Vybere škrtnutí rozsahu a tým přestane pracovat o sobotách."
+    },
+    "C": {
+      "label": "Nechat tým najít cestu",
+      "description": "Ukaž týmu mezeru a zeptej se, jak se co nejvíc přiblížit ke 120.",
+      "outcome": "Dvě odpoledne plánování místo kreslení. Tým navrhne převzít díly z předchozího modelu.",
+      "when": "Konec června",
+      "later": "Uvolníš 108. Petra se o mezeře dozví až z konečného čísla."
+    },
+    "D": {
+      "label": "Jít přes Petřinu hlavu",
+      "description": "Řekni o zrušení externistů přímo manažerovi programu, aby to rada slyšela od zdroje.",
+      "outcome": "Manažer programu vrátí jednoho externistu. Petra se to dozví od něj, ne od tebe."
+    }
+  },
+  "callbacks": {
+    "CONTROLLING_BURNED": {
+      "note": "Protože se controlling spálil při zavádění tvého dashboardu, číslům tvého týmu už teď nevěří.",
+      "when": "Konec června",
+      "later": "Controlling číslům tvého týmu nevěřil už od zavádění dashboardu. Teď kontroluje každý report, který pošleš."
+    }
+  }
+}

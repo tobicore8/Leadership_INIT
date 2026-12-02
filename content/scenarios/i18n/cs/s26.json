@@ -1,0 +1,65 @@
+{
+  "title": "Kvóta",
+  "competency": "Hodnotit podle důkazů, oddělit přátelství od hodnocení, vysvětlit hodnocení.",
+  "you": "Vedoucí týmu Exteriér, osm inženýrů. Tvoje první kolo hodnocení.",
+  "situation": "Pravidlo HR pro toto kolo: v týmu o osmi lidech nejvýš dvakrát „Překračuje očekávání“. Máš tři kandidáty: Janu, Tomasze a Bena. Ben už dvakrát řekl: „Letos by to konečně mohl být můj rok.“ Ve čtvrtek je kalibrace s Petrou a ostatními vedoucími týmů. Hodnocení rozhoduje o bonusu.",
+  "debrief": "Vynucená distribuce nutí manažery rozlišovat, ale její přínos po prvních letech rychle slábne a poškozuje spolupráci, když ji lidé vnímají jako nespravedlivou (Scullen, Bergey & Aiman-Smith, 2005; Grote, 2005). Aby lidé přijali i tvrdé hodnocení, rozhoduje proces: jasná kritéria, důkazy a vysvětlení z očí do očí (Colquitt, 2001). Možnost C působí loajálně, ale utrácí tvou důvěryhodnost za pravidlo, které nezměníš. Možnost A je test přátelství ze scénáře 7, tentokrát s bonusem.",
+  "reflection": "Které ze svých hodnocení bys bez rozpaků vysvětlil/a celému týmu, i s důkazy?",
+  "tryThis": "Veď si za každého člověka jeden řádek měsíčně: co odvedl a jeden příklad. Při hodnocení pak hodnotíš celý rok, ne posledních šest týdnů.",
+  "cast": {
+    "ben": {
+      "name": "Ben",
+      "position": "Tvůj dlouholetý kamarád",
+      "details": "Spolehlivý, oblíbený, drží v týmu dobrou náladu. Měl dobrý, nenápadný rok.",
+      "aliases": ["Ben", "Bena", "Benovi", "Benem", "Benův"]
+    },
+    "jana": {
+      "name": "Jana",
+      "position": "Technicky nejsilnější inženýrka",
+      "details": "Přímá, není oblíbená. Dodala redesign B-sloupku, který zachránil crash test Kestrelu.",
+      "aliases": ["Jana", "Jany", "Janě", "Janu", "Janou", "Janin", "Janina"]
+    },
+    "petra": {
+      "name": "Petra Lang",
+      "position": "Vedoucí vývoje exteriéru, tvoje šéfová",
+      "details": "Vede kalibrační schůzku.",
+      "aliases": ["Petra", "Petry", "Petře", "Petru", "Petrou", "Petřin", "Petřina"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Místa dostanou Ben a Tomasz",
+      "description": "Ben drží tým pohromadě a Jana má uznání i tak dost.",
+      "outcome": "Ben má radost. Na kalibraci se Claire zeptá, proč má inženýrka, která udělala B-sloupek, jen „Splňuje“. Dobrou odpověď nemáš.",
+      "when": "Po zveřejnění hodnocení",
+      "later": "Jana si přečte své hodnocení, písemně si vyžádá kritéria a přestane se dobrovolně hlásit na cokoli."
+    },
+    "B": {
+      "label": "Hodnotit podle doložených výsledků, Benovi to říct sám/sama",
+      "description": "„Překračuje“ dostanou Jana a Tomasz. Benovi to řekneš dřív, než mu přijde dopis, se třemi konkrétními příklady, co by ho tam příští rok dostalo.",
+      "outcome": "Ben ztichne a zeptá se, jestli se vaše přátelství počítalo proti němu. O týden později se zeptá, jestli by si jeden z těch příkladů mohl vzít jako projekt."
+    },
+    "C": {
+      "label": "Bojovat proti kvótě",
+      "description": "Na kalibraci argumentuj, že tvůj tým si zaslouží třikrát „Překračuje“, a ke každému přines slide s důkazy.",
+      "outcome": "Tým slyší, že jsi za něj bojoval/a.",
+      "when": "Po kalibraci",
+      "later": "Petra neustoupí a ostatní vedoucí tě teď berou jako toho, kdo nafukuje hodnocení. Vybrat stejně musíš, o tři dny později a pod větším tlakem."
+    },
+    "D": {
+      "label": "Všichni „Splňuje“",
+      "description": "Žádné „Překračuje“, aby se nikdo necítil přehlížený.",
+      "outcome": "Petra se zeptá, jestli se tomu rozhodnutí nevyhýbáš.",
+      "when": "Příští čtvrtletí",
+      "later": "Jana a Tomasz si z toho odvodí, že na snaze tady nezáleží. Jejich tempo klesne na průměr týmu."
+    }
+  },
+  "callbacks": {
+    "FAVOURITISM": {
+      "note": "Protože jsi kdysi nominoval/a svého kamaráda Bena místo své nejsilnější inženýrky, tým už Bena bere jako tvého oblíbence."
+    },
+    "BLURRED_BOUNDARY": {
+      "note": "Protože jsi u obědového stolu zůstal/a součástí staré party, Ben to místo čekal jako kamarád."
+    }
+  }
+}

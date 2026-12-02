@@ -1,0 +1,45 @@
+{
+  "title": "Diagnóza",
+  "competency": "Zareagovat, když se ti někdo svěří, upravit práci a nestát se terapeutem, důvěrnost.",
+  "you": "Vedoucí týmu.",
+  "situation": "Na vaší schůzce mezi čtyřma očima ti Sam řekne, že mu diagnostikovali depresi. Léčí se a začal brát léky. Těžko se soustředí a některá rána se sotva rozjede. Chce dál pracovat a prosí tě, abys to neříkal/a týmu. Jeho část analýzy crashových zatížení má být hotová za tři týdny.",
+  "debrief": "Hlavní důvod, proč lidé v práci neřeknou o duševních potížích, je strach, že s nimi budou jednat jinak, a to, jak proběhne první rozhovor, rozhodne, jestli si o pomoc řeknou znovu (Brohan et al., 2012; Ragins, 2008). Kdo se svěří, už se rozhodl pracovat dál; tvým úkolem je to umožnit, ne rozhodnout za něj (A) nebo za jeho zády (D). Podrobnosti o diagnóze nepotřebuješ a žádné bys neměl/a sdílet. Upravit práci je tvoje práce; léčba ne.",
+  "reflection": "Kdyby ti tohle někdo řekl zítra, víš, jakou podporu tvoje firma nabízí a jak se k ní dostat?",
+  "tryThis": "Tři otázky, kdykoli se ti někdo svěří: „Co by ti v práci pomohlo?“, „Co má vědět tým, jestli vůbec něco?“, „Kdy si spolu znovu promluvíme?“",
+  "cast": {
+    "sam": {
+      "name": "Sam",
+      "position": "Tvůj dlouholetý blízký kolega, teď ve tvém týmu",
+      "details": "Obvykle ten, kdo tým rozesměje.",
+      "aliases": ["Sam", "Sama", "Samovi", "Samem", "Samův"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "„Vezmi si volno, dokud ti nebude líp“",
+      "outcome": "Myslíš to dobře. Sam slyší, že je problém, který je potřeba odklidit. Řekne, že je v pořádku, vrátí se ke stolu a už to znovu neotevře."
+    },
+    "B": {
+      "label": "Vyslechnout a pak spolu upravit práci",
+      "description": "Poděkuj mu, že ti to řekl. Zeptej se, co by v práci pomohlo: pružný začátek pracovní doby, méně souběžných úkolů, jasný seznam priorit. Domluvte se spolu, co se dozví tým, jestli vůbec něco („Sam se teď soustředí na crashová zatížení“). Upozorni ho na závodního lékaře a program pomoci zaměstnancům a domluvte si krátkou týdenní schůzku.",
+      "outcome": "Sam začíná v deset a pustí dva vedlejší úkoly. Analýza je o týden později. Petra se ptá proč; řekneš jí, že jde o kapacitu a nic víc."
+    },
+    "C": {
+      "label": "Respektovat soukromí a nic neměnit",
+      "description": "Poděkuj mu a nech všechno, jak je, aby se necítil vyčleněný.",
+      "outcome": "Samovi se zdánlivě uleví.",
+      "when": "O tři týdny později",
+      "later": "Termín nestihne o dva týdny a stydí se. Řekne: „Řekl jsem ti to a nic se nezměnilo.“"
+    },
+    "D": {
+      "label": "Potichu mu ubrat práci",
+      "description": "Rozděl polovinu jeho úkolů mezi ostatní, aniž bys to s ním probral/a.",
+      "outcome": "Analýza je včas. Sam si všimne, že mu věci vzali, aniž by se ho kdo zeptal. Dva kolegové se ptají, proč jim práce přibylo a Samovi ubylo."
+    }
+  },
+  "callbacks": {
+    "BLURRED_BOUNDARY": {
+      "note": "Protože s tebou Sam mluví jako s kamarádem, rozhovor je snazší; zároveň mu řekneš, že to řešíš jako jeho vedoucí týmu, ne jen jako kamarád/ka."
+    }
+  }
+}

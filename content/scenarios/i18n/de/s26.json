@@ -1,0 +1,65 @@
+{
+  "title": "Die Quote",
+  "competency": "Nach Belegen bewerten, Freundschaft und Beurteilung trennen, eine Bewertung erklären.",
+  "you": "Teamleitung Exterieur-Entwicklung, acht Ingenieur/innen. Deine erste Beurteilungsrunde.",
+  "situation": "Die Vorgabe von HR für diese Runde: höchstens zweimal „Übertrifft die Erwartungen“ pro Team mit acht Leuten. Du hast drei Kandidat/innen: Jana, Tomasz und Ben. Ben hat schon zweimal gesagt: „Dieses Jahr sollte endlich mein Jahr sein.“ Am Donnerstag ist die Kalibrierungsrunde mit Petra und den anderen Teamleitungen. Die Bewertungen entscheiden über den Bonus.",
+  "debrief": "Eine erzwungene Verteilung bringt Führungskräfte dazu, zu differenzieren. Ihr Nutzen schrumpft aber nach den ersten Jahren schnell, und sie schadet der Zusammenarbeit, wenn die Leute sie als unfair erleben (Scullen, Bergey & Aiman-Smith, 2005; Grote, 2005). Ob eine harte Bewertung akzeptiert wird, hängt am Prozess: klare Kriterien, Belege und eine Erklärung im persönlichen Gespräch (Colquitt, 2001). Option C fühlt sich loyal an, verbraucht aber deine Glaubwürdigkeit für eine Regel, die du nicht ändern kannst. Option A ist der Freundschaftstest aus Szenario 7, diesmal mit Bonus.",
+  "reflection": "Welche deiner Bewertungen könntest du ohne Bauchschmerzen dem ganzen Team erklären, mit deinen Belegen?",
+  "tryThis": "Notier dir pro Person und Monat eine Zeile: was sie geliefert hat, und ein Beispiel. In der Beurteilungsrunde bewertest du dann das Jahr, nicht die letzten sechs Wochen.",
+  "cast": {
+    "ben": {
+      "name": "Ben",
+      "position": "Seit Jahren mit dir befreundet",
+      "details": "Solide, beliebt, hält die Stimmung im Team oben. Hatte ein gutes, unauffälliges Jahr.",
+      "aliases": ["Ben", "Bens"]
+    },
+    "jana": {
+      "name": "Jana",
+      "position": "Technisch die stärkste Ingenieurin",
+      "details": "Direkt, nicht beliebt. Hat das Redesign der B-Säule geliefert, das den Crashtest von Kestrel gerettet hat.",
+      "aliases": ["Jana", "Janas"]
+    },
+    "petra": {
+      "name": "Petra Lang",
+      "position": "Leiterin Exterieur-Entwicklung, deine Chefin",
+      "details": "Leitet die Kalibrierungsrunde.",
+      "aliases": ["Petra", "Petras"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Ben und Tomasz bekommen die Plätze",
+      "description": "Ben hält das Team zusammen, und Jana bekommt auch so genug Anerkennung.",
+      "outcome": "Ben freut sich. In der Kalibrierung fragt Claire, warum die Ingenieurin mit der B-Säule nur „Erfüllt“ hat. Du hast keine gute Antwort.",
+      "when": "Wenn die Bewertungen veröffentlicht werden",
+      "later": "Jana liest ihre Bewertung, bittet schriftlich um die Kriterien und meldet sich für nichts mehr freiwillig."
+    },
+    "B": {
+      "label": "Nach dokumentierten Ergebnissen bewerten, Ben selbst informieren",
+      "description": "Jana und Tomasz bekommen „Übertrifft“. Du sagst es Ben, bevor der Brief kommt, mit drei konkreten Beispielen, was ihn nächstes Jahr dorthin bringen würde.",
+      "outcome": "Ben wird still und fragt, ob eure Freundschaft gegen ihn gezählt hat. Eine Woche später fragt er, ob er eines der Beispiele als Projekt übernehmen kann."
+    },
+    "C": {
+      "label": "Gegen die Quote kämpfen",
+      "description": "Argumentiere in der Kalibrierung, dass dein Team dreimal „Übertrifft“ verdient, mit einer Folie voller Belege für jede Person.",
+      "outcome": "Dein Team hört, dass du für es gekämpft hast.",
+      "when": "Nach der Kalibrierung",
+      "later": "Petra bleibt hart, und die anderen Teamleitungen halten dich jetzt für jemanden, der Bewertungen aufbläht. Entscheiden musst du trotzdem, drei Tage später und unter mehr Druck."
+    },
+    "D": {
+      "label": "Alle „Erfüllt“",
+      "description": "Gar kein „Übertrifft“, damit sich niemand übergangen fühlt.",
+      "outcome": "Petra fragt, ob du der Entscheidung ausweichst.",
+      "when": "Nächstes Quartal",
+      "later": "Jana und Tomasz schließen daraus, dass Einsatz hier keinen Unterschied macht. Ihr Tempo sinkt auf den Teamdurchschnitt."
+    }
+  },
+  "callbacks": {
+    "FAVOURITISM": {
+      "note": "Weil du einmal deinen Freund Ben statt deiner stärksten Ingenieurin nominiert hast, sieht das Team Ben ohnehin als deinen Liebling."
+    },
+    "BLURRED_BOUNDARY": {
+      "note": "Weil du am Mittagstisch Teil der alten Gruppe geblieben bist, hat Ben den Platz als Freund erwartet."
+    }
+  }
+}

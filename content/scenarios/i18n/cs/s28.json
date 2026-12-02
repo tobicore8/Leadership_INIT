@@ -1,0 +1,55 @@
+{
+  "title": "Třetí rozhovor",
+  "competency": "Být jasný/á a laskavý/á zároveň, vědět, kdy přizvat HR.",
+  "you": "Vedoucí týmu.",
+  "situation": "O čtyři měsíce později odešly dodavateli další dva Sofiiny výkresy se špatnými tolerancemi. Mluvili jste o tom už dvakrát. Při druhém rozhovoru ti řekla, že se rozvádí a špatně spí. Martin z HR říká, že dalším krokem by byl formální plán zlepšení: písemné cíle, osm týdnů, zdokumentované průběžné schůzky.",
+  "debrief": "Vedoucí mají sklon vysvětlovat slabý výkon člověkem, a ne situací, a pak reagují větší kontrolou (Green & Mitchell, 1979). Kdo jednou dostane nálepku slabého, dostává méně důvěry a méně samostatnosti a výkon dál klesá: syndrom set-up-to-fail (Manzoni & Barsoux, 1998). Možnost C je jeho tichá verze. Podpora a jasný standard nejsou protiklady: formální plán je často nejférovější možnost, protože přesně říká, co znamená „dost dobré“, a dává termín. Nejsi její terapeut/ka; od toho je program pomoci zaměstnancům.",
+  "reflection": "Chráníš někoho ve svém týmu před rozhovorem? A kdo za to platí?",
+  "tryThis": "Řekni obě části zvlášť. „Mrzí mě, co se u tebe doma děje, a tohle ti můžu nabídnout.“ A pak: „Standard pro práci zůstává stejný a je takový.“",
+  "cast": {
+    "sofia": {
+      "name": "Sofia",
+      "position": "Bývalá kolegyně",
+      "details": "Po vašem rozhovoru ve scénáři 8 se její práce na dva měsíce zlepšila. Od té doby jsou chyby zpátky.",
+      "aliases": ["Sofia", "Sofie", "Sofii", "Sofií", "Sofiiny", "Sofiin", "Sofiina"]
+    },
+    "martin": {
+      "name": "Martin Weber",
+      "position": "HR business partner tvého oddělení",
+      "aliases": ["Martin", "Martina", "Martinovi", "Martinem", "HR"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Víc času a její práci kontroluješ ty",
+      "description": "Zatím nic formálního. Než se to doma uklidní, kontroluješ její výkresy před uvolněním sám/sama.",
+      "outcome": "Sofia je vděčná. Tvoje vlastní práce se přesouvá do večerů.",
+      "when": "O dva měsíce později",
+      "later": "Ostatní si všimnou, že jejich výkresy procházejí běžnou kontrolou a Sofiiny tvou. Někdo se zeptá, jestli je teď „zrovna si něčím procházím“ propustka."
+    },
+    "B": {
+      "label": "Formální plán, s podporou",
+      "description": "Spusť plán zlepšení s Martinem, ale napiš ho se Sofií: dva jasné cíle, týdenní průběžnou schůzku a program pomoci zaměstnancům (EAP) kvůli rozvodu.",
+      "outcome": "Sofia na schůzce pláče a říká tomu varování. Sam se tě u oběda zeptá, jestli je teď každý jednu chybu od HR.",
+      "when": "Po osmi týdnech",
+      "later": "Splní oba cíle. Na poslední schůzce řekne, že jasný standard jí pomohl víc než trpělivost."
+    },
+    "C": {
+      "label": "Potichu ji přesunout",
+      "description": "Dej jí méně kritickou práci, třeba dokumentaci a žádosti o změny, bez formálního procesu a bez vysvětlení.",
+      "outcome": "Chyby přestanou. Sofia si domyslí, že ji odstavili na vedlejší kolej, a začne dělat jen nutné minimum."
+    },
+    "D": {
+      "label": "Předat to HR",
+      "description": "Požádej Martina, ať to odsud převezme; HR zná proces líp než ty.",
+      "outcome": "Martin pošle Sofii pozvánku, které nerozumí. Řekne ti: „Prostě jsi mě předal/a dál.“ Martin ti připomene, že u plánu musí sedět i její vedoucí."
+    }
+  },
+  "callbacks": {
+    "BLURRED_BOUNDARY": {
+      "note": "Protože jsi u obědového stolu zůstal/a součástí staré party, Sofia tě pořád vidí hlavně jako kamaráda/kamarádku.",
+      "when": "Po osmi týdnech",
+      "later": "Sofia první týdny plán nebrala vážně, takže zlepšení přijde později, než mohlo."
+    }
+  }
+}

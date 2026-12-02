@@ -61,6 +61,17 @@ import cs_s22 from "@/content/scenarios/i18n/cs/s22.json";
 import cs_s23 from "@/content/scenarios/i18n/cs/s23.json";
 import cs_s24 from "@/content/scenarios/i18n/cs/s24.json";
 import cs_s25 from "@/content/scenarios/i18n/cs/s25.json";
+import cs_s26 from "@/content/scenarios/i18n/cs/s26.json";
+import cs_s27 from "@/content/scenarios/i18n/cs/s27.json";
+import cs_s28 from "@/content/scenarios/i18n/cs/s28.json";
+import cs_s29 from "@/content/scenarios/i18n/cs/s29.json";
+import cs_s30 from "@/content/scenarios/i18n/cs/s30.json";
+import cs_s31 from "@/content/scenarios/i18n/cs/s31.json";
+import cs_s32 from "@/content/scenarios/i18n/cs/s32.json";
+import cs_s33 from "@/content/scenarios/i18n/cs/s33.json";
+import cs_s34 from "@/content/scenarios/i18n/cs/s34.json";
+import cs_s35 from "@/content/scenarios/i18n/cs/s35.json";
+import cs_s36 from "@/content/scenarios/i18n/cs/s36.json";
 import de_s01 from "@/content/scenarios/i18n/de/s01.json";
 import de_s02 from "@/content/scenarios/i18n/de/s02.json";
 import de_s03 from "@/content/scenarios/i18n/de/s03.json";
@@ -86,10 +97,21 @@ import de_s22 from "@/content/scenarios/i18n/de/s22.json";
 import de_s23 from "@/content/scenarios/i18n/de/s23.json";
 import de_s24 from "@/content/scenarios/i18n/de/s24.json";
 import de_s25 from "@/content/scenarios/i18n/de/s25.json";
+import de_s26 from "@/content/scenarios/i18n/de/s26.json";
+import de_s27 from "@/content/scenarios/i18n/de/s27.json";
+import de_s28 from "@/content/scenarios/i18n/de/s28.json";
+import de_s29 from "@/content/scenarios/i18n/de/s29.json";
+import de_s30 from "@/content/scenarios/i18n/de/s30.json";
+import de_s31 from "@/content/scenarios/i18n/de/s31.json";
+import de_s32 from "@/content/scenarios/i18n/de/s32.json";
+import de_s33 from "@/content/scenarios/i18n/de/s33.json";
+import de_s34 from "@/content/scenarios/i18n/de/s34.json";
+import de_s35 from "@/content/scenarios/i18n/de/s35.json";
+import de_s36 from "@/content/scenarios/i18n/de/s36.json";
 
 export const BASE: unknown[] = [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36];
 
 export const TEXTS: Record<string, Record<string, unknown>> = {
-  cs: { s01: cs_s01, s02: cs_s02, s03: cs_s03, s04: cs_s04, s05: cs_s05, s06: cs_s06, s07: cs_s07, s08: cs_s08, s09: cs_s09, s10: cs_s10, s11: cs_s11, s12: cs_s12, s13: cs_s13, s14: cs_s14, s15: cs_s15, s16: cs_s16, s17: cs_s17, s18: cs_s18, s19: cs_s19, s20: cs_s20, s21: cs_s21, s22: cs_s22, s23: cs_s23, s24: cs_s24, s25: cs_s25 },
-  de: { s01: de_s01, s02: de_s02, s03: de_s03, s04: de_s04, s05: de_s05, s06: de_s06, s07: de_s07, s08: de_s08, s09: de_s09, s10: de_s10, s11: de_s11, s12: de_s12, s13: de_s13, s14: de_s14, s15: de_s15, s16: de_s16, s17: de_s17, s18: de_s18, s19: de_s19, s20: de_s20, s21: de_s21, s22: de_s22, s23: de_s23, s24: de_s24, s25: de_s25 },
+  cs: { s01: cs_s01, s02: cs_s02, s03: cs_s03, s04: cs_s04, s05: cs_s05, s06: cs_s06, s07: cs_s07, s08: cs_s08, s09: cs_s09, s10: cs_s10, s11: cs_s11, s12: cs_s12, s13: cs_s13, s14: cs_s14, s15: cs_s15, s16: cs_s16, s17: cs_s17, s18: cs_s18, s19: cs_s19, s20: cs_s20, s21: cs_s21, s22: cs_s22, s23: cs_s23, s24: cs_s24, s25: cs_s25, s26: cs_s26, s27: cs_s27, s28: cs_s28, s29: cs_s29, s30: cs_s30, s31: cs_s31, s32: cs_s32, s33: cs_s33, s34: cs_s34, s35: cs_s35, s36: cs_s36 },
+  de: { s01: de_s01, s02: de_s02, s03: de_s03, s04: de_s04, s05: de_s05, s06: de_s06, s07: de_s07, s08: de_s08, s09: de_s09, s10: de_s10, s11: de_s11, s12: de_s12, s13: de_s13, s14: de_s14, s15: de_s15, s16: de_s16, s17: de_s17, s18: de_s18, s19: de_s19, s20: de_s20, s21: de_s21, s22: de_s22, s23: de_s23, s24: de_s24, s25: de_s25, s26: de_s26, s27: de_s27, s28: de_s28, s29: de_s29, s30: de_s30, s31: de_s31, s32: de_s32, s33: de_s33, s34: de_s34, s35: de_s35, s36: de_s36 },
 };

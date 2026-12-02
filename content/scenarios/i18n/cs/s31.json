@@ -1,0 +1,55 @@
+{
+  "title": "Přidání, které dát nemůžeš",
+  "competency": "Neslibovat, co nemáš v rukou, vysvětlit „ne“, udržet lidi bez peněz.",
+  "you": "Vedoucí týmu. Změny platu můžeš navrhnout; rozhodují Petra a HR.",
+  "situation": "Jana chce přidat 12 %. Dodavatel jí nabídl seniorní pozici a ona říká, že by radši zůstala. Minulý týden Petra vyhlásila zmrazení platů: žádné změny mimo roční kolo úprav platů, které je až za osm měsíců. Jana chce odpověď do pátku.",
+  "debrief": "Lidé posuzují plat srovnáním, s kolegy i s trhem (Adams, 1965). Proto výjimky málokdy zůstanou v tajnosti (C). Jak se „ne“ řekne, je skoro stejně důležité jako „ne“ samotné: v Greenbergově (1990) studii vedlo snížení mezd, které bylo vysvětleno důkladně a s respektem, k mnohem menší odvetě než snížení bez vysvětlení. Možnost A je nejčastější chyba nových vedoucích: slib něčeho, co nemáš v rukou, udělá ze zklamání zradu.",
+  "reflection": "Co jsi poslední dobou slíbil/a týmu, co musí schválit někdo jiný?",
+  "tryThis": "Když nemůžeš říct ano, řekni tři věci: co udělat nemůžeš, proč, a co můžeš udělat místo toho, i s termínem.",
+  "cast": {
+    "jana": {
+      "name": "Jana",
+      "position": "Technicky nejsilnější inženýrka",
+      "details": "Je na spodní hranici svého mzdového pásma.",
+      "aliases": ["Jana", "Jany", "Janě", "Janu", "Janou", "Janin", "Janina"]
+    },
+    "petra": {
+      "name": "Petra Lang",
+      "position": "Tvoje šéfová",
+      "aliases": ["Petra", "Petry", "Petře", "Petru", "Petrou", "Petřin", "Petřina"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "„Nech to na mně“",
+      "description": "Řekni jí, že zařídíš, aby to v příštím kole vyšlo.",
+      "outcome": "Jana nabídku odmítne.",
+      "when": "Příští kolo úprav platů",
+      "later": "Kolo přinese všem 3 %. Jana dá výpověď a řekne týmu, že jsi jí slíbil/a dvanáct."
+    },
+    "B": {
+      "label": "Upřímné „teď ne“ a co udělat můžeš",
+      "description": "Řekni jí jasně, že před kolem úprav přidání možné není, a proč. Pak nabídni, co máš v rukou: vedení dalšího balíku faceliftu, rozpočet na vzdělávání a tvoje písemné zdůvodnění pro Petru do kola úprav.",
+      "outcome": "Jana je zklamaná a říká, že tomu dá šest měsíců. Petru nepotěší, že uprostřed zmrazení dostává žádost o přidání, ale přijme ji."
+    },
+    "C": {
+      "label": "Prosadit výjimku hned",
+      "description": "Vezmi to k Petře a HR jako případ udržení klíčového člověka a požádej o protinabídku.",
+      "outcome": "Po dvou týdnech schůzek Petra schválí 6 % jako výjimku. Jana zůstane.",
+      "when": "O dva měsíce později",
+      "later": "Platy nejsou tak tajné, jak si lidi myslí. Dva další zjistí, že výpovědí se dá i uprostřed zmrazení vydobýt přidání, a jeden z nich to zkusí."
+    },
+    "D": {
+      "label": "„Jestli jde o peníze, vezmi tu nabídku“",
+      "outcome": "Jana nabídku přijme. Petra ocení, že jsi zmrazení platů dodržel/a. Janin poslední den je za pět týdnů, uprostřed zmrazení nástrojů Kestrelu."
+    }
+  },
+  "callbacks": {
+    "JANA_PASSED_OVER": {
+      "note": "Protože jsi Janu ohodnotil/a jen „Splňuje“, je to hodnocení jedním z důvodů, proč se rozhlíží, a tvoje písemné zdůvodnění pro ni je méně věrohodné."
+    },
+    "RATED_ON_EVIDENCE": {
+      "note": "Protože jsi Janu hodnotil/a podle doložených výsledků, její hodnocení tvou žádost podpírá."
+    }
+  }
+}

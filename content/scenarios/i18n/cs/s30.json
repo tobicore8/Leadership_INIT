@@ -1,0 +1,98 @@
+{
+  "title": "Dva lidé, jeden tým",
+  "competency": "Zasáhnout včas, udržet konflikt u práce, nestranit nikomu kvůli přátelství.",
+  "you": "Vedoucí týmu.",
+  "situation": "Na design review minulý týden nazvala Jana před dodavatelem Mayin koncept těsnění dveří „amatérskou prací“. Od té doby spolu mluví jen e-mailem, s tebou v kopii. Dnes si kvůli jednomu držáku poslaly jedenáct e-mailů. Dva inženýři už chodí na oběd jen s jednou nebo s druhou. Návrh těsnění má být hotový za tři týdny.",
+  "debrief": "V týmech jsou dva druhy konfliktu. Věcný konflikt je nesouhlas ohledně práce, vztahový konflikt je osobní. Vztahový konflikt výkonu týmu jasně škodí a věcný se v něj často zvrhne, když nikdo nezasáhne (Jehn, 1995; De Dreu & Weingart, 2003). Možnost B obojí odděluje: zachová užitečný odborný spor a zastaví tu osobní část. Rozdělit je (A) odstraní příznak a přesune konflikt na rozhraní. Postavit se za odbornici (D) může být věcně správné, a přesto to z review udělá rozsudek nad člověkem.",
+  "reflection": "Který spor ve tvém týmu je pořád o práci, a který už je o lidech?",
+  "tryThis": "Když tě dva lidé dají do kopie svého sporu, odpověz oběma jedním řádkem: „Sedněme si zítra spolu na 30 minut.“ A na e-maily už neodpovídej.",
+  "cast": {
+    "jana": {
+      "name": "Jana",
+      "position": "Technicky nejsilnější inženýrka",
+      "details": "Přímá.",
+      "aliases": ["Jana", "Jany", "Janě", "Janu", "Janou", "Janin", "Janina"]
+    },
+    "maya": {
+      "name": "Maya",
+      "position": "Tvoje dlouholetá blízká kolegyně",
+      "details": "Rychlá, pragmatická, oblíbená.",
+      "aliases": ["Maya", "Mayi", "Maye", "Mayu", "Mayou", "Mayin", "Mayina", "Mayinu", "Mayiných"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Rozdělit je",
+      "description": "Dej Janě držák a Maye těsnění, ať spolu nemusí pracovat.",
+      "outcome": "Bouře e-mailů utichne.",
+      "when": "O šest týdnů později",
+      "later": "Držák a těsnění se potkají na jednom rozhraní. Ani jedna nezkontrolovala stranu té druhé a první prototyp teče."
+    },
+    "B": {
+      "label": "Jedna schůzka, dvě pravidla",
+      "description": "Sedni si s oběma. Nejdřív odborná otázka: jaký koncept těsnění a proč. Pak pravidla spolupráce: nesouhlas na review je vítaný, shazování člověka ne.",
+      "outcome": "Dvě hodiny, které připomínají deset. Jana se omluví za „amatérskou“, ale ne za kritiku. Maya přizná, že kritika byla zčásti oprávněná. Těsnění se posune o týden."
+    },
+    "C": {
+      "label": "„Chovejte se profesionálně“",
+      "description": "Řekni každé zvlášť, že čekáš profesionální chování, jinak to půjde k Petře.",
+      "outcome": "E-maily jsou najednou zdvořilé. Kopie tobě ale chodí dál.",
+      "when": "O tři týdny později",
+      "later": "Otázka tolerancí mezi nimi propadne sítem; každá předpokládala, že ji zkontrolovala ta druhá."
+    },
+    "D": {
+      "label": "Podpořit tu, která má pravdu",
+      "description": "Věcně má Jana s kritikou těsnění pravdu. Řekni to na příštím review a jeďte dál.",
+      "outcome": "Návrh se zlepší. Maya se cítí veřejně opravená svou starou kamarádkou; z obědových skupinek se stanou tábory."
+    }
+  },
+  "callbacks": {
+    "BLURRED_BOUNDARY": {
+      "note": "Protože jsi u obědového stolu zůstal/a součástí staré party, Maya čeká, že budeš na její straně."
+    },
+    "JANA_PASSED_OVER": {
+      "note": "Protože jsi Janu při hodnocení přešel/přešla, bere schůzku tak, že zase chráníš Mayu."
+    }
+  },
+  "variants": {
+    "shopfloor": {
+      "you": "Mistr, finální montáž.",
+      "situation": "Na poradě na začátku směny minulý týden nazvala Jana Mayinu práci před celou směnou „odfláknutou“. Od té doby obě odmítají rotovat na stanoviště té druhé a mluvčí týmu musí plánovat kolem nich. Dva operátoři už chodí na přestávku jen s jednou nebo s druhou. Nové stanoviště na těsnění dveří se rozjíždí za tři týdny a obě tam budou potřeba.",
+      "cast": {
+        "jana": {
+          "name": "Jana",
+          "position": "Zkušená operátorka",
+          "details": "Na svých stanovištích nejlepší. Přímá.",
+          "aliases": ["Jana", "Jany", "Janě", "Janu", "Janou", "Janin", "Janina"]
+        },
+        "maya": {
+          "name": "Maya",
+          "position": "Zkušená operátorka",
+          "details": "Tvoje dlouholetá blízká kolegyně. Rychlá, pragmatická, oblíbená.",
+          "aliases": ["Maya", "Mayi", "Maye", "Mayu", "Mayou", "Mayin", "Mayina", "Mayinu", "Mayiných", "Mayiny"]
+        }
+      },
+      "options": {
+        "A": {
+          "label": "Dát je na různé směny",
+          "description": "Přesuň Mayu na druhou směnu, ať spolu nemusí pracovat.",
+          "outcome": "Napětí na směně utichne.",
+          "later": "Předávka mezi oběma směnami teď jde přes ně dvě. Ani jedna nekontroluje poznámky té druhé a várka těsnění dveří odejde se špatným utahovacím momentem."
+        },
+        "B": {
+          "description": "Sedni si s oběma. Nejdřív práce: co přesně bylo na Mayiných stanovištích špatně a jak se to má dělat. Pak pravidla spolupráce: upozornit na chybu je vítané, shazovat člověka před celou směnou ne.",
+          "outcome": "Dvě hodiny, které připomínají deset. Jana se omluví za „odfláknutou“, ale ne za kritiku. Maya přizná, že kritika byla zčásti oprávněná. Nové stanoviště se rozjede o týden později."
+        },
+        "C": {
+          "description": "Řekni každé zvlášť, že čekáš profesionální chování, jinak to půjde k vedoucímu výroby.",
+          "outcome": "Tón se zklidní. Na stanoviště té druhé ale pořád rotovat nechtějí.",
+          "later": "Kontrola kvality mezi jejich stanovišti propadne sítem; každá předpokládala, že ji udělala ta druhá."
+        },
+        "D": {
+          "description": "Věcně má Jana s kritikou Mayiny práce pravdu. Řekni to na příští směnové poradě a jeďte dál.",
+          "outcome": "Kvalita se zlepší. Maya se cítí veřejně opravená svou starou kamarádkou; ze skupinek o přestávkách se stanou tábory."
+        }
+      }
+    }
+  }
+}

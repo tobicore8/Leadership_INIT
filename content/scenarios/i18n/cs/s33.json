@@ -1,0 +1,78 @@
+{
+  "title": "„Prosím, nikomu to neříkej“",
+  "competency": "Vědět, co můžeš a nemůžeš slíbit, chránit toho, kdo promluví.",
+  "you": "Vedoucí (jakákoli úroveň).",
+  "situation": "Po poradě Maya zavře dveře. Řekne ti, že Richard Hahn na projektových poradách několikrát komentoval její vzhled a minulý týden u kávovaru stál příliš blízko a položil jí ruku na záda. „Prosím, nikomu to neříkej. Jen jsem chtěla, aby to někdo věděl. Nechci být ta, kdo dělá problémy.“",
+  "debrief": "Mnoho lidí, se kterými se v práci špatně zachází, to nenahlásí, protože ozvat se často přináší odvetu, zvlášť když má druhá strana větší moc (Cortina & Magley, 2003). Proto tolik záleží na tom, komu to řeknou jako prvnímu. Podle pravidel většiny firem musí vedoucí, který se dozví o obtěžování, jednat, ať ho dotyčný člověk žádá o cokoli. Slíbit můžeš diskrétnost, ne mlčení. Možnost A působí loajálně a nechává Mayu, i dalšího člověka, bez ochrany. Možnost C nechrání nikoho: varuje obviněného a prozradí, kdo promluvil.",
+  "reflection": "Víš přesně, koho bys musel/a informovat a co od tebe firma vyžaduje, dřív než někdo zavře dveře?",
+  "tryThis": "Nauč se jednu větu: „Děkuju, že jsi mi to řekl/a. Budu s tím zacházet tak diskrétně, jak to jde, ale nemůžu slíbit, že si to nechám pro sebe, protože musím chránit tebe i ostatní. Teď se stane tohle.“ A podívej se na postup pro stížnosti ve své firmě dřív, než ho budeš potřebovat.",
+  "cast": {
+    "maya": {
+      "name": "Maya",
+      "position": "Členka tvého týmu",
+      "aliases": ["Maya", "Mayi", "Maye", "Mayu", "Mayou", "Mayin", "Mayina", "Mayinu"]
+    },
+    "richard": {
+      "name": "Richard Hahn",
+      "position": "Senior manažer programu z jiného oddělení",
+      "details": "Vlivný, s dobrými kontakty.",
+      "aliases": ["Hahn", "Hahna", "Hahnovi", "Hahnem", "Hahnův", "Richard", "Richarda", "Richardovi", "Richardem"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Slíbit, že si to necháš pro sebe",
+      "description": "„Jasně. Zůstane to mezi námi. Řekni mi, kdyby se stalo ještě něco.“",
+      "outcome": "Maya si oddechne.",
+      "when": "O dva měsíce později",
+      "later": "Stážistka z jiného týmu podá stížnost na Hahna. Při vyšetřování vyjde najevo, že jsi to věděl/a o dva měsíce dřív a nic jsi neudělal/a."
+    },
+    "B": {
+      "label": "Diskrétnost ano, mlčení ne",
+      "description": "Poděkuj jí. Řekni jí upřímně, že si to nemůžeš nechat pro sebe, protože firemní pravidla ti ukládají jednat. Vysvětli, co bude dál: koho budeš informovat, že bude zapojená do každého kroku a že odveta je zakázaná. Zeptej se, co teď potřebuje, třeba nesedět s Hahnem na poradách.",
+      "outcome": "Maya je nejdřív naštvaná: „Řekla jsem ti to, abys poslouchal/a, ne abys to hlásil/a.“ Druhý den přijde na schůzku s HR. Přeorganizuješ projektové porady tak, aby neseděla s Hahnem, což stojí týden koordinace."
+    },
+    "C": {
+      "label": "Vyřídit to s Hahnem sám/sama",
+      "description": "Promluv si s Hahnem v soukromí a řekni mu, ať toho nechá.",
+      "outcome": "Hahn všechno popře a zeptá se, kdo to řekl.",
+      "when": "O tři týdny později",
+      "later": "Hahn si domyslí, že to byla Maya. Vypadne z programového review, na kterém měla prezentovat. Nikde není záznam, že by se cokoli nahlásilo."
+    },
+    "D": {
+      "label": "Poslat ji na HR",
+      "description": "Řekni jí, ať to nahlásí sama, a pošli jí odkaz na postup pro stížnosti.",
+      "outcome": "Maya řekne „OK“ a nenahlásí to.",
+      "when": "O dva měsíce později",
+      "later": "Stejně jako u možnosti A vyjde najevo, že její vedoucí o tom věděl/a. Poslat odkaz se za jednání nepočítalo."
+    }
+  },
+  "callbacks": {},
+  "variants": {
+    "shopfloor": {
+      "situation": "Na konci směny tě Maya zastaví v odpočívárně. Řekne ti, že Richard Hahn při seřizování její linky několikrát komentoval její vzhled a minulý týden u kávovaru stál příliš blízko a položil jí ruku na záda. „Prosím, nikomu to neříkej. Jen jsem chtěla, aby to někdo věděl. Nechci být ta, kdo dělá problémy.“",
+      "cast": {
+        "maya": {
+          "name": "Maya",
+          "position": "Operátorka ve tvém úseku",
+          "aliases": ["Maya", "Mayi", "Maye", "Mayu", "Mayou", "Mayin", "Mayina", "Mayinu"]
+        },
+        "richard": {
+          "name": "Richard Hahn",
+          "position": "Zkušený seřizovač, který přechází mezi linkami",
+          "details": "Rozhoduje, kdo se zaškolí na novou robotickou buňku. Vlivný, s dobrými kontakty.",
+          "aliases": ["Hahn", "Hahna", "Hahnovi", "Hahnem", "Hahnův", "Richard", "Richarda", "Richardovi", "Richardem"]
+        }
+      },
+      "options": {
+        "B": {
+          "description": "Poděkuj jí. Řekni jí upřímně, že si to nemůžeš nechat pro sebe, protože firemní pravidla ti ukládají jednat. Vysvětli, co bude dál: koho budeš informovat, že bude zapojená do každého kroku a že odveta je zakázaná. Zeptej se, co teď potřebuje, třeba aby jí Hahn už neseřizoval linku.",
+          "outcome": "Maya je nejdřív naštvaná: „Řekla jsem ti to, abys poslouchal/a, ne abys to hlásil/a.“ Druhý den přijde na schůzku s HR. Zařídíš, aby Hahn už Mayinu linku neseřizoval, což stojí týden přeplánování seřizovačů."
+        },
+        "C": {
+          "later": "Hahn si domyslí, že to byla Maya. Najednou není na seznamu pro zaškolení na robotickou buňku. Nikde není záznam, že by se cokoli nahlásilo."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Die Diagnose",
+  "competency": "Auf eine persönliche Offenbarung reagieren, die Arbeit anpassen, ohne zum Therapeuten zu werden, Vertraulichkeit.",
+  "you": "Teamleitung.",
+  "situation": "In eurem Vier-Augen-Gespräch erzählt dir Sam, dass bei ihm eine Depression diagnostiziert wurde. Er ist in Behandlung und nimmt seit Kurzem Medikamente. Konzentrieren fällt ihm schwer, und an manchen Morgen kommt er kaum in die Gänge. Er will weiterarbeiten und bittet dich, dem Team nichts zu sagen. Sein Teil der Crashlast-Analyse ist in drei Wochen fällig.",
+  "debrief": "Der Hauptgrund, warum Menschen eine psychische Erkrankung bei der Arbeit nicht offenlegen, ist die Angst, anders behandelt zu werden, und wie das erste Gespräch läuft, entscheidet, ob sie noch einmal um Hilfe bitten (Brohan et al., 2012; Ragins, 2008). Wer sich öffnet, hat schon entschieden weiterzuarbeiten; deine Aufgabe ist, das machbar zu machen, nicht für ihn zu entscheiden (A) oder hinter seinem Rücken (D). Du brauchst keine Details zur Diagnose, und du solltest keine weitergeben. Die Arbeit anzupassen ist deine Aufgabe, die Behandlung nicht.",
+  "reflection": "Wenn dir das morgen jemand erzählen würde: Weißt du, welche Unterstützung dein Unternehmen bietet und wie man sie erreicht?",
+  "tryThis": "Drei Fragen, wenn sich jemand öffnet: „Was würde dir bei der Arbeit helfen?“, „Was soll das Team wissen, wenn überhaupt etwas?“, „Wann sprechen wir wieder?“",
+  "cast": {
+    "sam": {
+      "name": "Sam",
+      "position": "Seit Jahren dein enger Kollege, jetzt in deinem Team",
+      "details": "Normalerweise der, der das Team zum Lachen bringt.",
+      "aliases": ["Sam", "Sams"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "„Nimm dir frei, bis es dir besser geht“",
+      "outcome": "Du meinst es gut. Sam hört, dass er ein Problem ist, das man aus dem Weg räumt. Er sagt, es gehe ihm gut, geht zurück an seinen Platz und spricht es nicht wieder an."
+    },
+    "B": {
+      "label": "Zuhören, dann gemeinsam die Arbeit anpassen",
+      "description": "Bedank dich, dass er es dir erzählt hat. Frag, was bei der Arbeit helfen würde: flexibler Arbeitsbeginn, weniger parallele Aufgaben, eine klare Prioritätenliste. Vereinbart gemeinsam, was das Team erfährt, wenn überhaupt etwas („Sam konzentriert sich auf die Crashlasten“). Weise ihn auf den Betriebsarzt und die Mitarbeiterberatung hin und vereinbart ein kurzes wöchentliches Gespräch.",
+      "outcome": "Sam fängt um zehn an und gibt zwei Nebenaufgaben ab. Die Analyse kommt eine Woche zu spät. Petra fragt, warum; du sagst ihr, dass es eine Kapazitätsfrage ist, sonst nichts."
+    },
+    "C": {
+      "label": "Seine Privatsphäre respektieren und nichts ändern",
+      "description": "Bedank dich und lass alles, wie es ist, damit er sich nicht herausgehoben fühlt.",
+      "outcome": "Sam wirkt erleichtert.",
+      "when": "Drei Wochen später",
+      "later": "Er verpasst den Termin um zwei Wochen und schämt sich. Er sagt: „Ich habe es dir erzählt, und nichts hat sich geändert.“"
+    },
+    "D": {
+      "label": "Ihm still Arbeit abnehmen",
+      "description": "Verteil die Hälfte seiner Aufgaben auf andere, ohne mit ihm darüber zu sprechen.",
+      "outcome": "Die Analyse kommt pünktlich. Sam merkt, dass ihm Dinge abgenommen wurden, ohne dass ihn jemand gefragt hat. Zwei Kolleg/innen fragen, warum ihre Arbeit mehr geworden ist und Sams weniger."
+    }
+  },
+  "callbacks": {
+    "BLURRED_BOUNDARY": {
+      "note": "Weil Sam mit dir wie mit einem Freund redet, fällt das Gespräch leichter; du sagst ihm aber auch, dass du dich als seine Teamleitung darum kümmerst, nicht nur als Freund."
+    }
+  }
+}

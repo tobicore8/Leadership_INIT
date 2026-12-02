@@ -1,0 +1,78 @@
+{
+  "title": "„Bitte sag es niemandem“",
+  "competency": "Wissen, was du versprechen kannst und was nicht, die Person schützen, die sich anvertraut.",
+  "you": "Führungskraft (jede Ebene).",
+  "situation": "Nach einem Meeting schließt Maya die Tür. Sie erzählt dir, dass Richard Hahn in Projektmeetings mehrmals Bemerkungen über ihr Aussehen gemacht hat und letzte Woche an der Kaffeemaschine viel zu nah bei ihr stand und ihr die Hand auf den Rücken gelegt hat. „Bitte sag es niemandem. Ich wollte nur, dass es jemand weiß. Ich will nicht diejenige sein, die Ärger macht.“",
+  "debrief": "Viele Menschen, die am Arbeitsplatz schlecht behandelt werden, melden es nicht, weil Ansprechen oft Vergeltung nach sich zieht, besonders wenn die andere Person mehr Macht hat (Cortina & Magley, 2003). Deshalb ist die erste Person, der sie es erzählen, so wichtig. In den Richtlinien der meisten Unternehmen muss eine Führungskraft, die von Belästigung erfährt, handeln, egal worum die Person bittet. Du kannst Diskretion versprechen, keine Geheimhaltung. Option A fühlt sich loyal an und lässt Maya, und die nächste Person, ungeschützt. Option C schützt niemanden: Sie warnt den Beschuldigten und verrät, wer sich gemeldet hat.",
+  "reflection": "Weißt du genau, wen du informieren müsstest und was dein Unternehmen von dir verlangt, bevor jemand die Tür schließt?",
+  "tryThis": "Lern einen Satz: „Danke, dass du mir das erzählst. Ich gehe so diskret damit um, wie ich kann, aber ich kann nicht versprechen, es für mich zu behalten, weil ich dich und andere schützen muss. So geht es jetzt weiter.“ Und schau dir das Beschwerdeverfahren deines Unternehmens an, bevor du es brauchst.",
+  "cast": {
+    "maya": {
+      "name": "Maya",
+      "position": "In deinem Team",
+      "aliases": ["Maya", "Mayas"]
+    },
+    "richard": {
+      "name": "Richard Hahn",
+      "position": "Senior-Programmmanager in einer anderen Abteilung",
+      "details": "Einflussreich, gut vernetzt.",
+      "aliases": ["Hahn", "Hahns", "Richard"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Versprechen, es für dich zu behalten",
+      "description": "„Natürlich. Das bleibt unter uns. Sag mir, wenn noch etwas passiert.“",
+      "outcome": "Maya ist erleichtert.",
+      "when": "Zwei Monate später",
+      "later": "Eine Trainee aus einem anderen Team beschwert sich über Hahn. Bei der Untersuchung kommt heraus, dass du es zwei Monate vorher wusstest und nichts getan hast."
+    },
+    "B": {
+      "label": "Diskretion ja, Geheimhaltung nein",
+      "description": "Bedank dich. Sag ihr ehrlich, dass du das nicht für dich behalten kannst, weil die Richtlinien des Unternehmens dich zum Handeln verpflichten. Erklär, was als Nächstes passiert: wen du informierst, dass sie bei jedem Schritt einbezogen wird und dass Benachteiligung nicht erlaubt ist. Frag, was sie gerade braucht, zum Beispiel, nicht mehr mit Hahn in Meetings zu sitzen.",
+      "outcome": "Maya ist zuerst wütend: „Ich habe es dir erzählt, damit du zuhörst, nicht damit du es meldest.“ Am nächsten Tag kommt sie zum Gespräch mit HR. Du stellst die Projektmeetings so um, dass sie nicht mit Hahn zusammensitzt, das kostet eine Woche Abstimmung."
+    },
+    "C": {
+      "label": "Selbst mit Hahn reden",
+      "description": "Nimm dir Hahn unter vier Augen vor und sag ihm, dass er damit aufhören soll.",
+      "outcome": "Hahn streitet alles ab und fragt, wer das gesagt hat.",
+      "when": "Drei Wochen später",
+      "later": "Hahn findet heraus, dass es Maya war. Sie wird aus einem Programm-Review gestrichen, in dem sie präsentieren sollte. Es gibt keinen Beleg, dass irgendetwas gemeldet wurde."
+    },
+    "D": {
+      "label": "Sie an HR verweisen",
+      "description": "Sag ihr, sie soll es selbst melden, und schick ihr den Link zum Beschwerdeverfahren.",
+      "outcome": "Maya sagt „OK“ und meldet es nicht.",
+      "when": "Zwei Monate später",
+      "later": "Wie bei Option A kommt heraus, dass ihre Führungskraft Bescheid wusste. Einen Link zu schicken, zählte nicht als Handeln."
+    }
+  },
+  "callbacks": {},
+  "variants": {
+    "shopfloor": {
+      "situation": "Am Ende der Schicht fängt Maya dich im Pausenraum ab. Sie erzählt dir, dass Richard Hahn beim Einrichten ihrer Linie mehrmals Bemerkungen über ihr Aussehen gemacht hat und letzte Woche an der Kaffeemaschine viel zu nah bei ihr stand und ihr die Hand auf den Rücken gelegt hat. „Bitte sag es niemandem. Ich wollte nur, dass es jemand weiß. Ich will nicht diejenige sein, die Ärger macht.“",
+      "cast": {
+        "maya": {
+          "name": "Maya",
+          "position": "Werkerin in deinem Bereich",
+          "aliases": ["Maya", "Mayas"]
+        },
+        "richard": {
+          "name": "Richard Hahn",
+          "position": "Erfahrener Einrichter, der zwischen den Linien wechselt",
+          "details": "Entscheidet, wer an der neuen Roboterzelle geschult wird. Einflussreich, gut vernetzt.",
+          "aliases": ["Hahn", "Hahns", "Richard"]
+        }
+      },
+      "options": {
+        "B": {
+          "description": "Bedank dich. Sag ihr ehrlich, dass du das nicht für dich behalten kannst, weil die Richtlinien des Unternehmens dich zum Handeln verpflichten. Erklär, was als Nächstes passiert: wen du informierst, dass sie bei jedem Schritt einbezogen wird und dass Benachteiligung nicht erlaubt ist. Frag, was sie gerade braucht, zum Beispiel, dass Hahn ihre Linie nicht mehr einrichtet.",
+          "outcome": "Maya ist zuerst wütend: „Ich habe es dir erzählt, damit du zuhörst, nicht damit du es meldest.“ Am nächsten Tag kommt sie zum Gespräch mit HR. Du sorgst dafür, dass Hahn Mayas Linie nicht mehr einrichtet, das kostet eine Woche Umplanung bei den Einrichtern."
+        },
+        "C": {
+          "later": "Hahn findet heraus, dass es Maya war. Sie steht plötzlich nicht mehr auf der Liste für die Schulung an der Roboterzelle. Es gibt keinen Beleg, dass irgendetwas gemeldet wurde."
+        }
+      }
+    }
+  }
+}

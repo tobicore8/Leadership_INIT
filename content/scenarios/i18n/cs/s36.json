@@ -1,0 +1,96 @@
+{
+  "title": "Jméno na seznamu",
+  "competency": "Férový proces u rozhodnutí, které se nikomu nelíbí, být u toho, místo abys držel/a odstup.",
+  "you": "Senior manažer, tři vedoucí týmů, 25 inženýrů.",
+  "situation": "Po zrušení hybridní varianty (scénář 12) musí oddělení zrušit dvě ze svých 25 pozic. Do pátku musíš poslat HR dvě jména a dotčení lidé se to dozví následující týden. Právní stránka (pravidla výběru, výpovědní lhůty, zapojení odborů) je na HR; které role může oddělení ztratit, rozhoduješ ty.",
+  "debrief": "Lidé, kteří přijdou o práci, i kolegové, kteří zůstávají, reagují mnohem méně negativně, když proces vnímají jako férový (Brockner et al., 1994). Přesto manažeři, kteří se za propouštění cítí zodpovědní, mají sklon držet si od dotčených lidí odstup, právě když je přítomnost nejdůležitější (Folger & Skarlicki, 1998). Možnost C je tenhle odstup. Možnost D působí loajálně, ale boj, který prohraješ, bere čas na přípravu lidem, za které bojuješ.",
+  "reflection": "Kdybys tu zprávu musel/a oznámit zítra, dokázal/a bys vysvětlit kritéria ve dvou větách?",
+  "tryThis": "Zapiš si hned teď, jaké dovednosti bude tvůj úsek v příštích dvou letech potřebovat nejvíc. Ten seznam jsou tvoje kritéria, kdyby ten den přišel, a plán rozvoje, kdyby nepřišel.",
+  "cast": {
+    "hannah": {
+      "name": "Hannah",
+      "position": "Jedna z tvých vedoucích týmů",
+      "aliases": ["Hannah", "Hannin", "Hannina", "Hanninu"]
+    },
+    "martin": {
+      "name": "Martin Weber",
+      "position": "HR business partner",
+      "aliases": ["Martin", "Martina", "Martinovi", "Martinem", "HR"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Každý vedoucí týmu navrhne jedno jméno",
+      "outcome": "Rozhodnutí se rozloží a vedoucí tě za to nenávidí. Dva z nich vyberou nejnovějšího člověka v týmu, ne nejméně kritickou roli.",
+      "when": "O tři měsíce později",
+      "later": "Jeden z těch dvou byl jediný inženýr, který uměl s novým nástrojem pro crashové simulace."
+    },
+    "B": {
+      "label": "Jasná kritéria, řečená do očí",
+      "description": "Dohodni s HR kritéria podle dovedností, které bude potřebovat další fáze Kestrelu. Obě role vyber sám/sama a zdokumentuj proč. Oběma to řekni osobně, s HR v místnosti, a pak ještě týž den řekni celému oddělení, co se stalo a proč.",
+      "outcome": "Dva z nejtěžších rozhovorů tvé kariéry. Jeden z nich ti poděkuje, že jsi mu to řekl/a sám/sama.",
+      "when": "O měsíc později",
+      "later": "Ostatním se výsledek nelíbí, ale chápou, jak vznikl. Nikdo v panice nepřepisuje životopis."
+    },
+    "C": {
+      "label": "Nechat rozhovory na HR",
+      "description": "Jména vybereš, ale ze schůzek se stáhneš, abys chránil/a vztah s týmem.",
+      "outcome": "Oba se to dozví od někoho, koho nikdy neviděli. Oddělení se to dozví od nich dvou dřív, než cokoli řekneš."
+    },
+    "D": {
+      "label": "Bojovat proti škrtu",
+      "description": "Navrhni, že se peníze místo toho ušetří na rozpočtu na externisty, a jdi s tím za představenstvem.",
+      "outcome": "Tým slyší, že za něj bojuješ.",
+      "when": "O měsíc později",
+      "later": "Představenstvo řekne ne. Škrt přijde o tři týdny později stejně, s menším časem na přípravu dotčených lidí."
+    }
+  },
+  "callbacks": {
+    "HANNAH_ALLY": {
+      "note": "Protože jsi kdysi Hannino zklamání otevřeně řešil/a, podpoří před ostatními vedoucími tvoje kritéria."
+    },
+    "HANNAH_CYNIC": {
+      "note": "Protože Hannin cynismus nikdo nikdy neřešil, řekne svému týmu, že kritéria byla ušitá na míru jménům, která už byla vybraná."
+    }
+  },
+  "variants": {
+    "shopfloor": {
+      "you": "Vedoucí výroby finální montáže. Podléhají ti čtyři mistři a asi 180 operátorů.",
+      "situation": "Po zrušení třetí směny (scénář 12) se 14 dočasným pracovníkům neprodlouží smlouvy. Do pátku musíš poslat HR jména a dotčení lidé se to dozví následující týden. Právní stránka (pravidla výběru, výpovědní lhůty, zapojení odborů) je na HR; bez kterých dočasných pracovníků se úsek obejde, rozhoduješ ty. Josef, jeden z tvých mistrů, se ptá, jestli to mistři nemají svým lidem říct sami.",
+      "cast": {
+        "josef": {
+          "name": "Josef",
+          "position": "Jeden z tvých mistrů",
+          "aliases": ["Josef", "Josefa", "Josefem", "Josefovi", "mistři", "mistry", "mistrů", "mistrům"]
+        },
+        "martin": {
+          "name": "Martin Weber",
+          "position": "HR business partner",
+          "aliases": ["Martin", "Martina", "Martinovi", "Martinem", "HR"]
+        }
+      },
+      "options": {
+        "A": {
+          "label": "Každý mistr rozhodne, kteří dočasní pracovníci zůstanou",
+          "outcome": "Rozhodnutí se rozloží a mistři tě za to nenávidí. Dva z nich si nechají lidi, se kterými vycházejí nejlíp, ne ty, které linka potřebuje nejvíc.",
+          "later": "Mezi propuštěnými byl jediný dočasný pracovník zaškolený na novou robotickou buňku."
+        },
+        "B": {
+          "label": "Jasná kritéria a oznámíš to na směnové poradě s mistry",
+          "description": "Dohodni s HR kritéria podle dovedností, které bude potřebovat další fáze náběhu. Jména vyber sám/sama a zdokumentuj proč. Dotčeným to řekni osobně na směnové poradě, za přítomnosti jejich mistrů a HR, a pak ještě týž den řekni celé směně, co se stalo a proč.",
+          "outcome": "Čtrnáct z nejtěžších rozhovorů tvé kariéry. Jedna z dotčených ti poděkuje, že jsi jí to řekl/a sám/sama.",
+          "later": "Ostatním se výsledek nelíbí, ale chápou, jak vznikl. Nikdo na lince v panice nehledá jinou práci."
+        },
+        "C": {
+          "description": "Jména vybereš, ale ze schůzek se stáhneš, abys chránil/a vztah se směnami.",
+          "outcome": "Dozví se to od někoho, koho nikdy neviděli. Linka se to dozví od nich dřív, než cokoli řekneš."
+        },
+        "D": {
+          "description": "Navrhni, že se peníze místo toho ušetří jinde v rozpočtu závodu, a jdi s tím za představenstvem.",
+          "outcome": "Směny slyší, že za ně bojuješ.",
+          "later": "Představenstvo řekne ne. Smlouvy stejně skončí o tři týdny později, s menším časem na přípravu dotčených lidí."
+        }
+      }
+    }
+  }
+}

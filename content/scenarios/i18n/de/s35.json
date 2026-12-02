@@ -1,0 +1,50 @@
+{
+  "title": "Die Reisekostenabrechnung",
+  "competency": "Gleiche Regeln für alle, nicht selbst ermitteln, nichts vertuschen.",
+  "you": "Teamleitung. Du genehmigst die Spesen deines Teams.",
+  "situation": "Hannahs Reisekostenabrechnung führt einen Lieferantenbesuch in Brno auf, mit einer Hotelnacht und einem Abendessen für zwei, 340 €. Gestern hat der Ingenieur des Lieferanten nebenbei erwähnt, dass sie seit dem Frühjahr niemanden von Nordwerk gesehen haben. Laut Verhaltenskodex müssen Führungskräfte einen Verdacht auf Fehlverhalten melden. Deine Genehmigung ist heute fällig.",
+  "debrief": "Wie mit Fehlverhalten umgegangen wird, prägt das Gerechtigkeitsempfinden aller, nicht nur das der betroffenen Person: Die Kolleg/innen schauen genau hin, ob die Regeln auch für die Stars gelten (Treviño, 1992). Deine Aufgabe ist weder zu urteilen noch zu ermitteln, sondern dafür zu sorgen, dass die richtigen Leute es sich ansehen. Erst um eine Erklärung zu bitten (B) ist fair, weil viele Fälle ehrliche Fehler sind. Es unter euch zu regeln (D) ist die Falle für anständige Führungskräfte: Es fühlt sich freundlich an und macht dich zum Teil des Problems. Bei einer früheren Rivalin pass in beide Richtungen auf: härter zu sein, um zu beweisen, dass du nicht befangen bist, oder milder, um dasselbe zu beweisen.",
+  "reflection": "Gibt es in deinem Team eine Regel, die für alle gilt, außer für die Person, auf die du nicht verzichten kannst?",
+  "tryThis": "Finde heraus, wer deine Ansprechperson für Compliance ist und was „Verdacht auf Fehlverhalten“ im Verhaltenskodex deines Unternehmens bedeutet, bevor du es brauchst.",
+  "cast": {
+    "hannah": {
+      "name": "Hannah",
+      "position": "Senior-Ingenieurin",
+      "details": "Hat sich auf deine Stelle beworben (Szenario 6). Unverzichtbar für den Meilenstein Crashstruktur von Kestrel in fünf Wochen.",
+      "aliases": ["Hannah", "Hannahs"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Genehmigen; es ist eine Kleinigkeit",
+      "outcome": "Der Meilenstein bleibt im Plan.",
+      "when": "Quartalsaudit",
+      "later": "Ein Audit findet drei ähnliche Abrechnungen, alle von dir genehmigt. Es geht nicht mehr um Hannah, sondern um deine Genehmigungen."
+    },
+    "B": {
+      "label": "Nachfragen, dann melden, wenn es nicht passt",
+      "description": "Genehmige noch nicht. Bitte Hannah sachlich um die Belege und das Besuchsprotokoll. Wenn die Erklärung nicht trägt, gib es an Compliance weiter und lass die ermitteln.",
+      "outcome": "Hannah sagt, sie habe den Besuch mit einer privaten Reise verbunden und „die Daten verwechselt“. Die Belege passen nicht. Du meldest es. Compliance übernimmt, und Hannah ist während der Prüfung zwei Wochen vom Projekt abgezogen."
+    },
+    "C": {
+      "label": "Direkt an Compliance melden",
+      "description": "Gib es weiter, ohne Hannah irgendetwas zu fragen.",
+      "outcome": "Die Hälfte stellt sich als Buchungsfehler der Reisestelle heraus, die andere Hälfte nicht. Hannah erfährt, dass du sie wortlos gemeldet hast, und vermutet, dass es um die Stelle geht, auf die ihr euch beide beworben habt."
+    },
+    "D": {
+      "label": "Es unter euch regeln",
+      "description": "Sag Hannah, dass es dir aufgefallen ist, bitte sie, die 340 € zurückzuzahlen, und lass es dabei.",
+      "outcome": "Hannah zahlt es zurück und ist sichtlich erleichtert.",
+      "when": "Quartalsaudit",
+      "later": "Das Audit findet die früheren Abrechnungen. Du wusstest Bescheid und hast privat entschieden, was als Fehlverhalten zählt; das ist jetzt auch dein Problem."
+    }
+  },
+  "callbacks": {
+    "HANNAH_CYNIC": {
+      "note": "Weil Hannahs Zynismus nie angesprochen wurde, glaubt sie ohnehin schon, dass du gegen sie bist."
+    },
+    "HANNAH_ALLY": {
+      "note": "Weil du Hannahs Enttäuschung damals direkt angesprochen hast, sagt sie dir die Wahrheit, als du fragst, und Compliance schließt den Fall schneller ab."
+    }
+  }
+}

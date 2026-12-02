@@ -1,0 +1,98 @@
+{
+  "title": "Zwei Leute, ein Team",
+  "competency": "Früh vermitteln, einen Konflikt bei der Sache halten, nicht aus Freundschaft Partei ergreifen.",
+  "you": "Teamleitung.",
+  "situation": "Im Design-Review letzte Woche hat Jana Mayas Konzept für die Türdichtung vor dem Lieferanten „Amateurarbeit“ genannt. Seitdem reden die beiden nur noch per E-Mail, mit dir in Kopie. Heute sind es elf Mails zwischen ihnen über eine einzige Halterung. Zwei Ingenieure gehen inzwischen nur noch mit der einen oder der anderen zum Mittagessen. Das Dichtungsdesign ist in drei Wochen fällig.",
+  "debrief": "In Teams gibt es zwei Arten von Konflikt. Ein Sachkonflikt ist eine Meinungsverschiedenheit über die Arbeit, ein Beziehungskonflikt ist persönlich. Beziehungskonflikte schaden der Teamleistung deutlich, und Sachkonflikte kippen oft in Beziehungskonflikte, wenn niemand eingreift (Jehn, 1995; De Dreu & Weingart, 2003). Option B trennt beides: Sie behält die nützliche fachliche Auseinandersetzung und stoppt den persönlichen Teil. Die beiden zu trennen (A) beseitigt das Symptom und verlagert den Konflikt an die Schnittstelle. Der Expertin recht zu geben (D) kann in der Sache richtig sein und trotzdem aus einem Review ein Urteil über einen Menschen machen.",
+  "reflection": "Welche Meinungsverschiedenheit in deinem Team dreht sich noch um die Arbeit, und welche schon um die Menschen?",
+  "tryThis": "Wenn zwei Leute dich in ihren Streit in Kopie setzen, antworte beiden mit einer Zeile: „Lasst uns morgen 30 Minuten zusammensetzen.“ Und beantworte die Mails nicht mehr.",
+  "cast": {
+    "jana": {
+      "name": "Jana",
+      "position": "Technisch die stärkste Ingenieurin",
+      "details": "Direkt.",
+      "aliases": ["Jana", "Janas"]
+    },
+    "maya": {
+      "name": "Maya",
+      "position": "Seit Jahren deine enge Kollegin",
+      "details": "Schnell, pragmatisch, beliebt.",
+      "aliases": ["Maya", "Mayas"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Die beiden trennen",
+      "description": "Gib Jana die Halterung und Maya die Dichtung, damit sie nicht zusammenarbeiten müssen.",
+      "outcome": "Der Mail-Sturm hört auf.",
+      "when": "Sechs Wochen später",
+      "later": "Halterung und Dichtung treffen sich an einer Schnittstelle. Keine hat die Seite der anderen geprüft, und der erste Prototyp ist undicht."
+    },
+    "B": {
+      "label": "Ein Gespräch, zwei Regeln",
+      "description": "Setz dich mit beiden zusammen. Zuerst die fachliche Frage: welches Dichtungskonzept und warum. Dann die Spielregeln: Widerspruch im Review ist erwünscht, die Person abzuwerten nicht.",
+      "outcome": "Zwei Stunden, die sich wie zehn anfühlen. Jana entschuldigt sich für „Amateur“, aber nicht für die Kritik. Maya gibt zu, dass die Kritik teilweise berechtigt war. Die Dichtung verschiebt sich um eine Woche."
+    },
+    "C": {
+      "label": "„Benehmt euch professionell“",
+      "description": "Sag beiden einzeln, dass du professionelles Verhalten erwartest, sonst geht es an Petra.",
+      "outcome": "Der Ton in den Mails wird höflich. Die Kopien an dich gehen weiter.",
+      "when": "Drei Wochen später",
+      "later": "Eine Toleranzfrage zwischen den beiden fällt durchs Raster; jede dachte, die andere hätte sie geprüft."
+    },
+    "D": {
+      "label": "Der Recht geben, die recht hat",
+      "description": "In der Sache hat Jana mit ihrer Kritik an der Dichtung recht. Sag das im nächsten Review und mach weiter.",
+      "outcome": "Das Design wird besser. Maya fühlt sich von ihrer alten Freundin öffentlich korrigiert; aus den Mittagsgruppen werden Lager."
+    }
+  },
+  "callbacks": {
+    "BLURRED_BOUNDARY": {
+      "note": "Weil du am Mittagstisch Teil der alten Gruppe geblieben bist, erwartet Maya, dass du auf ihrer Seite stehst."
+    },
+    "JANA_PASSED_OVER": {
+      "note": "Weil du Jana bei den Bewertungen übergangen hast, versteht sie das Gespräch so, dass du Maya schon wieder schützt."
+    }
+  },
+  "variants": {
+    "shopfloor": {
+      "you": "Meister/in, Endmontage.",
+      "situation": "In der Besprechung zu Schichtbeginn letzte Woche hat Jana Mayas Arbeit vor der ganzen Schicht „schlampig“ genannt. Seitdem weigern sich die beiden, auf die Station der anderen zu rotieren, und der Teamsprecher muss um sie herum planen. Zwei Werker machen inzwischen nur noch mit der einen oder der anderen Pause. Die neue Station für die Türdichtungen läuft in drei Wochen an, und beide werden dort gebraucht.",
+      "cast": {
+        "jana": {
+          "name": "Jana",
+          "position": "Erfahrene Werkerin",
+          "details": "Die Beste an ihren Stationen. Direkt.",
+          "aliases": ["Jana", "Janas"]
+        },
+        "maya": {
+          "name": "Maya",
+          "position": "Erfahrene Werkerin",
+          "details": "Seit Jahren deine enge Kollegin. Schnell, pragmatisch, beliebt.",
+          "aliases": ["Maya", "Mayas"]
+        }
+      },
+      "options": {
+        "A": {
+          "label": "Die beiden auf verschiedene Schichten setzen",
+          "description": "Setz Maya auf die andere Schicht, damit die beiden nicht zusammenarbeiten müssen.",
+          "outcome": "Die Spannung in der Schicht hört auf.",
+          "later": "Die Übergabe zwischen den beiden Schichten läuft jetzt über die zwei. Keine prüft die Notizen der anderen, und eine Charge Türdichtungen geht mit falschem Drehmoment raus."
+        },
+        "B": {
+          "description": "Setz dich mit beiden zusammen. Zuerst die Arbeit: Was genau war an Mayas Stationen falsch, und wie soll es gemacht werden? Dann die Spielregeln: Auf einen Fehler hinzuweisen ist erwünscht, die Person vor der Schicht abzuwerten nicht.",
+          "outcome": "Zwei Stunden, die sich wie zehn anfühlen. Jana entschuldigt sich für „schlampig“, aber nicht für die Kritik. Maya gibt zu, dass die Kritik teilweise berechtigt war. Die neue Station läuft eine Woche später an."
+        },
+        "C": {
+          "description": "Sag beiden einzeln, dass du professionelles Verhalten erwartest, sonst geht es an die Produktionsleitung.",
+          "outcome": "Der Ton wird höflich. Auf die Station der anderen rotieren sie trotzdem nicht.",
+          "later": "Eine Qualitätsprüfung zwischen ihren Stationen fällt durchs Raster; jede dachte, die andere hätte sie gemacht."
+        },
+        "D": {
+          "description": "In der Sache hat Jana mit ihrer Kritik an Mayas Arbeit recht. Sag das in der nächsten Schichtbesprechung und mach weiter.",
+          "outcome": "Die Qualität wird besser. Maya fühlt sich von ihrer alten Freundin öffentlich korrigiert; aus den Pausengruppen werden Lager."
+        }
+      }
+    }
+  }
+}

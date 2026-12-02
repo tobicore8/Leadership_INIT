@@ -1,0 +1,55 @@
+{
+  "title": "Das dritte Gespräch",
+  "competency": "Klar und freundlich zugleich sein, wissen, wann HR dazukommt.",
+  "you": "Teamleitung.",
+  "situation": "Vier Monate später sind zwei weitere von Sofias Zeichnungen mit falschen Toleranzen an den Lieferanten gegangen. Ihr hattet schon zwei Gespräche darüber. Im zweiten hat sie dir erzählt, dass sie mitten in einer Scheidung steckt und schlecht schläft. Martin von HR sagt, der nächste Schritt wäre ein formeller Verbesserungsplan: schriftliche Ziele, acht Wochen, dokumentierte Zwischengespräche.",
+  "debrief": "Führungskräfte erklären schwache Leistung eher mit der Person als mit der Situation und reagieren dann mit mehr Kontrolle (Green & Mitchell, 1979). Wer einmal als schwach gilt, bekommt weniger Vertrauen und weniger Spielraum, und die Leistung sinkt weiter: das Set-up-to-fail-Syndrom (Manzoni & Barsoux, 1998). Option C ist die leise Version davon. Unterstützung und ein klarer Maßstab sind keine Gegensätze: Der formelle Plan ist oft die fairste Option, weil er genau sagt, was „gut genug“ heißt, und ein Datum nennt. Du bist nicht ihre Therapeutin oder ihr Therapeut; dafür gibt es die Mitarbeiterberatung.",
+  "reflection": "Gibt es in deinem Team jemanden, den du vor einem Gespräch schützt, und wer zahlt dafür?",
+  "tryThis": "Sag die beiden Teile getrennt. „Es tut mir leid, was bei dir zu Hause los ist, und das kann ich dir anbieten.“ Dann: „Der Maßstab für die Arbeit bleibt derselbe, und das ist er.“",
+  "cast": {
+    "sofia": {
+      "name": "Sofia",
+      "position": "Ehemalige Kollegin",
+      "details": "Nach eurem Gespräch in Szenario 8 wurde ihre Arbeit zwei Monate lang besser. Seitdem sind die Fehler zurück.",
+      "aliases": ["Sofia", "Sofias"]
+    },
+    "martin": {
+      "name": "Martin Weber",
+      "position": "HR-Business-Partner deiner Abteilung",
+      "aliases": ["Martin", "Martins", "HR"]
+    }
+  },
+  "options": {
+    "A": {
+      "label": "Mehr Zeit, und du prüfst ihre Arbeit",
+      "description": "Erst einmal nichts Formelles. Du prüfst ihre Zeichnungen vor der Freigabe selbst, bis sich zu Hause alles beruhigt hat.",
+      "outcome": "Sofia ist dankbar. Deine eigene Arbeit rutscht in die Abende.",
+      "when": "Zwei Monate später",
+      "later": "Die anderen merken, dass ihre Zeichnungen normal geprüft werden und Sofias von dir. Jemand fragt, ob man sich mit „Ich mache gerade was durch“ jetzt einen Freifahrtschein holt."
+    },
+    "B": {
+      "label": "Formeller Plan, mit Unterstützung",
+      "description": "Starte den Verbesserungsplan mit Martin, aber schreib ihn mit Sofia: zwei klare Ziele, ein wöchentliches Zwischengespräch und die externe Mitarbeiterberatung (EAP) für die Scheidung.",
+      "outcome": "Sofia weint im Gespräch und nennt es eine Abmahnung. Sam fragt dich beim Mittagessen, ob jetzt jeder nur einen Fehler von HR entfernt ist.",
+      "when": "Nach acht Wochen",
+      "later": "Sie erreicht beide Ziele. Im letzten Zwischengespräch sagt sie, der klare Maßstab habe ihr mehr geholfen als die Geduld."
+    },
+    "C": {
+      "label": "Sie still versetzen",
+      "description": "Gib ihr weniger kritische Arbeit wie Dokumentation und Änderungsanträge, ohne formellen Prozess und ohne zu sagen, warum.",
+      "outcome": "Die Fehler hören auf. Sofia merkt, dass sie aufs Abstellgleis geschoben wurde, und macht nur noch das Nötigste."
+    },
+    "D": {
+      "label": "An HR übergeben",
+      "description": "Bitte Martin, das ab hier zu übernehmen; HR kennt den Prozess besser als du.",
+      "outcome": "Martin schickt Sofia eine Einladung, die sie nicht versteht. Sie sagt dir: „Du hast mich einfach abgegeben.“ Martin erinnert dich daran, dass bei dem Plan die Führungskraft mit am Tisch sitzen muss."
+    }
+  },
+  "callbacks": {
+    "BLURRED_BOUNDARY": {
+      "note": "Weil du am Mittagstisch Teil der alten Gruppe geblieben bist, sieht Sofia in dir immer noch zuerst eine Freundin oder einen Freund.",
+      "when": "Nach acht Wochen",
+      "later": "Sofia hat den Plan in den ersten Wochen nicht ernst genommen, deshalb kommt die Verbesserung später, als sie hätte kommen können."
+    }
+  }
+}
