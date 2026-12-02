@@ -25,7 +25,7 @@ describe("content rules (docs/leadership_init_v2.md)", () => {
   });
 
   it("gives each chapter 2 Energy per scenario, floating scenarios included", () => {
-    expect(CHAPTERS.map((c) => ch(c.id).energy)).toEqual([8, 18, 10, 12, 14, 8, 14, 12]);
+    expect(CHAPTERS.map((c) => ch(c.id).energy)).toEqual([8, 18, 10, 12, 14, 8, 14, 14]);
   });
 
   it.each(all)("$id: every option lowers at least one metric (immediate or delayed) and stays within −3..+2", (sc) => {

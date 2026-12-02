@@ -95,5 +95,42 @@
       "outcome": "Everyone knows who the rule is for."
     }
   ],
-  "callbacks": []
+  "callbacks": [],
+  "variants": {
+    "shopfloor": {
+      "you": "Meister, final assembly.",
+      "situation": "Tomasz has called in sick on five of the last eight Mondays, always for one day, and always within the company's absence rules. When he is missing on Monday morning, the Teamsprecher covers his station on line 3 and the line runs one person short until the jumper arrives. In the break room someone has written \"Tomasz's long weekend\" next to the shift plan. Maya asks you, half joking, whether the Monday rule also applies to her.",
+      "cast": [
+        {
+          "id": "tomasz",
+          "name": "Tomasz",
+          "position": "Operator on line 3 in your shift",
+          "details": "Good work when he is there.",
+          "aliases": [
+            "Tomasz"
+          ]
+        },
+        {
+          "id": "maya",
+          "name": "Maya",
+          "position": "Operator next to Tomasz on line 3",
+          "details": "Has taken over parts of his station four times this quarter.",
+          "aliases": [
+            "Maya"
+          ]
+        }
+      ],
+      "options": {
+        "A": {
+          "later": "Maya stops helping out at his station without being asked. Twice the line stands on a Monday morning until the jumper arrives."
+        },
+        "B": {
+          "outcome": "Tomasz is defensive at first. Then he says he drives four hours every weekend to care for his father, and Mondays are when it catches up with him. You agree that he moves to the late shift on Mondays. Re-planning the shift rota costs a week."
+        },
+        "D": {
+          "description": "Announce at the start-of-shift meeting that absences have to be reported to you before the shift starts, with a reason."
+        }
+      }
+    }
+  }
 }

@@ -105,5 +105,39 @@
       "outcome": "Maya says \"OK\" and doesn't report it."
     }
   ],
-  "callbacks": []
+  "callbacks": [],
+  "variants": {
+    "shopfloor": {
+      "situation": "At the end of the shift Maya catches you in the break room. She tells you that Richard Hahn has commented on her looks several times while setting up her line, and last week stood far too close to her at the coffee machine and put his hand on her back. \"Please don't tell anyone. I just wanted someone to know. I don't want to be the one who makes trouble.\"",
+      "cast": [
+        {
+          "id": "maya",
+          "name": "Maya",
+          "position": "Operator in your area",
+          "aliases": [
+            "Maya"
+          ]
+        },
+        {
+          "id": "richard",
+          "name": "Richard Hahn",
+          "position": "Senior setter who moves between lines",
+          "details": "Decides who gets trained on the new robot cell. Influential, well connected.",
+          "aliases": [
+            "Hahn",
+            "Richard"
+          ]
+        }
+      ],
+      "options": {
+        "B": {
+          "description": "Thank her. Tell her honestly that you can't keep this to yourself, because the company's guidelines require you to act. Explain what happens next: who you will inform, that she will be involved in every step, and that retaliation is not allowed. Ask what she needs right now, for example that Hahn no longer sets up her line.",
+          "outcome": "Maya is angry at first: \"I told you so you'd listen, not so you'd report it.\" The next day she comes to the meeting with HR. You arrange that Hahn no longer sets up Maya's line, which costs a week of re-planning the setters."
+        },
+        "C": {
+          "later": "Hahn works out it was Maya. She is left off the list for the robot-cell training. There is no record that anything was reported."
+        }
+      }
+    }
+  }
 }

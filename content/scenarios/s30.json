@@ -118,5 +118,52 @@
       },
       "note": "Because you passed Jana over in the ratings, she reads the meeting as you protecting Maya again."
     }
-  ]
+  ],
+  "variants": {
+    "shopfloor": {
+      "you": "Meister, final assembly.",
+      "situation": "At last week's start-of-shift meeting Jana called Maya's work \"sloppy\" in front of the whole shift. Since then they refuse to rotate onto each other's stations, and the Teamsprecher has to plan around them. Two operators have started taking their breaks with one or the other. The new door-seal station starts up in three weeks, and both of them are needed on it.",
+      "cast": [
+        {
+          "id": "jana",
+          "name": "Jana",
+          "position": "Experienced operator",
+          "details": "The best at her stations. Blunt.",
+          "aliases": [
+            "Jana"
+          ]
+        },
+        {
+          "id": "maya",
+          "name": "Maya",
+          "position": "Experienced operator",
+          "details": "Your close colleague for years. Fast, pragmatic, well liked.",
+          "aliases": [
+            "Maya"
+          ]
+        }
+      ],
+      "options": {
+        "A": {
+          "label": "Put them on different shifts",
+          "description": "Move Maya to the other shift, so they don't have to work together.",
+          "outcome": "The tension on the shift stops.",
+          "later": "The handover between the two shifts now runs through them. Neither checks the other's notes, and a batch of door seals goes out with the wrong torque."
+        },
+        "B": {
+          "description": "Sit down with both. First the work: what exactly was wrong at Maya's stations, and how it should be done. Then the working rules: pointing out a mistake is welcome, judging the person in front of the shift is not.",
+          "outcome": "Two hours that feel like ten. Jana apologises for \"sloppy\" but not for the critique. Maya admits the critique was partly right. The new station starts up a week late."
+        },
+        "C": {
+          "description": "Tell both separately that you expect them to behave like professionals, or it goes to the production manager.",
+          "outcome": "The tone becomes polite. They still won't rotate onto each other's stations.",
+          "later": "A quality check between their stations falls into the gap; each assumed the other had done it."
+        },
+        "D": {
+          "description": "On the facts, Jana's critique of Maya's work is correct. Say so at the next shift meeting and move on.",
+          "outcome": "The quality improves. Maya feels publicly corrected by her old friend; the break groups become camps."
+        }
+      }
+    }
+  }
 }

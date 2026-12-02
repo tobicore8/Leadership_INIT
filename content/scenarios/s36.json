@@ -123,5 +123,53 @@
       },
       "note": "Because Hannah's cynicism was never addressed, she tells her team the criteria were made to fit names already chosen."
     }
-  ]
+  ],
+  "variants": {
+    "shopfloor": {
+      "you": "Production manager, final assembly. Four Meister and about 180 operators report to you.",
+      "situation": "After the third shift was cancelled (Scenario 12), 14 of the temporary workers' contracts will not be extended. You have to send HR the names by Friday, and the people affected will be told the following week. The legal side (selection rules, notice periods, works council involvement) is HR's; which temporary workers the area can do without is your call. Josef, one of your Meister, asks whether the Meister should tell their people themselves.",
+      "cast": [
+        {
+          "id": "josef",
+          "name": "Josef",
+          "position": "One of your Meister",
+          "aliases": [
+            "Josef",
+            "Meister"
+          ]
+        },
+        {
+          "id": "martin",
+          "name": "Martin Weber",
+          "position": "HR business partner",
+          "aliases": [
+            "Martin",
+            "HR"
+          ]
+        }
+      ],
+      "options": {
+        "A": {
+          "label": "Each Meister decides which temporary workers stay",
+          "outcome": "The decision is spread out, and your Meister hate you for it. Two of them keep the people they get on with best, not the ones the line needs most.",
+          "later": "One of those let go was the only temporary worker trained on the new robot cell."
+        },
+        "B": {
+          "label": "Clear criteria, and you tell them at the shift meeting with the Meister",
+          "description": "Agree criteria with HR based on the skills the next phase of the ramp-up needs. Choose the names yourself and document why. Tell the people affected personally at the shift meeting, with their Meister and HR there, then tell the whole shift the same day what happened and why.",
+          "outcome": "Fourteen of the hardest conversations of your career. One of them thanks you for telling her yourself.",
+          "later": "The others don't like the outcome but understand how it was made. Nobody on the line starts looking for another job in a panic."
+        },
+        "C": {
+          "description": "You choose the names but stay out of the meetings, to protect your relationship with the shifts.",
+          "outcome": "They hear it from someone they have never met. The line hears it from them, before you say anything."
+        },
+        "D": {
+          "description": "Propose to save the money elsewhere in the plant budget instead, and take it to the board.",
+          "outcome": "The shifts hear you are fighting for them.",
+          "later": "The board says no. The contracts end three weeks later anyway, with less time to prepare the people affected."
+        }
+      }
+    }
+  }
 }
